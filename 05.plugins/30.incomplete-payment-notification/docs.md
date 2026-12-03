@@ -7,19 +7,10 @@ published: true
 media_order: incomplete-payment-notificatin.png
 ---
 
->>> This plugin was removed from version 4.2.1. Please use **[Membership Pro - Incomplete Payment Subscriptions Notification](/scheduled-tasks/offline-recurring-invoice)** scheduled task instead.
+>>> The **System - Incomplete Payment Subscription Notification** plugin was removed in version 4.2.1 and is no longer part of Membership Pro. Use the **Membership Pro - Incomplete Payment Subscriptions Notification** scheduled task instead. See [Incomplete Payment Subscriptions Notification](/scheduled-tasks/incomplete-payment-subscriptions-notification).
 
-Each time the plugin runs, it will check and send notification to administrators list of subscription records which failed to process payment for the registration (payment processing error or users ignore the payment process....). By default, it will be run every 12 hours, you can change **Cache Time (Hours)** parameter to have it run more often if needed (for example, every 4 hours)
+## What It Did
 
-## Configure The Plugin
-To use this plugin, you need to go to **System -> Plugins**, find and enable **System - Incomplete Payment Subscription Notification** plugin. It has follows parameters, you can be changed it to meet your own need:
+The plugin emailed administrators a list of subscription records where the payment was not completed, for example because of a payment error or because the subscriber abandoned the payment. The scheduled task does the same. Set it up on the [scheduled task page](/scheduled-tasks/incomplete-payment-subscriptions-notification), where you can choose how often it runs.
 
-- **Notification Emails**: Enter emails you want to receive notification, comma separated. For example email1@domain.com,email2@domain.com. If you leave it blank, the **Notification Emails**  in event or in Membership Pro -> Configuration will receive notifications.
-- **Subject**: Subject of the notification email.
-- **Message**: Message of the notification email.
-
-## Supported Tags
-- Use [IDS] tag to show IDs of the subscription records which did not complete payment (comma separated)
-- Use [LINKS] tag to show IDs of these registration records and link to each subscription record (from backend subscriptions management)
-
-![incomplete-payment-notificatin](incomplete-payment-notificatin.png "incomplete-payment-notificatin")
+![Incomplete payment notification settings](incomplete-payment-notificatin.png "incomplete-payment-notificatin")
