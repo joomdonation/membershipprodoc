@@ -4,33 +4,63 @@ media_order: 'restrict_messages.png,article-restrictions-setup.png'
 visible: true
 ---
 
-## Introduction
-This method can be used if you want to have a page which display a list of articles (for example this page [https://demo.joomdonation.com/membershippro/articles-restriction](https://demo.joomdonation.com/membershippro), only intro text of the articles are showed). When users click on the link to read the full article:
+Use this method to restrict Joomla articles, or whole article categories, to subscribers of selected plans. It suits a page that lists many articles (for example a blog or category list showing only the intro text), where only subscribers can open the full article.
 
-1. If he has an active subscription of the plan which is allowed to access the article, they will be allowed to access article detail page to read the full article
-2. If he doesn't have an active subscription of the plan which is allowed to access the article, he will be redirected to the plans list page with a message ask him to sign up for the needed plans if he want to access the article. You can access to this link https://demo.joomdonation.com/membershippro/pages-restriction/page-1 to understand how it works
+## How It Works
 
-## Setup and Configure
-1. Go to Extensions -> Plugins Manager, find and publish the plugin **System - Membership Pro Articles Restriction**. 
-2. Now, when you add/edit a subscription plan, you will see a new tab called **Articles Restriction Settings** displays categories and articles that you set up on your site.
-3. In the **Categories** section, you can select the categories you want and all articles from these selected categories will be restricted to subscribers of this plan.
-4. In the **Articles** section, you can select the individual articles you want and these restricted articles will be restricted to subscribers of this plan.
+When a visitor opens a restricted article:
 
-![article-restrictions-setup](article-restrictions-setup.png "article-restrictions-setup")
+1. If the visitor has an active subscription to one of the plans allowed to access the article, the article is shown.
+2. Otherwise, what happens depends on the **Protection Method** you choose:
+   - **Prevent Access to Article Detail Page**: the visitor is redirected to the plans page with a message asking them to subscribe. After subscribing or logging in, they are returned to the article.
+   - **Hide fulltext from none subscribers**: the visitor stays on the article page. Only the intro text is shown, followed by the **Content Restricted Message**.
 
-## Plugin Parameters
-* **Redirect URL**: Enter URL of the page which you want to redirect none-subscribers to when try to access your restricted article. This should be  URL of the page which display a list of subscription plans so that users can sign up to access your articles. Leave it empty and the system will detect the URL automatically
-* **Protection Method**: This parameter control the behavior when one subscribers try to access to a restricted article. If you set it to **Prevent Access to Article Detail Page**, users will be redirected to the **Redirect URL** page which you configured above. If you set it to **Hide fulltext from none subscribers**, the system will display a message (configurable) telling them that they need to subscribe to your plans to access that section of the article. See demo at [https://demo.joomdonation.com/membershippro/articles-restriction/9-months-membership-article-restriction](/articles-restriction/9-months-membership-article-restriction)
-* **Display Articles in Profile**: If you set it to Yes, when subscribers access to his user profile [https://docs.joomdonation.com/membershippro/frontend-items/user-profile](/frontend-items/user-profile) , he will see a tab called **My Articles** which display a list of available articles for his subscription so that they can access to these articles.
+Super administrators are never restricted.
 
-## Change the restriction message
-If you set **Protection Method** parameter to Hide fulltext from none subscribers, there would be a message displayed to replace the fulltext. If you want to change that message, go to **Membership Pro -> Emails & Messages**, look at **General Messages** tab, find and change **Content Restricted Message**.
+## Set Up
 
-![Restricted message](restrict_messages.png)
+1. Go to **System -> Plugins**, find **System - Membership Pro Articles Restriction** and enable it.
+2. Edit a plan. A new tab called **Articles Restriction Settings** appears.
+3. In the **Categories** section, select the categories you want. All articles in these categories are restricted to subscribers of this plan.
+4. In the **Articles** section, select individual articles to restrict to subscribers of this plan. The form gives you empty rows; use the **+** button to add more.
+5. Save the plan.
 
-## Display plans in restriction message
+![Articles restriction settings on the plan form](article-restrictions-setup.png "Articles Restriction Settings tab")
 
-If you want to display the plans which users can subscribe to access restricted article, you can follow instructions below to set it up:
+If an article is selected for several plans (directly, or through its category), subscribers of any of these plans can access it.
 
-- Go to Extesnions -> Plugins, enable **Content - Membership Plans** plugin. Choose the layout you want to use to display plans in the plugin parameter.
-- Change the **Content Restricted Message** above, add the {membershipplans ids="[PLAN_IDS]"} syntax to the position you want to display the plan.
+>>>>> You can also choose the plans from the article itself. Enable the **Content - Membership Restriction** plugin and a **Membership Restriction** tab with a **Plans** field appears on the article edit form. It saves the same restriction data as the **Articles** section of the plan form.
+
+## Plugin Settings
+
+Open **System - Membership Pro Articles Restriction** in **System -> Plugins**.
+
+- **Redirect URL**: the page non-subscribers are sent to. It should list your subscription plans. Leave it empty and Membership Pro finds the best page automatically (the plan page when a single plan gives access, otherwise the plans or categories menu item, filtered to the required plans).
+- **Protection Method**: **Prevent Access to Article Detail Page** (redirect) or **Hide fulltext from none subscribers** (show intro text and message). Default **Prevent Access to Article Detail Page**.
+- **Display Articles in Profile**: when **Yes**, the [User Profile](/frontend-items/user-profile) shows a **My Articles** tab with the articles the subscriber can access. Default **No**.
+- **Allow Search Engine**: **No**, **Yes** or **Show teaser**. **Yes** lets search engine bots see the full content so it can be indexed. **Show teaser** shows the teaser (intro text and message) to the crawlers listed in **Teaser Crawlers** and the normal restriction to everyone else. Default **No**.
+- **Teaser Crawlers**: comma separated user-agent names, used when **Allow Search Engine** is **Show teaser**. The default list includes Googlebot, bingbot and the main social network crawlers.
+- **Intro Text Limit**: with **Hide fulltext from none subscribers**, if the article has no read more break, only this number of characters of the text is shown. Default **60**.
+- **Release Articles Older Than X Days**: articles whose publish date (or created date) is older than this number of days become free for everyone. Enter **0** (default) to disable.
+- **Setup Method**: **Advanced** (default) lets you pick articles one by one with an article selector. **Default** lists all published articles grouped by category, with checkboxes (slow on sites with many articles).
+- **Show On Frontend**: when **Yes**, the tab also appears on the frontend plan add/edit form. Default **No**.
+
+## Change the Restriction Message
+
+With **Hide fulltext from none subscribers**, the hidden text is replaced by the **Content Restricted Message**. Go to **Membership Pro -> Emails & Messages**, open the **General Messages** tab and edit **Content Restricted Message**. You can use these tags:
+
+- `[SUBSCRIPTION_URL]`: link to the plans page (the **Redirect URL**).
+- `[LOGIN_URL]`: link to the Joomla login page, which returns the visitor to the article after login.
+- `[PLAN_TITLES]`: titles of the plans that give access, separated by "OR".
+- `[PLAN_IDS]`: IDs of the plans that give access, separated by commas.
+
+![Content Restricted Message](restrict_messages.png "Content Restricted Message")
+
+With **Prevent Access to Article Detail Page**, the message shown after the redirect is a fixed text from the language file (you can change it with a Joomla language override of `OS_MEMBERSHIP_ARTICLE_ACCESS_RESITRICTED`).
+
+## Show the Plans in the Message
+
+To list the plans inside the message:
+
+1. Enable the [Content - Membership Plans](/plugins/content-membership-plans) plugin and choose a layout.
+2. Add `{membershipplans ids="[PLAN_IDS]"}` to the **Content Restricted Message** where you want the plans to appear.
