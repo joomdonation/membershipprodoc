@@ -1,36 +1,61 @@
 ---
 title: 'User''s Resources'
-media_order: 'frontend-subscriptions-management.png,manage-subscriptions-permission.png,my_downloads.png,my_pages.png,my_schedule_content.png,access_resources_from_profile.png'
+media_order: 'my_downloads.png,my_pages.png,my_schedule_content.png,access_resources_from_profile.png'
 ---
 
-Membership Pro allows you to give subscribers access to restricted resources when they sign up for your subscription plans. There are different menu options can be used to display a list of each of these resources to allow subscribers to access
+Membership Pro can give subscribers access to restricted resources when they sign up for a plan. Use these menu item types to show subscribers a list of the resources they can open. Each type lists only what the logged-in user is allowed to access.
+
+Create each menu item with **Menus**, then **New**, then **Select** next to **Menu Item Type**, and choose the type under **Membership Pro**.
 
 ## User's Documents
 
-If you use [Downloads Manager Plugin](/advanced-features/downloads-manager-plugin) to restrict access to documents for subscribers, you can create a menu item to link to **User's Documents** menu option of **Membership Pro**. Subscribers can then access to this menu item to see a list of documents which they can access and download the documents they want.
+Menu item type: **User's Documents**. It lists the documents the subscriber can download. Use it with the [Downloads Manager plugin](/advanced-features/downloads-manager-plugin). The plugin must be enabled.
+
+Options:
+
+- **Show Modified Date**: show the last modified date of each document. Default **No**.
+- **Intro Text**: text shown at the top of the page.
+
 ![My Downloads](my_downloads.png)
 
 ## My Pages
 
-If you use [this method](/resources-access-restriction#restrict-access-to-any-pages-urls) to restrict access to certain pages on your site for subscribers, you can create a menu item to link to **My Pages** menu option of **Membership Pro**. Subscribers can then access to this menu item to see a list of pages which they can access and access the page they want.
+Menu item type: **My Pages**. It lists the pages and URLs the subscriber can open. Use it with [URLs restriction](/resources-access-restriction/restrict-access-to-urls).
+
 ![My Pages](my_pages.png)
 
+## My Articles
+
+Menu item type: **My Articles**. It lists the Joomla articles the subscriber can access. Use it with [articles restriction](/resources-access-restriction/restrict-access-to-joomla-articles).
+
 ## User's Schedule Content
-You can create a menu item to link to **User's Schedule Content** menu option of **Membership Pro** to allow subscribers to access these Schedule Content (Joomla articles) setup by administrator for each subscription plan
+
+Menu item type: **User's Schedule Content**. It lists the scheduled (drip feed) articles available to the subscriber. See [Schedule Drip Feed Content](/advanced-features/schedule-drip-feed-content-plugin). The **System - Membership Schedule Content** plugin must be enabled, or the page shows a message.
+
+Options:
+
+- **Select Plan**: show the scheduled content of this plan. If a subscriber has several plans with scheduled content, a plan dropdown lets them switch.
+- **Intro Text**: text shown at the top of the page.
 
 ![My Schedule Content](my_schedule_content.png)
 
-## User's Schedule K2 Items
-You can create a menu item to link to **User's Schedule K2 Items** menu option of **Membership Pro** to allow subscribers to access these Schedule Content (K2 items) setup by administrator for each subscription plan
+## Other Resource Menu Item Types
 
-![My Schedule K2 Items](my_schedule_content.png)
+These types work the same way and use the matching plugins:
 
-## Access to restricted resources from User Profile
-Beside giving subscribers access to restricted resources via menu items, you can also give them access to restricted resources when they access to User Profile
+- **My K2 Items**: K2 items the subscriber can access.
+- **User's Schedule K2 Items**: scheduled K2 items.
+- **User's Schedule SP Page Builder Pages**: scheduled SP Page Builder pages.
+- **My Files**: files you upload for individual users. Upload them to `media/com_osmembership/userfiles/<username>` or `media/com_osmembership/userfiles/<userid>`.
+- **Download Ids**: the download IDs available to the logged-in user.
 
-1. If you restrict access to Joomla Articles, you can go to Extensions -> Plugins, find the plugin **Membership Pro Articles Restriction**, set **Display Articles in Profile** parameter to **Yes**. Subscribers now will see a tab called **My Articles** on profile page which display a list of restricted articles which they can access and access to the articles they want.
-2. If you restrict access to Joomla Pages/Urls, you can go to Extensions -> Plugins, find the plugin **Membership Pro URLs Restriction**, set **Display Urls in Profile** parameter to **Yes**. Subscribers now will see a tab called **My Pages** on profile page which display a list of restricted pages/urls which they can access and access to the page they want.
-3. If you restrict access to documents,  Subscribers now will see a tab called **My Downloads** on profile page which display a list of restricted documents which they can access and download the document they want.
-4. If you use **Schedule Content** feature, Subscribers now will see a tab called **My Schedule Content** on profile page which display a list of schedule artilces which they can access and access to the artile they want
+## Show Resources in the User Profile
 
-![Access to restricted resources from profile](access_resources_from_profile.png)
+Instead of separate menu items, you can show resources as tabs on the [User Profile](/frontend-items/user-profile) page.
+
+1. **My Articles**: go to **System -> Plugins**, edit **System - Membership Pro Articles Restriction** and set **Display Articles in Profile** to **Yes**.
+2. **My Pages**: edit **System - Membership Pro URLs Restriction** and set **Display Urls In Profile** to **Yes**.
+3. **My Downloads**: shown automatically when you use the Downloads Manager plugin.
+4. **My Schedule Content**: shown automatically when you use Schedule Content.
+
+![Access resources from the user profile](access_resources_from_profile.png)

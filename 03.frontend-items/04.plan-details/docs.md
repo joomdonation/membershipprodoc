@@ -3,10 +3,20 @@ title: 'Plan Details'
 media_order: plan_details.png
 ---
 
-The **Plan Details** page shows a plan's subscription length, pricing, description, and other details. Users can open it from the plans list or a menu item and click Sign Up to subscribe.
+The Plan Details page shows one plan's duration, price, description and other details, with a **Sign Up** button. Visitors reach it from a plans list, or you can link to it directly from a menu item.
 
 ![Plan Details](plan_details.png)
 
-To use this layout, you can create a menu item to link to **Plan Detail** menu option of **Membership Pro**. Beside common Joomla menu items parameters, these menu options support the following parameters specific to Membership Pro:
+## Create the Menu Item
 
-- **Select Plan**: Choose the plan you want to display when users click on this menu item. You need to choose a valid/publish plan for this parameter
+1. Go to **Menus**, open your menu and click **New**.
+2. Click **Select** next to **Menu Item Type**, then choose **Membership Pro -> Plan Detail**.
+3. Set the options below, then save.
+
+## Menu Item Options
+
+Besides the common Joomla menu item options, this menu item type has these options:
+
+- **Select Plan** (required): the plan to display. Choose a published plan.
+- **Show Plan Information**: show details such as duration, price and setup fee. Default **Yes**.
+- **Plan Information Position**: where the information is shown: **Right** (default), **Top** or **Bottom**. Available when **Show Plan Information** is **Yes**.
