@@ -1,68 +1,75 @@
 ---
 title: 'Conditional Text'
-media_order: 'sms_reminder_plugin_settings.png,plug_membershiprosms_nexmo.zip,plug_membershiprosms_twilio.zip,sms_reminder_settings.png'
 ---
 
-Starting with version 2.23.0, Membership Pro can show text in invoices and messages when a tag meets a condition. You can use any supported tag in the condition.
+Starting with version 2.23.0, Membership Pro can show a block of text only when a tag has a given value. Use it to send different wording to new subscribers and renewals, or to show a note only on pending subscriptions, without creating separate messages.
 
-{mpShowText [FIRST_NAME]=Tuan}This text will be shown if data entered into first_name field is Tuan{/mpShowText}
+## Syntax
 
-{mpShowText [PUBLISHED]=0}This text will be shown if published = 0, mean subscription status is Pending{/mpShowText}
+```
+{mpShowText [TAG]=value}Text to show{/mpShowText}
+```
 
-{mpShowText [PUBLISHED]=1}This text will be shown if published = 1, mean subscription status is Active{/mpShowText}
+Membership Pro replaces `[TAG]` with its real value, then compares it with the value you typed. If the condition is true, it shows the text. If not, the whole block is removed. The text can span several lines and can contain HTML.
 
-{mpShowText [PLAN_ID]=3}This text will be shown if the plan of the subscription has ID = 3{/mpShowText}
+Conditional text works in:
 
-{mpShowText [ACT]=renew}This text will be shown if the subscription is a renewal subscription{/mpShowText}
+- Emails (the final email body)
+- The subscription complete (thank you) message
+- Invoices and PDF output, such as membership cards
 
-{mpShowText [ACT]=upgrade}This text will be shown if the subscription is a upgrade subscription{/mpShowText}
+>>>>> Use the same tags you use in [Emails & Messages](/basic-setup/emails-messages). Tags are replaced before the condition is checked.
 
-{mpShowText [ACT]=subscribe}This text will be shown if the subscription is a new subscription{/mpShowText}
+## Operators
 
-You can also put the text on multiple lines.
+| Operator | Meaning |
+|---|---|
+| `=` | Equal |
+| `~` | Not equal |
+| `>` or `gt` | Greater than |
+| `<` or `lt` | Less than |
 
-{mpShowText [FIRST_NAME]=Tuan}
-This text will be shown if data entered into first_name field is Tuan
-{/mpShowText}
+The operators `>` and `<` compare numbers. Spaces around the tag and the value are ignored.
 
-{mpShowText [PUBLISHED]=0}
-This text will be shown if published = 0, mean subscription status is Pending
-{/mpShowText}
+## Examples
 
-{mpShowText [PUBLISHED]=1}
-This text will be shown if published = 1, mean subscription status is Active
-{/mpShowText}
+Show text to one person:
 
-{mpShowText [PLAN_ID]=3}
-This text will be shown if the plan of the subscription has ID = 3
-{/mpShowText}
+```
+{mpShowText [FIRST_NAME]=Tuan}This text is shown if the first name is Tuan.{/mpShowText}
+```
 
+Show text depending on the subscription status (`0` = Pending, `1` = Active):
+
+```
+{mpShowText [PUBLISHED]=0}Your subscription is pending until we receive your payment.{/mpShowText}
+{mpShowText [PUBLISHED]=1}Your subscription is active.{/mpShowText}
+```
+
+Show text for one plan only (use the plan ID):
+
+```
+{mpShowText [PLAN_ID]=3}This text is shown only for the plan with ID 3.{/mpShowText}
+```
+
+Show text depending on the type of subscription. `[ACT]` is `subscribe` for a new subscription, `renew` for a renewal, or `upgrade` for an upgrade:
+
+```
+{mpShowText [ACT]=renew}Thank you for renewing your membership.{/mpShowText}
+{mpShowText [ACT]=upgrade}Thank you for upgrading your membership.{/mpShowText}
+{mpShowText [ACT]=subscribe}Welcome to our membership!{/mpShowText}
+```
+
+Use several lines:
+
+```
 {mpShowText [ACT]=renew}
-This text will be shown if the subscription is a renewal subscription
+Thank you for renewing your membership.
 {/mpShowText}
+```
 
-{mpShowText [ACT]=upgrade}
-This text will be shown if the subscription is a upgrade subscription
-{/mpShowText}
+Show text for everyone except one plan:
 
-{mpShowText [ACT]=subscribe}
-This text will be shown if the subscription is a new subscription
-{/mpShowText}
-
-Use the same tags you use in email messages. Membership Pro substitutes the tag value before evaluating the condition. It displays the text only when the condition is met.
-
-Supported operators: **>**, **<**, **=**, **~**, **@** :
-
-**>**    :  Greater
-
-**gt**   :  Greater
-
-**<**    :  Smaller
-
-**lt**    :  Smaller
-
-**=**    :  Equal
-
-**~**    :  Different
-
-**@**   : Include
+```
+{mpShowText [PLAN_ID]~3}This text is hidden for the plan with ID 3.{/mpShowText}
+```
