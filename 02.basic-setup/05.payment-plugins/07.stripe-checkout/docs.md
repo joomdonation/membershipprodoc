@@ -4,7 +4,7 @@ visible: true
 media_order: signing_secret.png
 ---
 
-The Stripe Checkout plugin (`os_stripecheckout`) sends subscribers to a payment page hosted by Stripe. It supports recurring payments. It is sold separately and does not come with Membership Pro.
+The Stripe Checkout plugin (`os_stripe`) sends subscribers to a payment page hosted by Stripe. It supports recurring payments. It is sold separately and does not come with Membership Pro.
 
 ## Install the Plugin
 
