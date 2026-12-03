@@ -6,82 +6,109 @@ taxonomy:
         - docs
 ---
 
-Subscribers must pay for a paid plan (price > 0) before their subscription becomes active.
+Subscribers must pay for a paid plan (price greater than 0) before their subscription becomes active. Payment plugins connect Membership Pro to the payment gateways that collect this money.
 
-In order to receiving online payment from your subscribers, you will need to configure Membership Pro to use the payment plugins you want. When you install Membership Pro, there are 4 payment plugins installed with it by default: **Paypal** (Paypal payment standard), **Authorize.net (AIM)**, **Eway** and **Offline Payment**.
+Membership Pro ships with four payment plugins: **PayPal** (`os_paypal`, PayPal Payment Standard), **Authorize.net** (`os_authnet`), **Eway** (`os_eway`) and **Offline Payment** (`os_offline`). Other plugins are distributed separately. Install the ones you need, configure them, and publish only the ones you want subscribers to see.
 
-To open Payment Plugins Management page, there are 3 different ways:
-1. Access to **Components** -> **Membership Pro** -> **Payment Plugins**
-2. Access to Membership Pro Dashboard, then click on **Payment Plugins** icon.
-3. On any pages in Membership Pro, access to **Setup** -> **Payment Plugins** menu item.
+## Available Payment Plugins
 
-![Payment Plugins Mamangement](payment-plugins.png)
+Each plugin has its own page with setup instructions:
 
->>>>> Right now, we only have 5 payment plugins support recurring payment feature. It is: Paypal, Paypal Pro, Authorize.net and Stripe, Mollie. All other payment plugins only support onetime payment
+- [PayPal](/basic-setup/payment-plugins/paypal)
+- [Authorize.net](/basic-setup/payment-plugins/authorize-net)
+- [Offline Payment](/basic-setup/payment-plugins/offline-payment)
+- [Eway](/basic-setup/payment-plugins/eway)
+- [PayPal Pro](/basic-setup/payment-plugins/paypal-pro)
+- [Stripe](/basic-setup/payment-plugins/stripe)
+- [Stripe Checkout](/basic-setup/payment-plugins/stripe-checkout)
+- [Worldpay](/basic-setup/payment-plugins/worldpay)
+- [PayPal Standard Checkout](/basic-setup/payment-plugins/paypal-standard-checkout)
+- [Payrexx](/basic-setup/payment-plugins/payrexx)
+- [Square Hosted Checkout](/basic-setup/payment-plugins/square-hosted-checkout)
+- [Authorize.net Accept Hosted](/basic-setup/payment-plugins/authorize-net-accept-hosted)
+- [Rapyd Hosted Checkout](/basic-setup/payment-plugins/rapyd-hosted-checkout)
+- [Square Card](/basic-setup/payment-plugins/square-card)
 
+## Open the Payment Plugins Screen
 
->>>>> When subscribers sign up for a recurring subscription plan, only recurring payment plugins are available for them to select. For example, even you publish **Eway** plugin, it will still not available on the subscription form of recurring subscription plan because **Eway** plugin doens't support recurring payment.
+Use any of these ways:
 
-## Install New Payment Plugin
+1. Go to **Components -> Membership Pro -> Payment Plugins**.
+2. Open the Membership Pro dashboard and click the **Payment Plugins** icon.
+3. On any Membership Pro screen, open the **Setup -> Payment Plugins** menu item.
 
-Sometimes, you will need to use a payment plugin which doesn't come with Membership Pro by default. In this case, you might have to purchase these payment plugins at [https://joomdonation.com/payment-plugins/membership-pro-payment-plugins.html](https://joomdonation.com/payment-plugins/membership-pro-payment-plugins.html)  (if it is available) or develop it yourself (or hire someone to develop it for you). Once you got the payment plugin, you will need to install it.  Please follow the step below to install a payment plugin:
-1.  Go to **Membership Pro** -> **Payment Plugins**
-2.  Scroll to bottom of the page.
-3.  Click the **Choose File** button to browse for the payment plugin.
-4.  Click the **Install** button to process the installation.
+![Payment Plugins management](payment-plugins.png "Payment Plugins management")
 
-![install-payment-plugin](install-payment-plugin.png "install-payment-plugin")
+The list shows each plugin's **Name**, **Title**, **Author**, **Author Email**, whether it supports recurring payments (**Support Recurring**), its **Published** status and its **ID**. You can search the list, filter it by state and drag plugins to change their order.
+
+## Recurring Payments
+
+>>>>> Plugins that support recurring payments: PayPal, PayPal Pro, Authorize.net, Stripe, Stripe Checkout, iDEAL/Mollie and PayFast. The **Support Recurring** column of the list shows this for each installed plugin. All other plugins only support one-time payments.
+
+When a subscriber signs up for a recurring plan, only recurring-capable plugins are offered. Offline payment plugins are always offered as well. For example, **Eway** does not support recurring payments, so it does not appear on the subscription form of a recurring plan, even when it is published.
+
+## Install a New Payment Plugin
+
+Some plugins do not come with Membership Pro. You can buy them at [joomdonation.com](https://joomdonation.com/payment-plugins/membership-pro-payment-plugins.html) (if available), or develop one yourself. To install a plugin:
+
+1. Go to **Components -> Membership Pro -> Payment Plugins**.
+2. Scroll to the **Install New Plugin** section at the bottom of the page.
+3. Click **Choose File** and select the plugin package (a `.zip` file).
+4. Click **Install**.
+
+The new plugin is added **unpublished**. Edit it, enter its settings and publish it.
+
+![Install a payment plugin](install-payment-plugin.png "Install a payment plugin")
 
 ## Common Tasks
 
-### Unpublish un-used payment plugins
-It is very likely that you won't use all of the 4 payment plugins come with Membership Pro out of the box, so you will need to unpublish the one you don't want to use. There are two ways to unpublish a payment plugin:
-1. Click on the green (published) icon in the Published column.
-2. Check on the checkbox next to the payment plugin, then click the **Unpublish** button in the toolbar.
+### Unpublish Unused Plugins
 
-### Change title of payment plugin
+You probably won't use all four default plugins, so unpublish the ones you don't need. Either:
 
-You might want to change the title of the payment plugin to make it easier to understand to your end users. For example, you might want to change the title from **Authorize.net** to **Creditcard**....
+- Click the green **Published** icon of the plugin, or
+- Tick the plugin's checkbox and click **Unpublish** in the toolbar.
 
-To change title of the payment plugin, please click the payment plugin to edit, change the title to suit your needs, then press Save button on the toolbar to apply the change.
+### Change the Title of a Plugin
 
-## Translate payment plugin title
+The title is what subscribers see on the subscription form. For example, you can change **Authorize.net** to **Credit Card**.
 
-If your site is a multilingual website and want the title of the payment plugin change depend on the language user uses in the frontend, you need to do some steps below:
-1. Use a language item for title of the payment plugin. For example, change the title to OS_PAYPAL instead of Paypal
-2. Go to **Membership Pro => Translation**, click the **New Item** button in the toolbar. Then enter a new language item for the payment method title. Press save
-3. Translate the new language item which you just created.
+1. Click the plugin to edit it.
+2. Change **Title**.
+3. Click **Save**.
 
-### Using icons for payment methods
-By default, Membership Pro displays title of payment methods on registration form. Starting with version 2.7.0, you can choose to display payment method icons instead.
-Membership Pro has many payment method icons come with it by default. In case you use a payment methods which doesn't have icon available, get the icon (maybe from the payment gateway website), upload to **media/com_osmembership/assets/images/paymentmethods** folder to make it available for using. Below are list of icons available by default:
-1. os_paypal.png
-2. os_authnet.gif
-3. os_eway.gif
-4. os_stripe.png
-5. beanstream-logo.jpg
-6. os_braintree.jpg
-7. os_ccavenue.gif
-8. os_creditcard.gif
-9. os_eselect.gif
-10. os_express_checkout.png
-11. os_firstdatae4.png
-12. os_gocardless.png
-13. os_moip.gif
-14. os_offline.png
-15. os_pagseguro.gif
-16. os_payfast.png
-17. os_paymill.png
-18. os_paypal_pro.gif
-19. os_paypoint.png
-20. os_realex.jpg
-21. os_saferpay.png
+The plugin edit screen also has an **Access** field to limit the plugin to a Joomla access level. Plugin settings are on the right, in the **Plugin Parameters** section.
 
-To show the icon of payment method, please click on the payment plugin to edit, select the icon you want to use for payment plugin. In case the payment plugin you are using doesn't have **Icon** parameter yet, please look at **components/com_osmembership/plugins** folder, find the xml file of that payment plugin (for example, os_ideal.xml, add the icon parameter like below to the XML file, then you will see the parameter available
+### Translate the Title of a Plugin
 
-<field name="icon" type="imagelist" directory="media/com_osmembership/assets/images/paymentmethods" label="Icon"
-                       description="If you want to show icon instead of payment method title on the subscription form, upload it to media/com_osmembership/assets/images/paymentmethods folder and select the icon here" />
+On a multilingual site, you can show a different title for each frontend language.
 
-### Make a payment plugin selected by default
+1. Edit the plugin and enter a language key as the title, for example `OS_PAYPAL`.
+2. Go to **Membership Pro -> Translation** and click **New Item**.
+3. Enter the language key and its translation for each language, then click **Save**.
 
-When the subscription form is being displayed, the first payment plugin will be selected by default. So if you want a payment plugin to be selected, you can change the ordering of the payment plugin so that it will be the first plugin on the list and it will be selected by default.
+### Show Icons Instead of Titles
+
+By default, the subscription form shows the title of each payment method. You can show an icon instead.
+
+1. Edit the plugin.
+2. Choose an image in the **Icon** setting.
+3. Save.
+
+Icons come from the `media/com_osmembership/assets/images/paymentmethods` folder. If your gateway has no icon there, upload one (for example from the gateway's website) to that folder, then select it. The icons available by default are:
+
+`beanstream-logo.jpg`, `os_authnet.gif`, `os_braintree.jpg`, `os_ccavenue.gif`, `os_creditcard.gif`, `os_eselect.gif`, `os_eway.gif`, `os_express_checkout.png`, `os_firstdatae4.png`, `os_gocardless.png`, `os_moip.gif`, `os_offline.png`, `os_pagseguro.gif`, `os_payfast.png`, `os_paymill.png`, `os_paypal.png`, `os_paypal_pro.gif`, `os_paypoint.png`, `os_realex.jpg`, `os_saferpay.png`, `os_stripe.png`
+
+If a plugin has no **Icon** setting, open its XML file in `components/com_osmembership/plugins` (for example `os_ideal.xml`) and add this line inside its `basic` fieldset:
+
+```xml
+<field name="icon" type="imagelist" directory="media/com_osmembership/assets/images/paymentmethods" label="Icon" />
+```
+
+### Choose the Default Payment Method
+
+The first published plugin in the list is selected by default on the subscription form. To change the default, drag the plugin to the top of the list on the **Payment Plugins** screen.
+
+### Add a Processing Fee
+
+Most plugins have **Payment Processing Fee ($)** (a fixed amount) and **Payment Processing Fee (%)** settings. Enter a value to charge subscribers the gateway's fee on top of the plan price.

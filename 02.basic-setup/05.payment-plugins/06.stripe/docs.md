@@ -3,16 +3,15 @@ title: Stripe
 visible: true
 ---
 
-## Installation
-When you purchase the payment plugin, you will receive a zip file called **os_osm_stripe_unzip_first.zip**. Unzip that file, you will get the file **os_osm_stripe.zip**. Go to Membership Pro -> Payment Plugins to install it as any other payment plugin. See [https://docs.joomdonation.com/membershippro/basic-setup/payment-plugins#install-new-payment-plugin](/basic-setup/payment-plugins#install-new-payment-plugin) for installation instructions if needed.
+The Stripe plugin (`os_stripe`) lets subscribers pay by credit card on your site through Stripe. It supports recurring payments. It is sold separately and does not come with Membership Pro.
 
-## Configuration
-1. Click on the payment plugin to edit, enter payment plugin parameters, then publish it. You can follow instructions at https://stripe.com/docs/keys#api-keys to get API Keys from your Stripe account to enter into payment plugin parameters.
+## Install the Plugin
 
-2. If you use recurring subscription plans, you will need to log in to your Stripe account, add a "Webhook URL" below (see https://stripe.com/docs/webhooks/setup#add-endpoint-dashboard for instructions to add webhook)
+After you buy the plugin, unzip **os_osm_stripe_unzip_first.zip** to get **os_osm_stripe.zip**. Install that file in **Membership Pro -> Payment Plugins** like any other payment plugin. See [Install a New Payment Plugin](/basic-setup/payment-plugins#install-a-new-payment-plugin) for the steps.
 
-https://domain.com/index.php?option=com_osmembership&task=recurring_payment_confirm&payment_method=os_stripe
+## Configure the Plugin
 
-(Of course, need to replace https://domain.com/ with your website url)
-
-Stripe will also asks you for the event for webhook, just select **invoice.payment_succeeded** in this case
+1. Click the plugin to edit it, enter its settings and publish it. Get the API keys from your Stripe account by following [Stripe's instructions](https://stripe.com/docs/keys#api-keys).
+2. If you use recurring plans, add a webhook endpoint in your Stripe account (see [Stripe's instructions](https://stripe.com/docs/webhooks/setup#add-endpoint-dashboard)):
+   - **URL**: `https://domain.com/index.php?option=com_osmembership&task=recurring_payment_confirm&payment_method=os_stripe`. Replace `domain.com` with your domain.
+   - **Event**: select `invoice.payment_succeeded`.

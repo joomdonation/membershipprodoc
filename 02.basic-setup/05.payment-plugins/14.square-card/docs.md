@@ -40,7 +40,7 @@ Go to **Membership Pro** -> **Payment Plugins** and open the Square Card payment
 
 | Parameter | Description |
 | --- | --- |
-| **Environment** | Select **Sandbox** for testing or **Live** to accept real payments. Square calls the live environment **Production**. |
+| **Environment** | Select **Sandbox** for testing or **Live** to accept real payments. Square calls the live environment **Production**. Default **Live**, so change it to **Sandbox** before you test. |
 | **Application ID** | Enter the Application ID for the selected environment from Square's **Credentials** page. |
 | **Access Token** | Enter the Access Token for the selected environment from Square's **Credentials** page. For your own Square account, use the production personal access token when going live. |
 | **Location ID** | Enter the Location ID for the selected environment from Square's **Locations** page. This identifies the location that receives the payment. |
@@ -87,6 +87,10 @@ After testing successfully:
 6. Make a small real payment and check both the subscription in Membership Pro and the transaction in your Square account.
 
 Live payments charge the card. Square's Sandbox test cards cannot be used in Live mode.
+
+## Refunds
+
+When you refund a subscription in Membership Pro, the plugin sends a refund for the subscription's gross amount to Square. Check the refund in your Square dashboard as well.
 
 ## Troubleshooting
 
