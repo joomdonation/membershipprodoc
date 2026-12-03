@@ -4,23 +4,33 @@ media_order: task-delete-old-subscriptions.png
 published: true
 ---
 
-This task deletes subscriptions older than the configured Number Of Years (10 years by default). Most sites do not need this task. Follow these steps if you need to use it.
+This task permanently deletes subscription records that were created more than a number of years ago. Most sites do not need it. Use it only if you must remove old personal data, for example to follow a data retention policy.
 
-## Create and configure the scheduled task
+- **Task type**: **Membership Pro - Delete Old Subscriptions** (`membershippro.deleteOldSubscriptions`)
 
-1. Go to **System -> Plugins** and make sure the **Task - Membership Pro** plugin is enabled.
-2. Go to **System -> Scheduled Tasks** and click New in the toolbar. Select the **Membership Pro - Delete Old Subscriptions** task type.
-3. Configure the required parameters and save the task.
+## How It Works
 
-![task-delete-old-subscriptions](task-delete-old-subscriptions.png "task-delete-old-subscriptions")
+Each time the task runs, it deletes **all** subscriptions whose creation date is at least **Years to delete old subscriptions after** years (counted as 365 days each) ago, together with their custom field values. There is no limit per run.
 
-## Task Basic Fields
-This scheduled task should not be run so often. Run it every few days should be enough. So you can setup **Basic Fields** to following values
+>>>>>> The task checks only the creation date, not the status. A subscription created 11 years ago is deleted even if it is still **Active** (a lifetime membership, for example). Deleted records cannot be restored, so make a database backup before you enable the task.
 
-- **Execution Rule**: Set to **Interval, Months**
-- **Interval in Months**: Set to the number you want, for example, if you set it to 3, the task will be run every 3 months.
-- **Execution Day**: Choose the day in month you want the task to be executed (for example, set it to 1 and it will be run on the first day of month)
-- **Execution Time (UTC)**: Choose the time in the day the task will be executed, for example 10:00 AM.
+## Create the Task
 
-## Task Parameters
-- **Years to delete old subscriptions after**:  Enter a number here (for example 10) and subscription records older than that number of years will be deleted each time the task is executed.
+1. Go to **System -> Plugins** and make sure **Task - Membership Pro** is enabled.
+2. Go to **System -> Scheduled Tasks** and click **New**. Select the **Membership Pro - Delete Old Subscriptions** task type.
+3. Set the execution rule and parameters below, then save.
+
+![Delete Old Subscriptions task](task-delete-old-subscriptions.png "task-delete-old-subscriptions")
+
+### Execution Rule
+
+Running it once every few months is enough:
+
+- **Execution Rule**: **Interval, Months**
+- **Interval in Months**: **3**
+- **Execution Day**: for example **1**, the first day of the month.
+- **Execution Time (UTC)**: a quiet time, for example **02:00**.
+
+### Task Parameters
+
+- **Years to delete old subscriptions after**: subscriptions created this many years ago or more are deleted. Default **10**, minimum **5**.

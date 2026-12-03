@@ -4,17 +4,33 @@ media_order: scheduled-task-update-subscription-status.png
 published: true
 ---
 
-This task marks subscriptions as expired after their expiration date and grace period have passed. If you use this task, disable the [System - Membership Pro Update Subscribers Status plugin](/plugins/update-subscribers-status).
+Subscriptions do not expire by themselves. This task changes active subscriptions to **Expired** once their end date, plus the grace period, has passed.
 
-1. Go to **System -> Plugins** and make sure the **Task - Membership Pro** plugin is enabled.
-2. Go to **System -> Scheduled Tasks** and click New in the toolbar. Select the **Membership Pro - Update Subscriptions Status** task type.
-3. Configure the required parameters and save the task.
+- **Task type**: **Membership Pro - Update Subscriptions Status** (`membershippro.updateSubscriptionsStatus`)
 
+## How It Works
 
-## Task Basic Fields
-This scheduled task should be run several times per day. Each time it runs, it will send reminder to 10 - 20 subscribers, so you can setup **Basic Fields** to following values
+Each time the task runs, it takes up to **20** subscriptions that:
 
-- **Execution Rule**: Set to **Interval, Hours**
-- **Interval in Hours**: The value of this parameter depends on your estimation about how many subscriptions will be expired per day. Each time the scheduled task run, it will update status of maximum 20 subscriptions. Set this parameter to 1 hour for example, in a day, it will be able to update about 24 x 20 = 480 subscriptions and it will be more than enough. If you have small number of subscriptions expires per day, reduce this to 2, 4 6 or more hours...if needed. In general, set it to 1 or 2 hours would be OK for almost all sites. 
+- have status **Active**,
+- belong to a plan that is not a lifetime plan, and
+- have an end date in the past (UTC). If you set a **Grace Period** in **Membership Pro -> Configuration**, the end date plus the grace period (in minutes, hours or days) must be in the past.
 
-![scheduled-task-update-subscription-status](scheduled-task-update-subscription-status.png "scheduled-task-update-subscription-status")
+For each subscription, the task sets the status to **Expired** and triggers the `onMembershipExpire` event, so other plugins can react (for example to remove the user from a Joomla group, see [Joomla Groups Integration](/joomla-groups-integration)). The task sends no email.
+
+The task does the same job as the [System - Membership Pro Update Subscribers Status](/plugins/update-subscribers-status) plugin, which is not converted automatically when you update. **If you use this task, disable that plugin**, so the work is not done twice.
+
+## Create the Task
+
+1. Go to **System -> Plugins** and make sure **Task - Membership Pro** is enabled.
+2. Go to **System -> Scheduled Tasks** and click **New**. Select the **Membership Pro - Update Subscriptions Status** task type.
+3. Set the execution rule below, then save. The task has no other parameters.
+
+![Update Subscriptions Status task](scheduled-task-update-subscription-status.png "scheduled-task-update-subscription-status")
+
+### Execution Rule
+
+- **Execution Rule**: **Interval, Hours**
+- **Interval in Hours**: **1** or **2** is right for almost all sites.
+
+Because each run handles at most 20 subscriptions, running every hour expires up to 24 x 20 = 480 subscriptions a day. Increase the frequency (for example every 15 minutes with **Interval, Minutes**) if many subscriptions end on the same day.

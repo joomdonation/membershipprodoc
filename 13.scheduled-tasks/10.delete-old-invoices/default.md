@@ -4,19 +4,24 @@ media_order: task-delete-old-invoices.png
 published: true
 ---
 
-Membership Pro stores each generated invoice PDF on your server. To save hosting space, this task deletes invoice PDFs more than one day old each time it runs.
+Membership Pro saves a PDF file on your server each time it generates an invoice. This task deletes these files after one day to save disk space.
 
-## Create and configure the scheduled task
+- **Task type**: **Membership Pro - Delete Old Invoices** (`membershippro.deleteOldInvoicesPDF`)
 
-1. Go to **System -> Plugins** and make sure the **Task - Membership Pro** plugin is enabled.
-2. Go to **System -> Scheduled Tasks** and click New in the toolbar. Select the **Membership Pro - Delete Old Invoices** task type.
-3. Configure the required parameters and save the task.
+## How It Works
 
-![task-delete-old-invoices](task-delete-old-invoices.png "task-delete-old-invoices")
+Each time the task runs, it deletes the `.pdf` files in `media/com_osmembership/invoices` that were last modified more than 24 hours ago. The invoice data stays in the database, and Membership Pro generates the PDF again when it is needed (for example when a subscriber downloads the invoice). Subscriptions and invoice numbers are not affected. The task has no parameters.
 
-## Task Basic Fields
-This scheduled task should not be run so often. Run it every few days should be enough. So you can setup **Basic Fields** to following values
+## Create the Task
 
-- **Execution Rule**: Set to **Interval, Days**
-- **Interval in Days**: Set to the number you want, for example, if you set it to 7, the task will be run every 7 days.
-- **Execution Time (UTC)**: Choose the time in the day the task will be executed, for example 10:00 AM.
+1. Go to **System -> Plugins** and make sure **Task - Membership Pro** is enabled.
+2. Go to **System -> Scheduled Tasks** and click **New**. Select the **Membership Pro - Delete Old Invoices** task type.
+3. Set the execution rule below, then save.
+
+![Delete Old Invoices task](task-delete-old-invoices.png "task-delete-old-invoices")
+
+### Execution Rule
+
+- **Execution Rule**: **Interval, Days**
+- **Interval in Days**: **7**
+- **Execution Time (UTC)**: a quiet time, for example **10:00**.

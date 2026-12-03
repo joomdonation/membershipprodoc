@@ -4,18 +4,37 @@ published: true
 media_order: scheduled-task-calculate-subscriber-coordinates.png
 ---
 
-This scheduled task is used to calculate coordinates of subscriptions based on the address data of that subscription record, store the coordinates for the subscription so that members can be displayed on a map. You need to use this scheduled task if you want to display members on a map, see **[Display Members List](/frontend-items/display-members-list)** for more information and have subscription records created before enabling map on the menu item parameters.
+To show members on a map, Membership Pro needs the latitude and longitude of each subscription. This task finds the coordinates of subscriptions that do not have them yet, using the address stored in the subscription.
 
-1. Go to **System -> Plugins** and make sure the **Task - Membership Pro** plugin is enabled.
-2. Go to **System -> Scheduled Tasks** and click New in the toolbar. Select the **Membership Pro - Calculate Subscribers Coordinates** task type.
-3. Configure the required parameters and save the task.
+- **Task type**: **Membership Pro - Calculate Subscribers Coordinates** (`membershippro.geocodeSubscriptions`)
 
-Please note that this scheduled task is only used to calculate coordinates of subscriptions created before the scheduled task is created. For new subscriptions, it will calculate automatically by Membership Pro when the subscription created (by enabling Calculate Coordinates parameter in **System - Membership Pro** plugin. So once the task created, you just need to leave it to run for few days to calculate coordinates for existing subscriptions, and then you can disable it.
+## When You Need It
 
-## Task Basic Fields
-This scheduled task should be run several times per day. Each time it runs, it will send reminder to 10 - 20 subscribers, so you can setup **Basic Fields** to following values
+Use this task when you want to display members on a map (see [Display Members List](/frontend-items/display-members-list)) and you have subscriptions created before coordinates were calculated.
 
-- **Execution Rule**: Set to **Interval, Hours**
-- **Interval in Hours**: The value of this parameter depends on your estimation about how many subscriptions will be expired per day. Each time the scheduled task run, it will process maximum 20 subscriptions. Set this parameter to 1 hour for example, in a day, it will be able to update about 24 x 20 = 480 subscriptions and it will be more than enough. In general, set it to 1 or 2 hours would be OK for almost all sites. 
+New subscriptions are geocoded automatically when they are saved, if you enable **Calculate Coordinates** in the **System - Membership Pro** plugin. The task only fills in older records. Create it, let it run until all existing subscriptions are processed, then disable it.
 
-![scheduled-task-calculate-subscriber-coordinates](scheduled-task-calculate-subscriber-coordinates.png "scheduled-task-calculate-subscriber-coordinates")
+## How It Works
+
+Each time the task runs, it takes up to **Number Subscriptions Per Run** subscriptions (newest first) that have no coordinates and have at least an address, city or country. It builds the address from address, address 2, city, state, zip and country (the default country of the configuration is used when the subscription has none) and asks the geocoding provider for the coordinates. The task waits one second between two requests to respect the provider's usage policy, so a run takes at least as many seconds as it processes subscriptions.
+
+- The coordinates are saved on the subscription. If the subscription belongs to a registered user, all subscriptions of that user get the same coordinates.
+- If the provider finds nothing, the subscription is saved with coordinates 0, 0 so that it is not tried again.
+
+## Create the Task
+
+1. Go to **System -> Plugins** and make sure **Task - Membership Pro** is enabled.
+2. Go to **System -> Scheduled Tasks** and click **New**. Select the **Membership Pro - Calculate Subscribers Coordinates** task type.
+3. Set the execution rule and parameters below, then save.
+
+![Calculate Subscribers Coordinates task](scheduled-task-calculate-subscriber-coordinates.png "scheduled-task-calculate-subscriber-coordinates")
+
+### Execution Rule
+
+- **Execution Rule**: **Interval, Hours**
+- **Interval in Hours**: **1** is enough for most sites. With the default of 10 subscriptions per run, the task processes up to 240 subscriptions a day.
+
+### Task Parameters
+
+- **Geocoding Provider**: the service used to find coordinates. The only option is **OpenStreetMap (Nominatim)**, which is the default.
+- **Number Subscriptions Per Run**: how many subscriptions are processed per run. Default **10**, minimum **1**. Keep it low: each subscription takes at least one second and the run must finish before PHP's time limit.
