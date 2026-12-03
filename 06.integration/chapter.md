@@ -2,7 +2,9 @@
 title: Integration
 ---
 
-Connect Membership Pro to mailing lists and synchronize subscriber details with Joomla User Profile and third-party profile extensions.
+Connect Membership Pro to newsletter services and keep subscriber details in sync with Joomla user profiles and community extensions.
 
-- [Newsletter Integration](/integration/newsletters-integration). Add subscribers to newsletter mailing lists.
-- [Synchronize Profile Data](/integration/synchronize-profile-data). Keep profile data in sync across extensions.
+## In This Chapter
+
+- [Newsletter Integration](/integration/newsletters-integration). Add subscribers to ACYMailing, Mailchimp or ActiveCampaign lists when their subscription is active, and remove them when it expires.
+- [Synchronize Profile Data](/integration/synchronize-profile-data). Copy subscription form data to the Joomla user profile, Community Builder, JomSocial, EasySocial or Easy Profile.

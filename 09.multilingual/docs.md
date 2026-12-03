@@ -6,39 +6,49 @@ taxonomy:
 media_order: 'membershippro-translation.png,translate-category.png,translate-field.png,translate-message-item.png,translate-plan.png'
 ---
 
-**Membership Pro** supports multilingual sites. In Joomla core, you create a separate record for each language, for example when translating an article.
+Membership Pro supports multilingual sites. Unlike Joomla articles, where you create one record per language, you create each plan, category or field once and add its translations on a **Translation** tab in the same record.
 
-In Membership Pro, create one record and add its translations in the Translation tab when editing the record.
+## Before You Start
 
-The sections below explain where to translate each part of Membership Pro for a multilingual site.
+Set up Joomla multilingual support first: install the content languages, add them in **System -> Content Languages**, and enable the **System - Language Filter** plugin.
 
-## Translate language items
+The **Translation** tab only appears on Membership Pro edit forms when the Language Filter plugin is enabled and at least one content language exists. The tab has one sub-tab for each language. Translate into every language except your default language, whose text is the main form.
 
-Go to **Membership Pro -> Translation** and translate the extension's language items for each language on your site.
+## Translate Language Items
 
-![membershippro-translation](membershippro-translation.png "membershippro-translation")
+The labels, buttons and messages built into Membership Pro come from language files. To change or translate them, go to **Membership Pro -> Translation**. Choose the language, find the item and enter your translation.
 
-## Translate categories
+![Language items translation](membershippro-translation.png "Language items translation")
 
-If you use categories, open the Categories Management screen and select a category to edit. On the **Translation** tab, translate the category into each language apart from the default language.
+## Translate Categories
 
-![Translate Categories](translate-category.png)
+Edit a category (**Membership Pro -> Categories**) and open the **Translation** tab. You can translate the **Title**, **Alias** and **Description**.
 
-## Translate plans
+![Translate categories](translate-category.png "Translate categories")
 
-On the Subscription Plans Management screen, select a plan to edit. On the **Translation** tab, translate the plan into each language apart from the default language.
+## Translate Plans
 
-![Translate Plans](translate-plan.png)
+Edit a plan (**Membership Pro -> Subscription Plans**) and open the **Translation** tab. You can translate the title, alias, short description, description, page title and heading, meta keywords and description, the subscription form message, and the subject and body of the user and admin notification emails for this plan.
 
-## Translate custom fields
+![Translate plans](translate-plan.png "Translate plans")
 
-On Custom Fields Management screen, click on a plan to edit. Look at **Translation** tab, translate the custom field to all other languages (beside default language) used on your site.
+## Translate Custom Fields
 
-![Translate custom fields](translate-field.png)
+Edit a custom field (**Membership Pro -> Custom Fields**) and open the **Translation** tab. You can translate the **Title**, **Place Holder**, **Prompt Text**, **Description** and **Values**.
+
+For fields with options (**List**, **Radio**, **Checkboxes**), translate **Values** as one option per line, in the same order as the default language. Keep the number of lines the same.
+
+![Translate custom fields](translate-field.png "Translate custom fields")
 
 ## Translate Emails & Messages
-To translate **Emails & Messages**, go to **Membership Pro -> Emails & Messages** and open each message. On the **Translation** tab, translate the message into each language apart from the default language.
 
-![Translate Emails & Messages](translate-message-item.png)
+Go to **Membership Pro -> Emails & Messages** and open each message. On the **Translation** tab, translate it into each language. See [Emails & Messages](/basic-setup/emails-messages).
 
->>>>>> On a multilingual site, an SQL error can occur if the database tables are missing fields required for translations. If this happens, run **Tools => Fix Database Schema**.
+![Translate Emails & Messages](translate-message-item.png "Translate Emails & Messages")
+
+## Other Translatable Items
+
+- **Countries**: edit a country in **Membership Pro -> Countries** and use its **Translation** tab.
+- **Invoice**: in **Membership Pro -> Configuration**, the **Invoice Translation** tab holds the invoice format for each language.
+
+>>>>>> On a multilingual site, an SQL error can occur if the database tables are missing the columns used for translations. If this happens, run **Tools -> Fix Database Schema** (see [Tools](/tools)).
