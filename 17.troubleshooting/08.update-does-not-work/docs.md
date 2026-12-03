@@ -2,14 +2,23 @@
 title: 'Update Does Not Work'
 ---
 
-If you get the following error messages while trying to update to the latest version of Membership Pro of your site:
+Joomla cannot download the Membership Pro update and shows an error.
 
-> Error
+## Symptom
+
+Updating from **System -> Update -> Extensions** fails with a message like this:
+
 > Failed to download package. Download it and install manually from https://www.joomdonation.com/index.php?option=com_dms&task=download_update_package&document_id=97.
-> 
 
-- First, please make sure you are having an active subscription of the extension (subscription will be valid one year when you purchase). If your subscription is expired, please renew it.
+## Cause
 
-- Check and make sure you already configured Download ID as described at [https://membershipprodoc.joomservices.com/getting-started/installation#use-joomla-update](https://membershipprodoc.joomservices.com/getting-started/installation#use-joomla-update)
+The download server refuses the request. The usual reasons are an expired subscription, a missing **Download ID**, or a **Download ID** already used on another site.
 
-- If you already configured Download ID, maybe that Download ID was used on a different website already (could be on dev version of your site). In this case, log in to your account on our website, access to https://joomdonation.com/download-ids.html, generate a new Download ID and use that new generated Download ID for your website
+## Fix
+
+1. **Check your subscription.** Your subscription is valid for one year from purchase. If it has expired, renew it.
+2. **Check the Download ID.** Go to **Membership Pro -> Configuration**. On the **General** tab, the **Download ID** option under **Subscription Settings** must contain your ID. See [Use Joomla Update](/getting-started/installation#use-joomla-update).
+3. **Generate a new Download ID.** If the ID is already configured, it may have been used on another site (for example a development copy). Log in to your account at [joomdonation.com](https://joomdonation.com/download-ids.html), generate a new **Download ID** for this site, and enter it in the configuration.
+4. **Update manually.** Download the package from your account and install it over the existing version. See [Update Manually](/getting-started/installation#update-manually).
+
+If the update stops with a file deletion error instead, see [Fix Error Deleting Inaccessible File](/troubleshooting/fix-error-deleting-inaccessible-file).

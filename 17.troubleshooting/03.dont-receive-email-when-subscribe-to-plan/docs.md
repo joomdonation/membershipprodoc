@@ -2,10 +2,19 @@
 title: 'Don''t receive email when subscribe to plan'
 ---
 
-Sometimes, you might see that when someone signs up for your plan, he doesn't receive any confirmation email from the system and you as administrator, don't receive notification as well. There are few things you should check first:
+A subscriber signs up for a plan, but neither the subscriber nor you (as administrator) receive any email. Work through these checks in order.
 
-1. First, please check and make sure mail settings on your site is correct. To do that, log in to administrator area of your site, access to System - Global Configuration, look at Server tab, mail settings section. There is a button to allow sending test email, click on that button then check and make sure the target email receive email address. If you receive that test email, the mail settings is correct. If not, you will have to correct it until it works (contact your hosting provider if needed)
-2. Check and make sure mail settings in Membership Pro is correct. Go to Membership Pro -> Configuration, look at Mail Settings section. If you enter something into From Name and From Email settings there, try to empty it and test it again. If it works, then there is a problem with that custom From Name and From Email (different from From Name and From Email settings in Global Configuration of your site) and you have to correct these settings (or empty it)
-3. Try to use different emails. Sometimes, the mail server of your hosting provider could not deliver email to some kind of email address (for example a gmail or a hotmail email),  so better, test it using a different email. If it works with a different email but doesn't work with some emails, you will have to contact your hosting provider and ask them to check it for you
-4. Go to Membership Pro -> Configuration, there is a setting called Log Emails Types. Choose to log New subscription emails, then test it again. After completing the subscription, go to Membership Pro -> Subscriptions for example, access to Tools -> Emails  Logs. If you see some emails displays there, that mean Membership Pro already calls Joomla API for sending email. If email is not delivered for some reason, it is a problem with mail server of your hosting provider. Please try to contact them, ask them to check their server logs to see why email is not delivered. They should be able to check and tell you the reasons so that you can correct it
+## Symptom
 
+No confirmation email reaches the subscriber and no notification reaches the administrator after a subscription.
+
+## Cause
+
+Usually the mail server or the Joomla mail settings are wrong. Less often, the sender settings in Membership Pro are rejected by the mail server, or the mail is accepted but not delivered.
+
+## Fix
+
+1. **Check Joomla mail settings.** Go to **System -> Global Configuration -> Server** and look at the **Mail** section. Click **Send Test Mail**. If the test email does not arrive, correct the settings (or ask your hosting provider) until it does. See [Validate Mail Settings](/troubleshooting/validate-mail-settings).
+2. **Check the sender in Membership Pro.** Go to **Membership Pro -> Configuration**. On the **General** tab, look at **Mail Settings**. If **From Name** and **From Email** are filled in, empty them and test again. If email now works, the custom sender is being rejected. Use a sender address the mail server accepts, or leave the fields empty to use the Joomla settings.
+3. **Test with a different email address.** Some mail servers cannot deliver to certain providers such as Gmail or Hotmail. If another address works, ask your hosting provider to investigate delivery to the failing provider.
+4. **Check the emails log.** Turn on **Log Emails**, repeat the test, and open **Membership Pro -> Tools -> Emails Log**. If the email is listed, Membership Pro handed it to Joomla, and the problem is in mail delivery. Ask your hosting provider to check the server mail logs. See [Use Email Logs](/troubleshooting/use-email-logs).

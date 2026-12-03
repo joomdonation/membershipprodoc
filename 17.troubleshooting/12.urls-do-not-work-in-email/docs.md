@@ -3,10 +3,24 @@ title: 'URLs do not work in email'
 media_order: tiny-mce-parameters.png
 ---
 
-Sometimes, you entered a URL into the email message. However, when users receive the email, that URL is not accessible. The reason is because when the message is saved, the editor which you are using will convert that **absolute URL** to become **relative URL**, and it causes the error.
+A link you typed into an email message does not work when subscribers receive the email.
 
-To solve the error, you need to go to Extensions -> Plugins, find the plugin you are using (for example, Tiny MCE). Click on the plugin to edit, there is a parameter called **URLs**. By default, it's **Relative**. Change it to **Absolute**, then edit the email message, save it again and the issue should be sorted.
+## Symptom
 
-Attached in screenshot of Tiny MCE editor plugin, if you use a different editor plugin (like JCE), there should be similar parameter which controls this behavior.
+Links in emails sent by Membership Pro are broken because they have no domain name.
 
-![Tiny MCE parameters](tiny-mce-parameters.png)
+## Cause
+
+When you save the message, your editor converts an **absolute URL** (`https://domain.com/page`) to a **relative URL** (`/page`). Email programs cannot resolve a relative URL.
+
+## Fix
+
+1. Go to **System -> Plugins** and open the editor plugin you use, for example **Editor - TinyMCE**.
+2. Set the **URLs** option to **Absolute** (the default is **Relative**) and save.
+3. Edit the email message in **Membership Pro -> Setup -> Emails & Messages**, retype the links, and save it again.
+
+![Tiny MCE parameters](tiny-mce-parameters.png "TinyMCE URLs option set to Absolute")
+
+Other editors, such as JCE, have a similar option.
+
+>>>>> The screenshot shows the TinyMCE plugin. Its layout may differ in your Joomla version.
