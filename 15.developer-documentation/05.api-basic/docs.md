@@ -2,114 +2,142 @@
 title: 'API Basic'
 ---
 
-Membership Pro provides API methods that external applications, such as mobile apps, can use to add or update subscriptions and retrieve details for a subscription record.
+Membership Pro has two ways for external applications, such as mobile apps or other websites, to work with subscriptions:
 
-## Enable API
-If you want to use APIs, you will first need to enable it. Go to Membership Pro -> Configuration, look at API Settings tab, set Enable API parameter to Yes. You should also set a secret key into **Api Key** config option for secure purpose (only applications know that key can called the API methods)
+- The **Basic API**: a few `task=api.*` URLs protected by an API key. It adds and updates subscriptions and returns subscription details.
+- The **Joomla Web Services API**: REST routes under `/api/index.php/v1/membershippro/` that use Joomla's own API authentication. It manages categories, plans and subscriptions.
 
-## Supported Methods
+## Basic API
 
-### Add New Subscription
+### Enable the API
 
-**Request URL**: https://domain.com/index.php?option=com_osmembership&task=api.add&api_key=[API_KEY]
+1. Go to **Membership Pro -> Configuration**, open the **API Settings** tab.
+2. Set **Enable API** to **Yes**.
+3. Enter a secret in **Api Key**. Applications must send this key with every request, so use a long random value.
 
-- https://domain.com needs to be replaced with your site domain
-- [API_KEY] needs to be replaced with the API key you set in the Api Key config option
+If the API is disabled, or the key is missing or wrong, the request fails with an error.
 
-**Request Data**: Passed in key value-pair. Important parameter including:
+### Requests and Responses
 
-- plan_id : ID of the plan which you want to add the subscription record to
-- user_id : ID of existing user in case the subscription is created for an existing user
-- username, password (in case you want the system to create a new Joomla account for the subscription and assign the subscription record to that account)
-- email: Email of subscription
-- first_name, last_name, organization.... and any of the custom fields
-- published: 0: Pending, 1: Active, 2: Expired
-- from_date, to_date (start date and end date of the subscription, if it's not passed, it will be calculated automatically by the system)
-- amount, discount_amount, tax_amount, payment_processing_fee, gross_amount, tax_rate : The amounts of the subscription
+Send requests to `index.php?option=com_osmembership&task=api.<method>&api_key=[API_KEY]` on your site. Replace `[API_KEY]` with the key you set. Request data is passed as normal request parameters (GET or POST).
 
-### Update An Existing Subscription
+Every response is JSON in this format:
 
-**Request URL**: https://domain.com/index.php?option=com_osmembership&task=api.update&api_key=[API_KEY]
+```json
+{"success": true, "data": {}}
+```
 
-- https://domain.com needs to be replaced with your site domain
-- [API_KEY] needs to be replaced with the API key you set in the Api Key config option
+When the request fails validation, `success` is `false` and the response contains an `errors` array with the messages instead of `data`.
 
-**Request Data**: Same with **Add New Subscription**. The only difference is is that you need to pass extra variable:
+### Add a New Subscription
 
-- id : Contains ID of the subscription record which you want to update
+**URL**: `https://domain.com/index.php?option=com_osmembership&task=api.add&api_key=[API_KEY]`
+
+Request data:
+
+- `plan_id`: **Required.** ID of the plan.
+- `user_id`: ID of an existing Joomla user if the subscription is for an existing user.
+- `username`, `password`: to create a new Joomla account for the subscription. If you pass a `username` without a `password`, a random password is generated.
+- `email`, `first_name`, `last_name`, `organization` and any other core or custom field of the plan, using the field name.
+- `published`: `0` Pending, `1` Active, `2` Expired. Default is Active (`1`) if you don't pass it.
+- `from_date`, `to_date`: start and end dates of the subscription. If you don't pass them, Membership Pro calculates them from the plan.
+- `amount`, `discount_amount`, `tax_amount`, `payment_processing_fee`, `gross_amount`, `tax_rate`: the amounts of the subscription.
+
+If you pass a `user_id` and that user already has a subscription to the plan, the new record is treated as a renewal.
+
+Response: the data of the new subscription (core and custom field values) plus its record `id`.
+
+### Update an Existing Subscription
+
+**URL**: `https://domain.com/index.php?option=com_osmembership&task=api.update&api_key=[API_KEY]`
+
+Request data: the same as **Add a New Subscription**, plus:
+
+- `id`: **Required.** ID of the subscription record to update.
 
 ### Get Subscription Details
 
-**Request URL**: https://domain.com/index.php?option=com_osmembership&task=api.get&api_key=[API_KEY]
+**URL**: `https://domain.com/index.php?option=com_osmembership&task=api.get&api_key=[API_KEY]`
 
-- https://domain.com needs to be replaced with your site domain
-- [API_KEY] needs to be replaced with the API key you set in the Api Key config option
+Request data:
 
-**Request Data**:
+- `id`: ID of the subscription record.
 
-- id : Contains ID of the subscription record which you want to get detailed information of the subscription
+Response: JSON containing all the data of the subscription. If the ID is invalid, `success` is `false`.
 
-**Response**: Json data contains all information of the subscription
+### Get Active Plan IDs of a User
 
-### Get Active Plan IDs Of A User
-**Request URL**: https://domain.com/index.php?option=com_osmembership&task=api.get_active_plan_ids&api_key=[API_KEY]
+**URL**: `https://domain.com/index.php?option=com_osmembership&task=api.get_active_plan_ids&api_key=[API_KEY]`
 
-- https://domain.com needs to be replaced with your site domain
-- [API_KEY] needs to be replaced with the API key you set in the Api Key config option
+Request data (send one of them; `user_id` has priority if you send more than one):
 
-**Request Data**:
+- `user_id`: ID of the Joomla user.
+- `username`: username of the Joomla user.
+- `download_id`: a published Download ID of the user.
 
-- user_id: ID of Joomla user account which you want to get active plan ids.
-- username: Username of the user account which you want to get active plan ids.
+Response: array of the plan IDs the user has an active subscription for.
 
-Please note that you should only pass user_id or username. If both are passed (which should not), user_id will take higher priority.
+### Get Active Subscriptions of a User
 
-### Get Active Subscriptions Of A User
-**Request URL**: https://domain.com/index.php?option=com_osmembership&task=api.get_user_active_subscriptions&api_key=[API_KEY]
+**URL**: `https://domain.com/index.php?option=com_osmembership&task=api.get_user_active_subscriptions&api_key=[API_KEY]`
 
-- https://domain.com needs to be replaced with your site domain
-- [API_KEY] needs to be replaced with the API key you set in the Api Key config option
+Request data: the same as **Get Active Plan IDs of a User**.
 
-**Request Data**:
+Response: the active subscription records of the user.
 
-- user_id: ID of Joomla user account which you want to get active subscriptions
-- username: Username of the user account which you want to get active subscriptions
+### Add Your Own Basic API Methods
 
-Please note that you should only pass user_id or username. If both are passed (which should not), user_id will take higher priority.
+The built-in methods are limited. To add methods, override the API controller and model (see [Code Customization (override)](/developer-documentation/code-customization-override#override-a-controller-method)). The controller methods are called with `task=api.your_api_method`:
 
-**Request Data**:
-
-- user_id: ID of Joomla user account which you want to get active subscriptions
-- username: Username of the user account which you want to get active subscriptions
-
-Please note that you should only pass user_id or username. If both are passed (which should not), user_id will take higher priority.
-
-**Response**: JSON data contains all the active subscriptions of the requested user
-
-### Add your own API Methods
-As you can see, the API here is very basic and limited. So if you want to connect to Membership Pro from external apps, it's very likely you would have to add your own API methods. To do that, you should implement these new api methods using override for api controller and api model
+`components/com_osmembership/controller/override/api.php`:
 
 ```php
 class OSMembershipControllerOverrideApi extends OSMembershipControllerApi
 {
     public function your_api_method()
     {
-        
+        // Always validate the request first
+        $this->validateAPIRequest();
+
+        // Do your work, then send the response
+        $this->sendResponse(true, $data);
     }
 }
+```
+
+`components/com_osmembership/model/override/api.php`:
 
 ```php
 class OSMembershipModelOverrideApi extends OSMembershipModelApi
 {
     public function yourApiMethod()
     {
-        
     }
 }
+```
 
-See [https://membershipprodoc.joomservices.com/developer-documentation/code-customization-override#override-method-in-a-controller-class](https://membershipprodoc.joomservices.com/developer-documentation/code-customization-override#override-method-in-a-controller-class) and [https://membershipprodoc.joomservices.com/developer-documentation/code-customization-override#override-method-in-a-model-class](https://membershipprodoc.joomservices.com/developer-documentation/code-customization-override#override-method-in-a-model-class) to understand how to create override for controller and model
+## Joomla Web Services API
 
+This API uses Joomla's built-in web services. To use it:
 
+1. Enable the **Web Services - Membership Pro** plugin in **System -> Plugins**, together with Joomla's web services and API authentication plugins (for example **API Authentication - Token**).
+2. Create a Joomla API token for a user who has permission to manage Membership Pro. Each route checks the user's Membership Pro permissions (`core.manage` to read, `core.create`, `core.edit` and `core.delete` to change data).
+3. Send the token in the `X-Joomla-Token` header or as `Authorization: Bearer <token>`.
 
+Responses use the JSON:API format that Joomla web services use.
 
+| Method and URL | Description |
+|---|---|
+| `GET /api/index.php/v1/membershippro/categories` | List categories. Also `GET` with `/:id`, `POST`, `PATCH /:id` and `DELETE /:id` to read, create, update and delete a category. |
+| `GET /api/index.php/v1/membershippro/plans` | List plans. Filters: `filter[search]`, `filter[published]`, `filter[access]`, `filter[language]`, `filter[category_id]`. Also `GET`, `POST`, `PATCH` and `DELETE` on `/:id`. |
+| `GET /api/index.php/v1/membershippro/subscriptions` | List subscriptions. Filters: `filter[plan_id]`, `filter[category_id]`, `filter[published]`, `filter[subscription_type]`, `filter[from_date]`, `filter[to_date]` and `filter[search]`. Also `GET`, `POST`, `PATCH` and `DELETE` on `/:id`. `plan_id` is required when creating a subscription. |
+| `PATCH /api/index.php/v1/membershippro/subscriptions/:id/publish` | Mark a subscription as active. |
+| `PATCH /api/index.php/v1/membershippro/subscriptions/:id/unpublish` | Mark a subscription as pending. |
+| `PATCH /api/index.php/v1/membershippro/subscriptions/:id/cancel_subscription` | Cancel a recurring subscription at the payment gateway. |
+| `PATCH /api/index.php/v1/membershippro/subscriptions/:id/refund` | Refund a subscription, if the payment plugin supports refunds. |
+| `GET /api/index.php/v1/membershippro/subscriber/:user_id/activePlanIds` | IDs of the plans the user has an active subscription for. |
+| `GET /api/index.php/v1/membershippro/subscriber/:user_id/subscriptions` | All subscription records of the user. |
+| `GET /api/index.php/v1/membershippro/subscriber/:user_id/mysubscriptions` | The plans the user subscribed to, with the user's subscription records for each plan. |
+| `GET /api/index.php/v1/membershippro/subscriber/:user_id/activesubscriptions` | Active subscription records of the user. |
 
+>>>>> The Joomla Web Services API does not use the **Enable API** and **Api Key** settings. Those settings only protect the Basic API.

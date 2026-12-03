@@ -5,10 +5,48 @@ taxonomy:
         - docs
 ---
 
-Use the following guidelines when customizing the layout of a Membership Pro page.
-1. If you want to add any css code to the extension, don't modify the css file directly. Please go to **Membership Pro -> Configuration**, look at **Custom CSS** tab and add the css code you want there. It will be saved to custom css file in the extension and won't be lost when you update.
-2. If you want to customize the layouts in the extension, please use **Template Override** so that it won't be lost when upgrade your site to newer version of the extension. Please see  for detailed instruction:
-* If you want to customize the **plans list** page, depend on the layout you are using (default, columms, pricing table), you will need to get a copy of one of the file (default_plans.php, columns_plans.php, pricingtable_plans.php) in folder **components/com_osmembership/view/common**, **place** it to **PATH_TO_YOUR_SITE_TEMPLATE/html/com_osmembership/common** folder, then do any customization you want in that file
-* If you want to customize the **plan detail** page, take a copy of the file **components/com_osmembership/view/plan/tmpl/default.php**, place it to **PATH_TO_YOUR_SITE_TEMPLATE/html/com_osmembership/plan** folder and do any customization from there.
-* If you want to customize the **subscription form** page, take a copy of the file **components/com_osmembership/view/register/tmpl/default.php**, place it to **PATH_TO_YOUR_SITE_TEMPLATE/html/com_osmembership/register** folder and do any customization from there.
-3. If you use pricing table layout to display subscription plans, you might want to mark one of the plan as **Recommended**. If you want to do that, edit the menu item you created to display the plans, look at **Recommended Plan ID** parameter, enter ID of that plan into that parameter and it will be marked as **Recommended**
+Use template overrides and the **Custom CSS** option to change how Membership Pro pages look without losing your changes when you update the extension.
+
+## Add CSS
+
+Do not edit the extension's CSS files. Go to **Membership Pro -> Configuration**, open the **Custom CSS** tab and add your CSS there. Membership Pro saves it to `media/com_osmembership/assets/css/custom.css`, which an update does not overwrite.
+
+## Override a Layout File
+
+Membership Pro looks for layout files in your site template before it uses its own. To override a file:
+
+1. Copy the original layout file from `components/com_osmembership/view/...` (see the table below).
+2. Paste it into your template at `templates/YOUR_TEMPLATE/html/com_osmembership/...`. Create the folders if they don't exist.
+3. Edit the copy.
+
+If you use a child template, the child template's `html/com_osmembership` folder takes priority over the parent template's.
+
+The general rule is:
+
+| Original file | Override file |
+|---|---|
+| `components/com_osmembership/view/<view>/tmpl/<layout>.php` | `templates/YOUR_TEMPLATE/html/com_osmembership/<view>/<layout>.php` |
+| `components/com_osmembership/view/common/tmpl/<layout>.php` | `templates/YOUR_TEMPLATE/html/com_osmembership/common/<layout>.php` |
+
+Note that the `tmpl` folder is not part of the override path.
+
+### Common Overrides
+
+| Page | Original file | Override file |
+|---|---|---|
+| Plans list, **Plans List Default Layout** | `view/common/tmpl/default_plans.php` | `html/com_osmembership/common/default_plans.php` |
+| Plans list, **Plans List Column Layout** | `view/common/tmpl/columns_plans.php` | `html/com_osmembership/common/columns_plans.php` |
+| Plans list, **Pricing Table Layout** | `view/common/tmpl/pricingtable_plans.php` | `html/com_osmembership/common/pricingtable_plans.php` |
+| Plans list, **Pricing Table Circle Layout** | `view/common/tmpl/pricingtable_circle_plans.php` | `html/com_osmembership/common/pricingtable_circle_plans.php` |
+| Plans list, **Pricing Table Flat Layout** | `view/common/tmpl/pricingtable_flat_plans.php` | `html/com_osmembership/common/pricingtable_flat_plans.php` |
+| Categories list, **Categories Accordion** | `view/common/tmpl/accordion_plans.php` | `html/com_osmembership/common/accordion_plans.php` |
+| Plan detail page | `view/plan/tmpl/default.php` | `html/com_osmembership/plan/default.php` |
+| Subscription form | `view/register/tmpl/default.php` | `html/com_osmembership/register/default.php` |
+
+The plans list layouts share small building blocks that you can override in the same way, for example `buttons.php`, `plan_information.php` and `priceduration.php` in `view/common/tmpl`. The subscription form is split into several files (`default_form.php`, `default_payment_methods.php`, `default_terms_conditions.php` and so on) in `view/register/tmpl`. Override only the file you need to change.
+
+>>>>> After you override a file, Membership Pro stops using the original, so new features added to the original in later versions won't appear in your copy. Compare your copy with the original after each major update.
+
+## Mark a Plan as Recommended
+
+The pricing table layouts can highlight one plan as **Recommended**. Edit the menu item that displays the plans and enter the plan's ID in the **Recommended Plan ID** option. This option is available for the **Pricing Table Layout**, **Pricing Table Circle Layout** and **Pricing Table Flat Layout** menu item types.
