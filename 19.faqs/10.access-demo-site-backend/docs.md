@@ -1,7 +1,6 @@
 ---
-title: 'Can I access to backend of demo site?'
+title: 'Can I access the backend of the demo site?'
 visible: true
 ---
 
-Sorry, we do not give access the backend of demo site because we do not want customers to change the demo data which we prepared. However, we do provide money back warranty, so if you want, you can purchase a copy of the extension to try. If it's not working as expected, you can request us for refund
-
+No, we do not give access to the backend of the demo site. We prepared the demo data, and we do not want it changed by visitors. To test the extension on your own site, you can buy a copy. We offer a money-back guarantee, so you can request a refund if it does not work as expected.

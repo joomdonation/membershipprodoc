@@ -1,5 +1,5 @@
 ---
-title: 'How long do I receive support and update?'
+title: 'How long do I receive support and updates?'
 visible: true
 ---
 

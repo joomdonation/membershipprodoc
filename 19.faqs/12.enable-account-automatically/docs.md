@@ -2,14 +2,13 @@
 title: 'Enable Account Automatically'
 ---
 
-Follow these steps to activate user accounts automatically for active subscriptions.
+To activate user accounts automatically, create the Joomla user account only when the membership is active, and turn off the activation email. Users can then log in as soon as their payment completes, without activating their account first.
 
-1. Go to **Membership Pro** -> **Configuration**, set:
+1. Go to **Membership Pro -> Configuration**, and open the **User Registration Settings** section. Set:
+    - **Only Create User Account When Membership Active/Approved**: **Yes**
+    - **Send Activation Email**: **No**
+2. Go to **Users -> Manage**, click **Options** in the toolbar, and set **New User Account Activation** to **Self**.
 
-- **Only Create User Account When Membership Active/Approved**  config option to Yes
-- **Send Activation Email** config option to **No**
+With this setup, when a user signs up for a plan and completes payment, Membership Pro creates the user account and enables it automatically. The user does not need to activate the account before logging in.
 
-2. Go to Users -> Manage, click on Options button in the toolbar, set **New User Account Activation** config option to **Self**
-
-With that setup, when users sign up for your plan and make payment, their user account will be created and enabled automatically (they won't have to activate their user account manually - before they can login- anymore)
-
+>>>>>> If you turn on **Only Create User Account When Membership Active/Approved**, no user account is created until the membership is active or approved. Users who sign up for a plan that needs approval must wait for approval before they can log in.

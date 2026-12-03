@@ -1,12 +1,14 @@
 ---
-title: 'What''s the difference between PayPal and PayPal Pro payment plugin'
+title: 'What''s the difference between the PayPal and PayPal Pro payment plugins'
 visible: true
 ---
 
-You might think that PayPal Pro payment plugin is the pro version (mean has more features) of the standard PayPal payment plugin comes with Membership Pro by default. However, it is not correct, PayPal and PayPal Pro is different types of payment plugins:
+PayPal Pro is not an upgraded version of the standard PayPal plugin. They are two different payment methods, and you choose one based on how you want customers to pay.
 
-1. os_paypal (which comes with Membership Pro by default) implements PayPal Website Payment Standard method provides by PayPal. With this payment method, users will be redirected to PayPal website for processing payment, the whole payment process is handled by PayPal, so it  can be considered as a safe payment method
-2. os_paypal_pro (MP PayPal Pro) payment plugin allow customers to enter credit card information directly on your site for processing payment. They won't be redirected to PayPal, so it is simpler for customers to make a payment. However, please note that:
-- PayPal Pro is only available in some countries like US, UK, Canada, Australia, so you can only use PayPal Pro if you are from one of the above countries
-- PayPal charges you monthly fee (30$ / month if I remember correctly) if you want to use PayPal Pro
-- With PayPal Pro, customers will enter credit card directly on your site for processing payment, so you your site should have SSL certificate so that credit card information will be encrypted before passing over interner, safe for your customers
+1. **PayPal** (`os_paypal`, included with Membership Pro) uses the PayPal Website Payment Standard. Customers are redirected to the PayPal website to complete payment. PayPal handles the whole payment process.
+2. **PayPal Pro** (`os_paypal_pro`) lets customers enter their credit card details directly on your site. Customers do not leave your site. This is simpler for customers, but:
+    - PayPal Pro is only available in some countries, such as the US, UK, Canada and Australia. You can only use it if your business is in one of these countries.
+    - PayPal charges a monthly fee for PayPal Pro (about $30 per month).
+    - Your site must have an SSL certificate. Customers' credit card details are sent to your site, so SSL encrypts them before they travel over the internet.
+
+For setup steps, see [PayPal](/basic-setup/payment-plugins/paypal) and [PayPal Pro](/basic-setup/payment-plugins/paypal-pro).

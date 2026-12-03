@@ -1,25 +1,32 @@
 ---
-title: 'Migrate from Akeeba Subscription To Membership Pro'
+title: 'Migrate from Akeeba Subscription to Membership Pro'
 media_order: 'os_osm_paypal.zip,com_aks2membershippro.zip,plug_system_osmembershipakeeba.zip'
 published: true
 ---
 
-**Akeeba Subscription** was a popular Membership extension for Joomla. For some reasons, the author of that extension discontinued support for the product, made it a developer product only,so I decided to develop a migration script to allow migrating data from **Akeeba Subscription to Membership Pro**. The following data could be migrated:
-1. Level Groups -> Membership Pro categories
-2. Subscription Levels -> Membership Pro subscription plans
+Use the Akeeba Subscription migrator to copy your level groups, levels and subscriptions from **Akeeba Subscriptions** into Membership Pro. Akeeba Subscriptions is now a developer product only and is no longer supported for end users, so this migrator is the way to move your existing members to Membership Pro.
+
+The migrator copies the following data:
+
+1. Level groups, as Membership Pro categories
+2. Subscription levels, as Membership Pro subscription plans
 3. Subscriptions
 
-Furthermore, if you use recurring subscription in Akeeba subscription, these recurring subscriptions will still work well in Membership Pro (when PayPal notify Akeeba subscription about the recurring payment, there will be a plugin routing this notification into Membership Pro and Membership Pro will extend the related recurring subscription)
+If you use recurring subscriptions in **Akeeba Subscriptions**, they keep working in Membership Pro. When PayPal sends a recurring payment notification to Akeeba Subscriptions, the Akeeba routing plugin (step 4) passes it to Membership Pro, which extends the related recurring subscription.
 
-If you want to migrate from Akeeba Subscription into Membership Pro, please follow the instructions below:
+>>>>>> The migrator can clear your existing Membership Pro data, including coupons. Back up your site before you start. Read step 2 before you click any button.
 
-1. Go to Extensions -> Manager, install this component **com_aks2membershippro.zip**. You can get it here [com_aks2membershippro.zip](com_aks2membershippro.zip)
-2. Now, access to **Components -> Akeeba Subscription to Membership Pro migrator** to perform the migration:
-* If you want to **delete existing membership pro data** (categories, plans, subscriptions) to perform the migration from scratch, click on **CLEAR EXISTING DATA** button.   
-* Then click on **Start the migration** button. The migrator component will perform the migration, wait until the process completed.
-3. Check the subscription plans in Membership Pro again, make sure it is all correct
-4. If your Akeeba Subscriptions setup has recurring subscriptions, you need to do the additional steps below:
-* Go to Extensions -> Manager, install and publish this plugin **plug_system_osmembershipakeeba.zip**, you can get the plugin here [plug_system_osmembershipakeeba.zip](plug_system_osmembershipakeeba.zip)
+## Migration Steps
 
-Congratulations! You are done. All the important data in **Akeeba Subscriptions** was successfuly migrated to Membership Pro and you can now turn disable **Akeeba Subscriptions** extension on your Joomla site.
-    
+1. Go to **Extensions -> Manager**, and install the component **com_aks2membershippro.zip**. You can download it here: [com_aks2membershippro.zip](com_aks2membershippro.zip)
+2. Go to **Components -> Akeeba Subscription to Membership Pro** and run the migration:
+    - To start from scratch, click **CLEAR EXISTING DATA**. This deletes all categories, plans, coupons and subscriptions in Membership Pro. Only use this button if you want to reset the data and run the migration again.
+    - Click **Start The Migration**. The migrator copies categories first, then plans, then subscriptions. Wait until the process completes.
+3. Go to **Membership Pro** and check the categories, plans and subscriptions. Make sure they are correct.
+4. If your Akeeba Subscriptions setup has recurring subscriptions, install and publish the routing plugin:
+    - Go to **Extensions -> Manager**, install the system plugin **plug_system_osmembershipakeeba.zip**, and publish it. You can download it here: [plug_system_osmembershipakeeba.zip](plug_system_osmembershipakeeba.zip)
+    - This plugin is named **OS Membership AkeebaSubscription**. It catches Akeeba Subscriptions PayPal notifications and sends them to Membership Pro.
+
+Coupons are not migrated. Create your coupons again in Membership Pro if you need them. See [Coupons](/basic-setup/coupons).
+
+Once the migration is complete and checked, you can disable the Akeeba Subscriptions extension on your Joomla site.
