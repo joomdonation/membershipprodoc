@@ -3,96 +3,105 @@ title: 'SMS Reminders'
 media_order: 'plug_membershiprosms_nexmo.zip,plug_membershiprosms_twilio.zip,sms_reminder_settings.png,sms-reminder-plugin-settings.png'
 ---
 
-**Membership Pro** alllows you to to send **SMS Reminders** emails to subscribers before/after their subscriptions expired so that they know about it and renew their subscriptions if they want. It also allows sending SMS message to notify administrators when there is someone subscribes for a plan on your website. To use this feature:
+Membership Pro can send SMS messages to subscribers before or after their subscription expires, so they remember to renew. It can also send an SMS to administrators when someone subscribes, renews or upgrades.
 
-## Configure plans to allow sending SMS Reminders
-Membership Pro allows you to send up to 3 SMS reminder to subscribers before or after their subscription expires. When you add/edit a subscription plan, you will see three settings.
+## What You Need
 
-**Send First Reminder**
-**Send Second Reminder**
-**Send Third Reminder**
+1. The **System - Membership Pro SMS** plugin, which decides when to send messages.
+2. One SMS gateway plugin (**Membership Pro SMS - ...**), which sends them through your SMS provider.
+3. A **Phone** field in your subscription form, so subscribers' phone numbers are collected. Add it in **Membership Pro -> Custom Fields**. Subscribers without a phone number get no SMS.
+4. SMS settings on each plan.
 
-Enter the number you want for each setting (leave it empty or 0 to disable sending SMS reminder), choose to send before/ after subscription expires, depends on your need. Also, you need to set **Enable SMS** setting to Yes to have the system send SMS messages for this plan.
+## Configure Plans
 
-![SMS Reminder Settings](sms_reminder_settings.png)
+Edit the plan.
 
-## Configure SMS Reminder Messages
-Membership Pro generate default sms reminder messages when you first install the extension. However, it is good to review and change these default messages to meet your own need if needed. To do that, go to Membership Pro -> Emails & Messages, look at **SMS Messages** tab, change the following items to suit your needs:
+1. On the **Basic Information** tab, in the **Reminders Settings** section, set **Enable SMS** to **Yes**. This switches on SMS for the plan, both reminders and administrator notifications. The option is shown only when the **System - Membership Pro SMS** plugin is enabled.
+2. Open the **SMS Reminder Settings** tab. Enter a number of days for **Send First Reminder**, **Send Second Reminder** and **Send Third Reminder**, and choose **Before** or **After** the subscription expires. Leave a field empty or set it to 0 to disable that reminder.
+3. Save the plan.
 
-*  **New Subscription SMS**
-*  **New Subscription Renewal SMS**
-*  **New Subscription Upgrade SMS**
-*  **First Reminder SMS**
-*  **Second Reminder SMS**
-*  **Third Reminder SMS**
+![SMS Reminder Settings](sms_reminder_settings.png "SMS reminder settings of a plan")
 
-You can use the following tags in the email messages:
-- [PLAN_ID]
-- [PLAN_TITLE]
-- [ID]
-- [FIRST_NAME]
-- [LAST_NAME]
-- [ORGANIZATION]
-- [ADDRESS]
-- [ADDRESS2]
-- [CITY]
-- [STATE]
-- [COUNTRY]
-- [PHONE]
-- [FAX]
-- [EMAIL]
-- [COMMENT]
-- [FROM_DATE]
-- [TO_DATE]
-- [CREATED_DATE]
-- [END_DATE]
-- [EXPIRE_DATE]
-- [FROM_PLAN_TITLE] (only available for New Subscription Upgrade SMS message)
+SMS reminders follow the same rules as [email reminders](/basic-setup/setup-reminder). A reminder is sent once per subscription and is skipped if the subscriber has already renewed. Reminders after expiry are sent only up to 60 days late. Group members do not receive SMS reminders.
 
-## Publish and configure System - Membership Pro SMS plugin
+## Configure SMS Messages
 
-To have system send sms reminders to subscribers, you need to go to Extensions -> Plugins, find and publish **System - Membership Pro SMS** plugin. The plugin will be run every 20 minutes to check and send sms reminder to subscribers. It has follows parameters, you can review and change it to meet your own need if needed
+Go to **Membership Pro -> Emails & Messages** and open the **SMS Messages** tab:
 
-- **Administrator Phone Numbers**: Enter administrator phone numbers which you want to receive SMS notification when someone signs up for your plans. Multiple phone numbers are supported, just separate these numbers by comma.
-- **Number Subscribers**: How many subscribers the system should send reminder each time the plugin runs. You should not set it to a high value to avoid timeout during sending sms messages. Default value is 15, should be enough.
-- **Time  Ranges**: By default, the system will check and send SMS reminder to subscribers every 20 minutes, that means subscribers will receive SMS reminders at random time in the day (could be midnight). To prevent that, you can set up the time ranges you want to send reminder emails.
+- **New Subscription SMS**, **New Subscription Renewal SMS** and **New Subscription Upgrade SMS**: sent to administrators.
+- **First Reminder SMS**, **Second Reminder SMS** and **Third Reminder SMS**: sent to subscribers.
 
-![sms-reminder-plugin-settings](sms-reminder-plugin-settings.png "sms-reminder-plugin-settings")
+A reminder is sent only if the global message for that reminder is not empty. To use a different text for one plan, fill in the matching field in the plan's **SMS Reminder Messages** tab. The plan message overrides the global one.
 
-## Publish And Configure SMS Plugin
-To be able to send SMS reminder, you need to use a SMS gateway. Currently, Membership Pro supports follow SMS gateways:
+You can use these tags:
 
-- Clickatel [https://www.clickatell.com/](https://www.clickatell.com/)
-- Clockwork [https://www.clockworksms.com/](https://www.clockworksms.com/)
-- Textlocal [https://www.textlocal.com/](https://www.textlocal.com/)
-- Nexmo (now Vonage) [https://www.vonage.com/](https://www.vonage.com/)
-- Twilio [https://www.twilio.com//](https://www.twilio.com/)
+| Tag | Description |
+| --- | --- |
+| `[PLAN_ID]`, `[PLAN_TITLE]` | Plan ID and title. |
+| `[ID]` | ID of the subscription record. |
+| `[FIRST_NAME]`, `[LAST_NAME]`, `[ORGANIZATION]`, `[ADDRESS]`, `[ADDRESS2]`, `[CITY]`, `[STATE]`, `[ZIP]`, `[COUNTRY]`, `[PHONE]`, `[FAX]`, `[EMAIL]`, `[COMMENT]` | Values of the matching profile fields. |
+| `[FROM_DATE]`, `[TO_DATE]`, `[END_DATE]`, `[EXPIRE_DATE]` | Subscription dates. The last three have the same value. |
+| `[CREATED_DATE]` | Date the subscription was created. |
+| `[FROM_PLAN_TITLE]` | The previous plan. Only for an upgrade. |
 
-Depends on the SMS gateway you are using, you need to enable and configure the related SMS Plugin (go to Extensions -> Plugins, find the plugin, enter necessary paramerers and enable it):
+## Enable the SMS Plugin
 
-- **Membership Pro SMS - Clickatell**
-- **Membership Pro SMS - Clockwork**
+1. Go to **System -> Plugins**.
+2. Find **System - Membership Pro SMS** and enable it.
+3. Open it and review the settings:
+
+- **Administrator Phone Numbers**: the numbers that receive an SMS when someone subscribes. Separate several numbers with a comma. Leave empty to not notify administrators.
+- **Number Subscribers**: how many subscribers receive an SMS each time the plugin runs. Default **15**. Keep it low to avoid timeouts.
+- **Time Ranges**: limits the hours of the day when SMS messages are sent, in the **Website Time Zone** of your site. Use `from,to` hours, separated by semicolons. For example, `8,10;14,18` sends from 8:00 to 10:59 and from 14:00 to 18:59.
+- **Trigger Reminder Code**: a secret string for the cron job method below. Leave empty if you do not use cron.
+- **Debug**: if **Yes**, the plugin runs on every page load. Use it only for testing.
+
+![sms-reminder-plugin-settings](sms-reminder-plugin-settings.png "System - Membership Pro SMS plugin settings")
+
+By default the plugin runs at the end of a page request, at most once every 20 minutes. This means a visitor must load a page to trigger it.
+
+## Enable an SMS Gateway Plugin
+
+Membership Pro supports these gateways:
+
+- Clickatell: [https://www.clickatell.com/](https://www.clickatell.com/)
+- Clockwork: [https://www.clockworksms.com/](https://www.clockworksms.com/)
+- Textlocal: [https://www.textlocal.com/](https://www.textlocal.com/)
+- Nexmo (now Vonage): [https://www.vonage.com/](https://www.vonage.com/)
+- Twilio: [https://www.twilio.com/](https://www.twilio.com/)
+
+For the gateway you use, go to **System -> Plugins**, open the plugin, enter your account details and enable it:
+
+- **Membership Pro SMS - Clickatell**: **API Token**, **Default Prefix**.
+- **Membership Pro SMS - Clockwork**: **API Key**, **Default Prefix**.
+- **Membership Pro SMS - Textlocal**: **API Key**, **Sender**, **Default Prefix**.
 - **Membership Pro SMS - Nexmo**
-- **Membership Pro SMS - Textlocal**
 - **Membership Pro SMS - Twilio**
 
-Due to the size of the SMS plugin, two plguins **Membership Pro SMS - Nexmo** and **Membership Pro SMS - Twilio** are not shipped in Membership Pro package. You can download these plugins and install it manually from the links below case you want to use it
+**Default Prefix** is added to phone numbers to make them international. For example, enter `+44` for the United Kingdom.
 
-[plug_membershiprosms_nexmo.zip](plug_membershiprosms_nexmo.zip)
+The Nexmo and Twilio plugins are not included in the Membership Pro package because of their size. Download and install them from **System -> Install -> Extensions**:
 
-[plug_membershiprosms_twilio.zip](plug_membershiprosms_twilio.zip)
+- [plug_membershiprosms_nexmo.zip](plug_membershiprosms_nexmo.zip)
+- [plug_membershiprosms_twilio.zip](plug_membershiprosms_twilio.zip)
 
+## Use a Cron Job
 
-## Use Cronjob To Send SMS Reminders
-By default, Events Booking uses a system plugin to trigger sending reminder emails. It's easy to setup (just need to publish the **System - Membership Pro SMS** plugin), however, it also has some downside:
+Instead of waiting for site visits, you can trigger SMS sending from a cron job. This also lets you send at a fixed time, for example 3 pm every day.
 
-- It requires there is someone access your site to trigger sending reminder process.
-- The time reminder is sent is random (depends on the time someone access your site). If you only want the reminders be sent at midnight everyday, it won't be possible.
+>>>>> Joomla Scheduled Tasks cannot send SMS reminders, because the **Task - Membership Pro** plugin has no task for them. Use a cron job as described here.
 
-If you want to address these limitation, you can setup cronjob (For example, you want the system to send reminder at 3pm every day), you can set up cron job:
+1. Edit the **System - Membership Pro SMS** plugin and enter a secret string in **Trigger Reminder Code**, for example `runsmsreminder`.
+2. Create a cron job in your hosting control panel that requests this URL:
 
-1. Go to Extensions -> Plugins, find the plugin **System - Membership Pro SMS**, click on it to edit
-2. Find the parameter **Trigger Reminder Code**, set it to a secret string you want, for example **runsmsreminder**.
-3. Setup a cron job to make a request to this url https://domain.com/index.php?trigger_reminder_code=runsmsreminder (of course https://domain.com/ needs to be replaced with url of your site and **runsmsreminder** will need to be the sam with the string you entered in Trigger Reminder Code parameter in the plugin.
+   `https://yourdomain.com/index.php?trigger_reminder_code=runsmsreminder`
 
-By that setup, your server will run the cron job, trigger sending reminder process at pre-determined time in the day (depends on your cron job setup).
+   Replace `yourdomain.com` with your domain, and use the code you entered.
+
+Once a code is set, the plugin runs only for requests that include it. Each request sends up to **Number Subscribers** messages, so schedule the cron job often enough to cover all subscribers.
+
+>>>>> The email reminder plugin also uses the `trigger_reminder_code` URL parameter. If you use both plugins with cron, set a different code in each and call two URLs.
+
+## Send an SMS to Selected Subscribers
+
+In **Membership Pro -> Subscriptions**, select subscriptions and use the batch SMS action to send a one-off message to them.
