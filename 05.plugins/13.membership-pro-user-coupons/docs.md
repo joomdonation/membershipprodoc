@@ -7,12 +7,19 @@ published: true
 media_order: membershippro-user-coupons.png
 ---
 
-This plugin displays coupon codes assigned to a user on their User Profile page, so they can see which codes are available to their account.
+This plugin adds a **My Coupons** tab to the subscriber's [profile](/frontend-items/user-profile). It lists the published [coupons](/basic-setup/coupons) assigned to the user, so they can see which codes they can use. If the user has no coupons, the tab is not shown.
 
-Go to System -> Plugins, find and enable **Membership Pro - User's Coupons** plugin to use it. The plugin have the following parameters allow you to control show/hide certain columns on the page:
+## Enable the Plugin
 
-- **Show Times Column** : Whether you want to show **Times** column on the My Coupons tab.
-- **Show Valid From Column**: Whether you want to show **Valid From** column.
-- **Show Valid To Column**: Where you want to show **Valid To** column.
+Go to **System -> Plugins**, find **Membership Pro - User's Coupons** and enable it.
 
-![membershippro-user-coupons](membershippro-user-coupons.png "membershippro-user-coupons")
+## Settings
+
+Choose which columns the table shows. The **Code** and **Discount** columns are always shown.
+
+- **Show Times Column**: the number of times the coupon can be used. Default **Yes**.
+- **Show Used Column**: the number of times it has been used. Default **Yes**.
+- **Show Valid From Column**: the first valid date. Default **Yes**.
+- **Show Valid To Column**: the last valid date. Default **Yes**.
+
+![My Coupons tab](membershippro-user-coupons.png "membershippro-user-coupons")

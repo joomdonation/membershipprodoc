@@ -3,6 +3,17 @@ title: GeoIP
 published: true
 ---
 
-The **Membership Pro - GeoIP** plugin is used to auto-detect user country based on his IP uses service provided by [https://ip-api.com/](https://ip-api.com/). That helps select the right country for visitors when they access to subscription form of a plan. It is useful if you provide subscriptions to international subscribers, especially if the price depends on country (for example, tax rate depends on country).
+The **Membership Pro - GeoIP** plugin detects the visitor's country from their IP address and preselects it on the subscription form. This is useful if you sell to international subscribers, especially when the price depends on the country, for example when the tax rate depends on it.
 
-If you want to use this useful feature, go to **System -> Plugins**, find and enable **Membership Pro - GeoIP** plugin
+## Enable the Plugin
+
+Go to **System -> Plugins**, find **Membership Pro - GeoIP** and enable it. The plugin has no settings.
+
+## How It Works
+
+- The plugin asks the free service [ip-api.com](https://ip-api.com/) for the country of the visitor's IP address.
+- It asks only once per visitor session and keeps the result for that session, to stay within the service's request limits.
+- If the IP address is private or reserved (for example on a local server), or the service does not answer, the plugin does nothing and the default country is used.
+- The detected country is only a default. Visitors can still change it on the form.
+
+>>>>> The visitor's IP address is sent to ip-api.com. If your privacy policy requires it, mention this service.

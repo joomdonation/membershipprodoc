@@ -3,11 +3,28 @@ title: 'Limit Subscriptions'
 media_order: limit-subscriptions-plugin.png
 ---
 
-Use this plugin to set the maximum number of subscriptions a plan can accept, such as 50 subscriptions. When the plan reaches its limit, Membership Pro automatically unpublishes it, preventing further sign-ups.
+Use this plugin to set the maximum number of subscriptions a plan accepts, for example 50. When the limit is reached, nobody can sign up for the plan, and the plan can be unpublished automatically.
 
-To use that plugin:
+## Enable the Plugin
 
-1. Go to **System** -> **Plugins**, find and enable the plugin **Membership Pro - Limit Subscriptions**
-2. Now when you add/edit a subscription plan, you will see a new tab called **Max Subscriptions Setting**, just enter the number you want into **Max Number of Subscriptions** parameter (for example 50) and the system will only except that maximum number of subscriptions for the plan 
+1. Go to **System -> Plugins**, find **Membership Pro - Limit Subscriptions** and enable it.
+2. Edit a plan and open the **Max Subscriptions Setting** tab.
+3. Enter a number in **Max Number Of Subscriptions**. Leave it empty for no limit.
+4. Save the plan.
 
-![Limit Subscriptions Plugin](limit-subscriptions-plugin.png "limit-subscriptions-plugin")
+![Limit Subscriptions plugin](limit-subscriptions-plugin.png "limit-subscriptions-plugin")
+
+## Plugin Settings
+
+Open the plugin in **System -> Plugins** to change these options.
+
+- **Show On Frontend**: shows the **Max Subscriptions Setting** tab on the front-end add/edit plan form. Default **No**.
+- **Exclude Group Members**: when **Yes**, members added by the group membership plugin are not counted towards the limit. Default **No**.
+- **Unpublish Plan When Limit Reached**: when **Yes**, the plan is unpublished once the limit is reached. When **No**, the plan stays published but users cannot subscribe to it. Default **Yes**.
+
+## How It Works
+
+- The plugin counts the plan's active and expired subscriptions. Pending subscriptions are not counted.
+- The check runs when a subscription becomes active. At that point the plan is unpublished if the limit is reached and **Unpublish Plan When Limit Reached** is **Yes**.
+- Users cannot sign up for a plan that has reached its limit.
+- Because expired subscriptions still count, the limit is the total number of subscribers over time, not the number of current members.

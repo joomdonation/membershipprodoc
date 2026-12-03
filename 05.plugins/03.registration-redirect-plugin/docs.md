@@ -6,11 +6,21 @@ taxonomy:
 media_order: membershippro-system-registration-redirect.png
 ---
 
-This plugin redirects users to the Membership Pro subscription page when they try to create an account through Joomla, Community Builder, or Jomsocial. Enable it if you want all site registration to go through Membership Pro.
+This plugin redirects visitors to your Membership Pro subscription page when they open the Joomla, Community Builder or JomSocial registration page. Use it when all registrations must go through a membership plan.
 
-To use this plugin, please follow the steps below:
+## Enable the Plugin
 
-1. Go to **System** -> **Plugins**, find and enable the plugin **System - Membership Pro Registration Redirect**.
-2. The plugin has parameter called **Subscription Page URL**, you should enter URL which users can access to start the subscription process. If you leave this parameter blank, the plugin will auto detect the URL.
+1. Go to **System -> Plugins**, find **System - Membership Pro Registration Redirect** and enable it.
+2. Open the plugin and set the parameter below.
+3. Save.
 
-![Registration Redirect Plugin](membershippro-system-registration-redirect.png "membershippro-system-registration-redirect")
+## Settings
+
+- **Subscription Page URL**: the URL visitors are sent to. Enter the URL of the page where users start a subscription, for example your plans list. Leave it empty to use the URL of an existing Membership Pro menu item (categories, plans, plan or register), or the default plans page if none is found.
+
+![Registration Redirect plugin settings](membershippro-system-registration-redirect.png "membershippro-system-registration-redirect")
+
+## Notes
+
+- The plugin works only on the front end, and only the registration pages of `com_users`, Community Builder and JomSocial are redirected. Login pages are not affected.
+- If **Use Email As Username** is enabled in the Membership Pro configuration, the plugin also lets users log in with their email address by converting it to the matching username.
