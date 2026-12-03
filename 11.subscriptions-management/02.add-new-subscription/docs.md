@@ -3,11 +3,75 @@ title: 'Add New Subscription'
 media_order: new-subscription.png
 ---
 
-Sometimes, you will need to add a subscription record manually (for example, when users make phone call ask you to subscribe them into your membership system ..). To do that, from subscriptions management screen, select the plan you want to add subscription from plans filter dropdown, click the **New** button in the toolbar to add new subscription record. A form will be displayed to allow you enter information for the subscription
+Add a subscription record by hand, for example when someone asks you by phone to subscribe them. You can also edit any existing record from the same form.
+
+## Add a New Subscription
+
+1. Open **Membership Pro -> Subscriptions**.
+2. Optionally, select the plan in the **Select Plan** filter. If **Force Select Plan To Add New Subscription** is set to **Yes** in **Membership Pro -> Configuration**, this step is required.
+3. Click **New** in the toolbar, fill in the form, and click **Save**.
 
 ![new-subscription](new-subscription.png "new-subscription")
 
-1. When add new subscription record, you can choose an existing user or enter username and password to create a new user for the record. If you choose an existing user, the system will try to fill-in the form fields auto-manatically from the data stored in his profile.
-2. You can leave the amount inputs (Total Amount, Discount Amount, Tax Amount, Amount) empty and the system will calculate it automatically.
+### Account Information
 
-After entering all necessary data, please press Save button in the toolbar to save the subscription
+- **Plan**: required. The custom fields below depend on the plan you choose.
+- **Existing User**: pick a Joomla user to attach the subscription to. Membership Pro fills in the form from the profile data of that user's earlier subscription.
+- **Username** and **Password**: to create a new Joomla account, leave **Existing User** empty and enter a username, a password, and the email address. These boxes only appear when **Registration Integration** is **Yes**. The password box is hidden when **Auto Generate Password** is **Yes**. In that case a password is generated for you.
+- **Membership ID**: appears when **Generate Membership ID** is **Yes**. Leave it empty to let Membership Pro generate it when the subscription becomes active.
+- The profile fields of the plan (first name, last name, email and your custom fields).
+
+>>>>> A new account is created enabled, in the Joomla **New User Registration Group** (set in **Users -> Options**). The **User - Joomla!** plugin sends the new account email when its **Notification Mail to User** option is **Yes**.
+
+### Subscription Information
+
+- **Subscription Start Date**, **Subscription End Date**, and **Created Date**: leave them empty to let Membership Pro calculate the dates from the plan. For a lifetime plan, leave the end date empty to get a lifetime subscription.
+- **Payment Date**: shown for records which already have a payment date. It is set automatically when you save a record with the **Active** status.
+
+### Payment Information
+
+- **Amount**, **Discount Amount**, **Tax Amount**, **Payment Fee**, and **Total Amount**: leave **Amount** empty and Membership Pro calculates all of them from the plan, your tax rules, and the payment method. If you enter the amounts yourself, also enter **Total Amount**. It is not calculated for you in that case.
+- **Setup Fee**: for plans with a setup fee.
+- **Payment Method**: the payment method used. For a subscription which still needs to be paid online, choose **Offline Payment** or send a [payment request](/subscriptions-management/request-payment) later.
+- **Transaction ID**: leave it empty to get a generated ID.
+- **Subscription ID**: shown for recurring plans. Enter the gateway's subscription ID if the subscription is managed there.
+- **Subscribe to newsletter?**: shown if the checkbox is enabled in your configuration.
+- **Status**: **Pending**, **Active**, **Expired**, **Cancelled-Refund Pending**, or **Cancelled-Refunded**.
+
+If you do not want to fill in every required profile field when adding records from the backend, set **Validate Backend Subscription Form Data** to **No** in **Membership Pro -> Configuration**.
+
+### Emails Sent When You Add a Record
+
+Saving a new record always sends the registration emails, whatever status you choose. The subscriber receives the new subscription email and the administrators receive the notification email. If the user already has a subscription for the same plan, the record is treated as a renewal and the renewal emails are sent instead. If the status is **Pending** and the payment method is offline, the subscriber receives the offline payment version of the email.
+
+If the status is **Active**, Membership Pro also runs the activation plugins. For example, the user is assigned to the plan's Joomla groups. You can change the email text in **Membership Pro -> Emails & Messages**. See [Emails & Messages](/basic-setup/emails-messages).
+
+## Edit a Subscription
+
+Click a subscription in the list, or select its checkbox and click **Edit**. The form is the same, with these differences.
+
+- Changing the **Email** also updates the email of the Joomla user.
+- If you change the **Plan** or the **User**, the old subscription is expired (its plugins run) and the new one is activated.
+- Edit the **Subscription End Date** to extend or shorten a subscription.
+- If the plan sends reminders, the form shows **Reminder Emails Information**, which tells you whether each reminder was sent or will not be sent. Use [Enable/Disable Reminders](/subscriptions-management/enable-disable-reminders) to reset it.
+- **Group Members** appears in the toolbar for group subscriptions which have members.
+- **Save as Copy** saves a new record with the same data and resets its reminder flags.
+
+### Changing the Status
+
+| Change | What happens |
+| --- | --- |
+| **Pending** to **Active** | The payment date is set to now and the plugins run (user groups, newsletters and so on). For offline payments, the start and end dates move forward by the number of days since the record was created (unless the plan has a fixed expiration date). The subscriber and the administrators receive the **Subscription Approved** emails. |
+| **Expired** (or other) to **Active** | The plugins run and the payment date is set if empty. No approved email is sent. |
+| **Active** to any other status | The expiration plugins run. For example, the user is removed from the plan's Joomla groups, or the account is blocked if you enabled that in the [System - Membership Pro](/plugins/system-membership-pro) plugin. No email is sent. |
+
+### Refund or Cancel a Recurring Subscription
+
+Two more buttons can appear in the toolbar of a saved record.
+
+- **Cancel subscription** cancels a recurring subscription at the payment gateway. It appears if the payment method supports it and the subscription is not already cancelled.
+- **Refund** refunds the payment at the gateway. It appears when the payment method supports refunds, the record has an amount and a transaction ID, it was not refunded yet, and you have refund permission. The status changes to **Cancelled-Refunded** and the expiration plugins run.
+
+## Delete a Subscription
+
+Select the records on the [Subscriptions](/subscriptions-management/manage-subscriptions) screen and click **Delete**. The subscriber's Joomla account is not deleted unless the [Delete User Account](/plugins/delete-user-account) plugin is enabled.
