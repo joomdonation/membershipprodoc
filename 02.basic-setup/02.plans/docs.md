@@ -6,23 +6,46 @@ taxonomy:
 media_order: plans.png
 ---
 
-Subscription plans are what you sell to your customers. After you set up your plans, customers can browse them on your site, choose a plan, and complete any required payment to activate their subscription.
+Subscription plans are what you sell. Customers browse your plans, choose one, and complete any required payment to activate their subscription.
 
-Base on the **price** of subscription plans, Membership Pro supports the following subscription plans type
+## Open the Plans Page
 
-1. **Free subscription plans**
-2. **Onetime payment subscription plans**
-3. **Recurring Subscription plans**
-4. **Recurring Subscription plans with trial duration** (can be free trial)
+Use any of these ways:
 
-Base on the **subscription length**, we can divide subscription plans into the two types below:
+1. Go to **Components -> Membership Pro -> Subscription Plans**.
+2. Open the Membership Pro Dashboard and click the **Plans** icon.
+3. On any Membership Pro page, go to **Setup -> Plans**.
 
-1. **Fixed subscription length** (for example **15 days**, **1 month**, **3 months**, **1 year**). For this type of subscription plans, when subscribers sign up, their subscription will be expired after the subscription length you defined for the plan.
-2. **Fixed Expiration Date**. For this type of subscription plans, when subscribers sign up, their subscriptions will be expired at a fixed date (for example 31 December 2016), not depend on the date they sign up. Of course the extension is smart enough so that if users sign up after that fixed date, their expiration date will be changed to next year. For example, if you set **Expiration Date** of the plan to **31 Decemmber 2015** and users sign up at **sometime in 2016**, their subscription will be expired on **31 December 2016**. So in this case, you won't have to change setting of the plan every year.
+![Plans list](plans.png "plans")
 
-To open categories management page, there are 3 different ways:
-1. Access to **Components -> Membership Pro -> Subscription Plans**.
-2. Access to Membership Pro Dashboard, then click on Plans icon
-3. On any pages in Membership Pro, access to **Setup -> Plans**
+## Plan Types
 
-![plans](plans.png "plans")
+By **price**, Membership Pro supports these types of plans:
+
+1. **Free plans**: price is 0.
+2. **One-time payment plans**: customers pay once for each subscription period and renew manually.
+3. **Recurring plans**: the payment gateway charges customers automatically every subscription period.
+4. **Recurring plans with a trial period**: customers pay a different (or no) price for an initial trial period, then the regular price.
+
+By **subscription length**, there are two types:
+
+1. **Fixed subscription length**, for example 15 days, 1 month, 3 months or 1 year. A subscription expires after the length you set, counted from its start date.
+2. **Fixed expiration date**. All subscriptions expire on the same day of the year, no matter when the customer signs up. The date rolls over to the next year automatically. For example, if you set **Fixed Expiration Date** to 31 December 2026 and someone signs up in 2027, the subscription expires on 31 December 2027. You don't need to edit the plan every year. See [Prorated Signup Cost](/basic-setup/plans/prorated-signup-cost-explanation) to charge less for late sign-ups.
+
+You can also make a plan a **lifetime** plan, so subscriptions never expire.
+
+>>>>> A recurring plan can't be a lifetime plan or use a fixed expiration date. When you save a recurring plan, Membership Pro clears those two settings.
+
+## In This Chapter
+
+- [Basic Information](/basic-setup/plans/add-new-plan-basic-information): the main plan fields.
+- [Renew Options](/basic-setup/plans/renew-options): let subscribers choose how long to renew for.
+- [Early Renewal Discounts](/basic-setup/plans/early-renewal-discounts): reward subscribers who renew early.
+- [Upgrade Options](/basic-setup/plans/upgrade-options): let subscribers move to a higher plan.
+- [Recurring Settings](/basic-setup/plans/recurring-settings): trial period and number of payments.
+- [Advanced Settings](/basic-setup/plans/advanced-settings): per-plan overrides and access settings.
+- [Prorated Signup Cost](/basic-setup/plans/prorated-signup-cost-explanation): charge by remaining time on fixed-date plans.
+- [Prorated Upgrade Options](/basic-setup/plans/prorated-upgrade-options): how upgrade price and duration are calculated.
+- [Plan Custom Fields](/basic-setup/plans/plan-custom-fields): extra information about a plan.
+- [Sample Plans Setup](/basic-setup/plans/sample-plans-setup): ready-to-use configurations.
+- [Advanced Subscription Start Date](/basic-setup/plans/advanced-subscription-start-date): control when subscriptions start.
