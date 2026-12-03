@@ -1,64 +1,106 @@
 ---
 title: 'Add New Custom Field'
+media_order: 'conditional_custom_fields.png,dependency_fields.png'
 taxonomy:
     category:
         - docs
 ---
 
-On the custom fields management screen, click the **New** button in the toolbar to add a custom field. Configure the field using the options below.
+Add a custom field to collect extra information on the subscription form. Some settings appear only for certain field types.
 
-## General Information
-1. **Plan**: Select the plan(s) this custom field will be assigned to. You can select **All Plans**, **one plan** or **multiple plans** (use **Ctrl + Click** to select multiple plans)
-2. **Name**: The name of custom field.  Please only use the folowing character for field name: **a-z, A-Z, 0-9**. No space, no special characters in the field name.
-3. **Title**: The display title of the field.
-4. **Field Type**: Chose the type of the field. 
-5. **Description**: For most of field types, the description will be displayed when users hover over the title of the field. For **Message field type**, the description will be displayed as a message on subscription form.
-6. **Required**: If set to Yes, users will have to enter a value (or select an option) for the field. If it to No, the field will be optional
-7. **Default Values**: The default value of the field will be used to fill-in the field automatically when subscription form first displayed to subscriber. For **List (Multiple Select), Checkboxes** custom field types, each **default selected option** must be entered in a separate line.
-8. **Data Type Validation**: Usually use for **Text** custom field type. It forces subscribers to enter data for the field in a required format. When you select an option in this property, the corresponding **Validation Rules ** will be generated.
-9. **Validation Rules**: This is usually used for **Text** custom field type, and it will be generated automatically when users select **Data Type Validation** of the field (mentioned above). The extension uses JQuery Validation Engine to validate data users enter on subscription form, so if you want to take full advantage of this validation engine, please read the documentation at http://posabsolute.github.io/jQuery-Validation-Engine/ to see all powerful validation rules which you can use to validate data of the custom fields.
-10. **Fee Field** : Set to Yes if this is a **custom fee field**. Then the value which subscribers enter / select for this field will be calcualted the additional fee (beside the price of the subscription plan) which subscribers will have to pay for their subscriotion.
-11. **Fee formula**: You can use **[FIELD_VALUE]** and math operator : +, -, * , / to calculate fee value for this field. It is usually used for textbox field type. You can use other custom fields in the fee formula with the syntax [NAME_OF_CUSTOM_FIELD_IN_UPPERCASE]
+To add a field, go to **Components -> Membership Pro -> Custom Fields** and click **New**. Save the field when you finish. If your site is multilingual, a **Translation** tab lets you translate the title, description, values and other texts per language.
 
-## List (single & multiple select), Radio, Checkboxes specific settings
-The settings below will only be displayed (and needed to setup) for single & multiple select,  Radio, Checkboxes custom field types
+## General Settings
 
-1. **Values**: The list of options available for subscribers to select. Each option need to be displayed in one separate line.
-2. **Fee Values**: The fee values corresponding to the options above. Each fee value must be a float number and must be entered in one separate line. There is a mapping 1-1 between the option and fee value. This only need to be entered if Fee Field set to Yes
+- **Field Assignment**: choose **All Plans**, **All Selected Plans** or **All Except Selected Plans**.
+- **Plan**: appears for the last two options. Select the plans (hold **Ctrl** to select several).
+- **Name**: the unique name of the field. Use only `a-z`, `A-Z`, `0-9` and `_`. No spaces or special characters. You can't change the name of a core field.
+- **Title**: the label shown on the form.
+- **Description**: for most field types, shown as a tooltip when the subscriber hovers over the title. For a **Message** field, it is the message shown on the form.
+- **Access**: the Joomla access level that can see the field.
+- **Required**: if **Yes**, subscribers must enter a value or select an option.
+- **Readonly**: for text-like fields, shows the value but doesn't let subscribers change it.
+- **Published**: unpublish the field to hide it from the form.
 
-## Display settings
+## Field Settings
 
-These settings below will be used to control how the field is displayed in the system
+- **Field Type**: see [Supported Field Types](/basic-setup/custom-fields/field-types).
+- **Values**: for **List**, **Checkboxes** and **Radio** fields. The options subscribers can choose from, one per line.
+- **Default Values**: the value filled in when the form first loads. For **Checkboxes** and multiple-select **List** fields, enter each default option on its own line.
+- **Multiple**: for **List** fields. Set to **Yes** for a multiple select.
+- **Prompt Text**: for **List** and **SQL** fields. The first, empty option of the dropdown. Default **Select**.
+- **Min**, **Max**, **Step**: for **Number** and **Range** fields.
+- **Allowed File Types**: for **File** fields. Extensions separated by commas, without the dot.
+- **Input Mask**: for **Text**, **Tel**, **Range** and **Number** fields. See [Input Mask](/basic-setup/custom-fields/input-mask).
+- **Payment Method**: show the field only when subscribers select this payment method. Keep **All Payment Methods** unless you have a special case.
+- **Filterable**: if **Yes**, you can filter subscriptions by the options of this field.
 
-1. **Multiple**: Only use for **List** custom field. If you want the select dropdown to be multiple select, set this to Yes. Otherwise, set it to No and It will be a single dropdown
-2. **Css Class**: If you want to apply a css class for this custom field so that you can style it, add the css class into that property.
-3. **Extra**: Any other html attributes you want to add to the field. The most popular usecase is that if you want a textbox custom field to be readonly, you can enter **readonly** into this property
-4. **Show on members list**: This setting will only be used if you display subscribers from frontend of your site. If you set this config option to Yes, the field will be displayed on Member list. If No, it won't be displayed. If you display subscribers, you will at least have to set this proerperty to Yes for First Name, Last Name, Organization.....
-5. **Hide on membership renewal**: If you want this field to be hided on the subscription form when subscriber renew thier membership (only want to collect data for this field when they first sign up), set this property to **Yes**.	
+### Fees, Groups and Duration
 
-## Dependency settings (Conditional Custom Fields)
+- **Fee Field**, **Fee Values**, **Fee Formula**, **Fee Usage**, **Taxable**: add a fee to the subscription. See [Custom Fee Fields](/basic-setup/custom-fields/custom-fee-fields).
+- **Joomla Group Ids**: see [Assign to Joomla Groups](/basic-setup/custom-fields/assign-to-joomla-groups).
+- **Modify Subscription Duration**: see [Modify Subscription Duration](/basic-setup/custom-fields/modify-subscription-duration).
 
-Sometimes, you want that when subscribers select certain otpions (From List, Checkboxes, Radio custom fields), there will be additional fields be showed/hided to allow entering additional information. If that's the case, you will need to use this **Conditional Custom Fields** feature
+## Display Settings
 
-1. **Depend On Field**: Select the field (which we call **master field**) this custom field will be depended on. In this dropdown, the system will display the published **List, Checkboxes, Radio** custom fields which you created in the system. When you select a field from this dropdown, the custom field which is being added/edited will only be displayed if certain values of the **master field** is checked/selected.
-2. **Depend On Options**: Check on the options which you want this field to be showed when subscribers select an option from master field.
+- **Position**: where the field appears when it is shown with the payment information: **Above Payment Information**, **Below Payment Information** or **Below Payment Methods**.
+- **Rows**, **Cols**: size of a **Textarea** field.
+- **Size**, **Input Size**, **Container Size**: control the width of the field and its container.
+- **Container Class**: CSS class for the element that wraps the label and the field.
+- **Css Class**: CSS class for the field itself.
+- **Place Holder**: placeholder text for text-like fields.
+- **Max Length**: maximum number of characters for **Text** and **Textarea** fields.
+- **Extra**: other HTML attributes to add to the field, for example `readonly`.
 
-To make it easier for you to understand the concent, let's take an example. On subscription form, you have:
+## Data Filter and Validation
 
-1. A checkbox custom field called **Programming Languages** which allow subscribers to choose the programming language they can use. It has 3 values: **PHP**, **HTML**, **CSS**
-2. You want that when subscriber selects a programming language, there will be an additional text field to collect more information (version of the programming language - it is not a good example) about the programming languges he can use. In this case, you will create 3 additional text fields:
-* **PHP Version**: For this field, you set **Depend On Field** to **Programming Languages**. And in the depend on options, you select **PHP**
-* **HTML Version**: For this field, you set **Depend On Field** to **Programming Languages**. And in the depend on options, you select **HTML**
-* **CSS Version**: For this field, you set **Depend On Field** to **Programming Languages**. And in the depend on options, you select **CSS** 
-3. Now, when subscribers access to subscription form:
-* If they check on **PHP** checkbox, the **PHP Version** field will be showed. If they uncheck this option, the field will be hided.
-* If they check on **HTML** checkbox, the **HTML Version** field will be showed. If they uncheck this option, the field will be hided.
-* If they check on **CSS** checkbox, the **CSS Version** field will be showed. If they uncheck this option, the field will be hided.
+- **Data Filter**: cleans the value before it is saved, for example by removing HTML, trimming spaces or changing case.
+- **Data Type Validation**: choose a common rule such as **Integer Number**, **Email**, **Date** or **Min Number Characters**. Membership Pro fills in **Validation Rules** for you.
+- **Validation Rules**: [client-side rules](/basic-setup/custom-fields/validate-field-data-client-side). Change them only if you know the validation library.
+- **Server Validation Rules**: [server-side rules](/basic-setup/custom-fields/validate-field-data-server-side).
+- **Validation Error Message**: the message shown when validation fails.
 
+## Where the Field Is Used
 
-Please see the screenshots below to understand the setup and hopefully, you get the idea about how it works and can use conditional custom fields feature in Membership Pro now. If not, post a question on forum and I will be happy to answer or help you with a sample setup for your system:
+- **Show On Subscription Form**: default **Yes**. Set to **No** to hide the field on the form.
+- **Hide On Membership Renewal**: if **Yes**, subscribers don't see the field when they renew. The value comes from their profile. Use it for data you only need at sign-up.
+- **Hide On Membership Upgrade**: the same, for upgrades.
+- **Populate Data From Previous Subscription**: set to **No** if the form shouldn't prefill the field from the subscriber's last subscription.
+- **Synchronize Data**: if **Yes**, when a subscriber renews, updates the membership or edits the profile, the new value is copied to all of their subscription records.
+- **Show On Profile**: show the field on the subscriber's profile page.
+- **Can Edit On Profile**: if **No**, subscribers can't change the value from their profile.
+- **Show On Subscriptions Management**: show the field in the subscriptions management screen.
+- **Show On Members List**: show the field in the frontend members list. To display members, set this to **Yes** at least for **First Name**, **Last Name** and **Organization**.
+- **Show On Member Details**: show the field on the member details page.
+- **Show On Subscription Payment**: set to **Yes** only for billing fields that are passed to the payment gateway when someone completes an offline payment subscription.
+- **Hide On Email**: hide the field in the emails sent to the admin and subscribers.
+- **Hide On Export**: leave the field out of the subscriptions export.
+- **Show On Group Member Form**: show the field when a group admin adds or edits a group member.
+- **Populate Data From Group Admin**: if **Yes**, new group members get this field's value from the group admin.
+- **Receive Emails**: for **Text** and **Email** fields. If **Yes**, the address entered in this field also receives subscription confirmation emails, renewal emails and mass mail.
 
-![Dependency Setup](dependency_fields.png)
+## Field Mapping
 
-![How conditional custom fields work](conditional_custom_fields.png)
+If you use Community Builder, JomSocial, a newsletter extension such as ACYMailing or the Joomla user profile plugin, matching mapping settings appear. Use them to map the field to a field of the other extension:
 
+- **Field Mapping**: the Community Builder field name or the JomSocial field code.
+- **Newsletter Field Mapping**: the newsletter extension field.
+- **Joomla Profile Field Mapping**: a Joomla user field or profile field.
+
+## Conditional Fields
+
+Show a field only when a subscriber selects certain options in another field. The master field must be a published **List**, **Checkboxes** or **Radio** field.
+
+- **Depend On Field**: the master field.
+- **Depend On Options**: tick the options of the master field that make this field appear.
+
+For example, you have a **Programming Languages** checkboxes field with the options **PHP**, **HTML** and **CSS**. You want a version field for each language:
+
+1. Create a text field **PHP Version**. Set **Depend On Field** to **Programming Languages** and tick **PHP**.
+2. Do the same for **HTML Version** (tick **HTML**) and **CSS Version** (tick **CSS**).
+
+On the form, each version field appears when its checkbox is ticked and disappears when it is cleared.
+
+![Dependency setup](dependency_fields.png "dependency_fields")
+
+![Conditional fields on the form](conditional_custom_fields.png "conditional_custom_fields")

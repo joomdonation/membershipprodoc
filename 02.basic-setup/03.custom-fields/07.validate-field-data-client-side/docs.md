@@ -3,17 +3,27 @@ title: 'Validate Field Data - Client Side'
 media_order: client-validator.png
 ---
 
-**Membership Pro** uses [jQuery Validation Engine](http://posabsolute.github.io/jQuery-Validation-Engine/) for client side validation. If you setup **Validation Rules** for a field, as soon as you enter data for that field, the engine will validate the data you entered with the configured rules and if it's not valid, an error message will be shown to let you know about the error and correct it.
+Membership Pro uses the [jQuery Validation Engine](http://posabsolute.github.io/jQuery-Validation-Engine/) to check field data in the browser. When a subscriber leaves a field that has **Validation Rules**, the engine checks the value and shows an error message if it isn't valid.
 
-If you want to validate data of a custom field using this custom field, go to Events Booking -> Custom Fields, click on a custom field to edit, enter the rules you want to use into **Validation Rules** setting of that custom field. For example:
+## Set Up Rules
 
-- **validate[required,custom[email]]** will make the field required and must be a valid email
-- **validate[required,custom[integer],min[10]]** will make the field required and the must be an integer smaller than 10
+1. Go to **Components -> Membership Pro -> Custom Fields** and edit the field.
+2. Enter the rules in **Validation Rules**, in the **Data Filter & Validation** section.
 
-See [https://github.com/posabsolute/jQuery-Validation-Engine?tab=readme-ov-file#validators](https://github.com/posabsolute/jQuery-Validation-Engine?tab=readme-ov-file#validators) for list of validators supported by this library and use the one meets your need
+Examples:
 
-To help you configure it easier, the system tries to populate **Validation Rules** automatically based on two settings in custom fields:
-- **Required**: If you select Yes, Membership Pro will insert **validate[required]** to **Validation Rules** automatically.
-- **Date Type Validation**: When you select an option, the system will insert the related rules into **Validation Rules** automatically. For example, when you select **Min Integer**, the system will insert **validate[required,custom[integer],min[-5]]**, of curse, you will need to change -5 to the correct value you want.
+- `validate[required,custom[email]]`: the field is required and must be a valid email address.
+- `validate[required,custom[integer],min[10]]`: the field is required and must be an integer greater than or equal to 10.
 
-![client-validator](client-validator.png "client-validator")
+See the [list of validators](https://github.com/posabsolute/jQuery-Validation-Engine?tab=readme-ov-file#validators) for all rules the library supports.
+
+## Automatic Rules
+
+Membership Pro fills in **Validation Rules** for you, based on two settings:
+
+- **Required**: if **Yes**, it adds `validate[required]`.
+- **Data Type Validation**: when you choose an option, it adds the matching rules. For example, **Min Integer** adds `validate[required,custom[integer],min[-5]]`. Change `-5` to the value you need.
+
+>>>>> Client-side validation can be bypassed. To enforce rules reliably, also use [server-side validation](/basic-setup/custom-fields/validate-field-data-server-side).
+
+![Client side validation](client-validator.png "client-validator")

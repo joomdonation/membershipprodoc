@@ -1,65 +1,88 @@
 ---
 title: 'Custom Fee Fields'
+media_order: 'radio-custom-fee-field.png,radio-custom-field-display.png,checkboxes-list-custom-fee-field.png,checkbox-display.png,textbox-custom-fee-field.png'
 taxonomy:
     category:
         - docs
 ---
 
-Custom fee fields add a fee to the plan price based on what subscribers enter or select on the subscription form. Follow these rules when setting up a custom fee field.
+A custom fee field adds an extra fee to the plan price, based on what the subscriber enters or selects on the subscription form. Use it for options such as membership levels, add-ons or donations.
 
-1. Only the custom fields has **Fee Field** property set to **Yes** will be used to calculate fee for the subscription. 
-2. Custom Fee Fields only works for the following custom field types: **List (Single + Multiple Select), Checkboxes, Radio and Textbox**.
-3. On a subscription form, there can be multiple custom fee fields. **TOTAL AMOUNT SUBSCRIBER HAS TO PAY FOR THE SUBSCRIPTION = THE PRICE OF SUBSCRIPTION PLAN + SUM OF ALL FEE FIELDS**.
+## How It Works
 
-## Radio List + Single Dropdown Custom Field Type
-Let says you are creating a custom field which allow subscribers to choose membership type on your site. So you create a custom field with the following parameters:
+- Only fields with **Fee Field** set to **Yes** add a fee.
+- Fee fields work with these field types: **List** (single and multiple select), **Checkboxes**, **Radio**, **Text**, **Number** and **Range**.
+- A form can have several fee fields. The subscriber pays the plan price plus the sum of all fee fields.
+- A field that is hidden by a [conditional dependency](/basic-setup/custom-fields/add-new-custom-field) adds no fee.
 
-1. Values : **Basic Member (Free)**, **Silver Member (+10$)**, **Gold Member (+20$)**. Each item in one line.
-2. Default Values : **Silver Member (+10$)**.
-3. Fee Values : **0, 10, 20**. Each item in one line.
-4. Field Type : **Radio List**.
-5. Fee Fied: must set to **Yes**
+These settings appear when **Fee Field** is **Yes**:
 
-![Radio Custom Fee Field](radio-custom-fee-field.png)
+- **Fee Values**: for **List**, **Checkboxes** and **Radio** fields. The fee of each option, one per line, in the same order as **Values**. Line 1 is the fee of the first option, and so on.
+- **Fee Formula**: a formula to calculate the fee. See [Fee Formula](#fee-formula).
+- **Fee Usage**: for plans with a trial period or recurring payments. Choose whether the fee applies to the **Trial Payment Only**, the **Recurring Payment Only**, or **Both**.
+- **Taxable**: set to **No** to exclude the fee from tax.
 
-In the front-end, the system will display a radio custom field with 3 options : Basic Member (Free), Silver Member (+10$), Gold Member (+20$)
+## Radio and Single Select Fields
 
-![Radio custom fee field display](radio-custom-field-display.png)
+Say you want subscribers to choose a membership type. Create a field with these settings:
 
-With the above settings:
+1. **Field Type**: **Radio**.
+2. **Values**: `Basic Member (Free)`, `Silver Member (+10$)`, `Gold Member (+20$)`, one per line.
+3. **Default Values**: `Silver Member (+10$)`.
+4. **Fee Field**: **Yes**.
+5. **Fee Values**: `0`, `10`, `20`, one per line.
 
-1. If subscribers choose **Basic Member**, they won't have to pay any additional fee.
-2. If subscribers choose **Silver Member** option, they will have to pay additional **10$**. 
-3. If subscribers choose **Gold Member** option, they will have to pay additional **20$**.
+![Radio custom fee field](radio-custom-fee-field.png "radio-custom-fee-field")
 
-Please note the mapping 1-1 between **Values** and **Fee Values** settings of the custom field. Basic Member (Free) mapped To 0. Silver Member (+10$) mapped to 10. Gold Member mapped to 20.
+The form shows three options.
 
-## Checkboxes + MultiSelect Custom Field Type
+![Radio custom fee field on the form](radio-custom-field-display.png "radio-custom-field-display")
 
-You can set up a same field as Radio Custom Fee field mentioned above. The only difference is the way the fee is calculated. For **Checkboxes** and **MultiSelect** custom field, the fee which subscribers will be charged will be total fee of all selected options. For example, with the above setup:
+- **Basic Member** adds no fee.
+- **Silver Member** adds 10$.
+- **Gold Member** adds 20$.
 
-1. If subscribers If users select **Basic Member**, they won't have to pay any additional fee.
-2. If subscribers select **Silver Member** option, they will have to pay additional **10$**. 
-3. If subscribers select **Gold Member** option, they will have to pay additional **20$**.
-4. If subscribers select both Silver Member and Gold Member, they will have to pay additional **30$** (10$ for Silver Member and 20$ for Gold Member).
+>>>>> Each line of **Fee Values** matches the line of **Values** at the same position. Keep both lists in the same order.
 
-## Textbox Custom Field Type
+## Checkboxes and Multiple Select Fields
 
-Let say you want to create a text field called Donation to allow subscribers to make additional donation for you (beside paying for their subscription fee). You can then create a new custom field with the following setting:
-1. **Name** : osm_donation_amount
-2. **Title**: Donation Amount
+These work the same way, but the subscriber can select several options and pays the sum of the fees of all selected options. With the setup above as **Checkboxes**, a subscriber who selects both **Silver Member** and **Gold Member** pays 30$ extra.
+
+![Checkboxes custom fee field](checkboxes-list-custom-fee-field.png "checkboxes-list-custom-fee-field")
+
+![Checkboxes on the form](checkbox-display.png "checkbox-display")
+
+## Text Fields
+
+Say you want subscribers to add a donation. Create a field with these settings:
+
+1. **Name**: `osm_donation_amount`
+2. **Title**: `Donation Amount`
 3. **Field Type**: **Text**
-4. **Fee Formula**: **[FIELD_VALUE]**
-5. **Fee Fied**: **Yes**.
+4. **Fee Field**: **Yes**
+5. **Fee Formula**: `[FIELD_VALUE]` (you can leave it empty for **Text**, **Number**, **Range** and **Hidden** fields: the value is used as the fee)
 
-Now, any value subscribers enter into this field will be added to total subscription fee which subscribers have to pay. For example, if they enter 10, 10$ will be added to total subscription fee, if they enter 20, 20$ will be added to total subscription fee and so on. As you can see **[FIELD_VALUE]** will be replaced with the value users entered in the field for calculating the fee in Fee Formula.
+![Textbox custom fee field](textbox-custom-fee-field.png "textbox-custom-fee-field")
 
-## Understand Fee Formula
+If the subscriber enters 10, 10$ is added to the total. If they leave the field empty, no fee is added.
 
-Fee Formula is a bit difficult to understand. However, once you get it, you will see that is is very powerful for fee calculation.
-1. You can use **math operators : +, -, * , /** in the fee formula.
-2. When you use **[FIELD_VALUE]** tag in the fee formula, it will be replaced with the actual fee associated with that field for fee calculation:
-* If the field is a Text custom field, **[FIELD_VALUE]** will be replaced with the value subscribers enter on the textbox.
-* If the field is a single select field (Radio, Single Select box), **[FIELD_VALUE]** will be replaced with the fee** amount corresponding with the value** subscribers select for the field.
-* If the field is a multiple select field (Checkboxes, Multiple Select), **[FIELD_VALUE]** will be replaced with the total** fee values of all the options** which users select for that field.  
-3. You can also use a custom fee in fee formular with the syntax: **[NAME_OF_CUSTOM_FIELD_IN_UPPERCASE]**. For example, if you have a textbox custom field called osm_quantity to allow users to enter quantity of the items they want to purchase, you can use the tag **[OSM_QUANTITY]** in the fee formula of any custom fields. Please note that when you use a custom field in fee formula, **it will be replaced with a value using the same rules with [FIELD_VALUE] tag mentioned above**.
+## Fee Formula
+
+Use a formula when the fee isn't simply the entered or selected value. In the formula you can use:
+
+- The operators `+`, `-`, `*` and `/`, and brackets.
+- `[FIELD_VALUE]`: the value of this field.
+  - **Text**, **Number**, **Range**: the number the subscriber entered.
+  - **Radio** and single **List**: the fee of the selected option.
+  - **Checkboxes** and multiple **List**: the total fee of all selected options.
+- `[FIELD_NAME]`: the value of another fee field, with its name in uppercase. For example, if a text field named `osm_quantity` collects a quantity, `[OSM_QUANTITY]` returns the quantity in any other field's formula. It follows the same rules as `[FIELD_VALUE]`.
+- `[PLAN_PRICE]` and `[SETUP_FEE]`: the price and the setup fee of the plan.
+
+Examples:
+
+- `[FIELD_VALUE] * 5`: 5 per unit entered.
+- `[FIELD_VALUE] * [OSM_QUANTITY]`: the field's value multiplied by the quantity.
+
+You can also use these tags in a **Fee Values** line, for example `[OSM_QUANTITY] * 2` for an option that costs 2 per unit.
+
+>>>>> A fee field with a **Fee Formula** is used for all field types listed above. Without a formula, **List**, **Checkboxes** and **Radio** fields use **Fee Values**.
