@@ -9,4 +9,4 @@ taxonomy:
 
 It takes care of the full subscription life cycle: sign-up, payment, renewal, upgrade, expiry reminders, invoices, and subscriber management.
 
-Start with [Requirements](/getting-started/requirements) and [Installation & Upgrade](/getting-started/installation). Then follow the [Configuration](/getting-started/configuration) overview and the **Basic Setup** chapter to create your first plan.
+Start with [Requirements](/getting-started/requirements) and [Installation & Upgrade](/getting-started/installation). Then follow the [Quick Start](/getting-started/quick-start) to set up your first plan, payment method and sign-up page.
