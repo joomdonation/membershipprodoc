@@ -9,8 +9,7 @@ taxonomy:
 Use the Subscriptions screen in the administrator area to see every subscription record, change its status, contact subscribers, and export data. Open it in either of these ways.
 
 1. Go to **Components -> Membership Pro -> Subscriptions**.
-2. From any Membership Pro page, open **Subscriptions -> Subscriptions** in the menu. You can also click the **Subscriptions** icon on the Membership Pro dashboard.
-
+2. From any Membership Pro page, open **Subscriptions -> Subscriptions** in the menu.
 ![Subscriptions Management](subscriptions.png)
 
 Each row is one subscription record. A subscriber who renews or upgrades gets a new record each time, so the same person can appear several times. To see one row per person, use [Manage Subscribers](/subscriptions-management/manage-subscribers) or the [Report](/subscriptions-management/report).

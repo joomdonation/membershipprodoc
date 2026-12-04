@@ -10,11 +10,10 @@ The Translation page lets you change any Membership Pro text on the frontend or 
 
 ## Open the Translation Page
 
-Use any of these ways:
+Use either of these ways:
 
 1. Go to **Components -> Membership Pro -> Translation**.
-2. Open the Membership Pro dashboard and click the **Translation** icon.
-3. On any Membership Pro page, click **Translation** in the menu.
+2. On any Membership Pro page, click **Translation** in the menu.
 
 ![Translation management](translation.png "Translation management")
 

@@ -10,11 +10,10 @@ Subscription plans are what you sell. Customers browse your plans, choose one, a
 
 ## Open the Plans Page
 
-Use any of these ways:
+Use either of these ways:
 
 1. Go to **Components -> Membership Pro -> Subscription Plans**.
-2. Open the Membership Pro Dashboard and click the **Plans** icon.
-3. On any Membership Pro page, go to **Setup -> Plans**.
+2. On any Membership Pro page, go to **Setup -> Plans**.
 
 ![Plans list](plans.png "plans")
 

@@ -12,10 +12,9 @@ Membership Pro creates these **core fields** when you install it: **First Name**
 
 ## Open the Custom Fields Page
 
-Use any of these ways:
+Use either of these ways:
 
 - Go to **Components -> Membership Pro -> Custom Fields**.
-- Open the Membership Pro dashboard and click the **Custom Fields** icon.
 - On any Membership Pro page, open the **Setup** menu and click **Custom Fields**.
 
 ![Custom fields list](custom_fields.png "custom_fields")

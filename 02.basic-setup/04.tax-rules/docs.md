@@ -10,11 +10,10 @@ Tax rules define the tax rate Membership Pro adds to a subscription. You can set
 
 ## Open the Tax Rules Page
 
-Use any of these ways:
+Use either of these ways:
 
 1. Go to **Components -> Membership Pro -> Tax Rules**.
-2. Open the Membership Pro dashboard and click the **Tax Rules** icon.
-3. On any Membership Pro page, go to **Setup -> Tax Rules**.
+2. On any Membership Pro page, go to **Setup -> Tax Rules**.
 
 ![Tax Rules list](tax-rules.png "Tax Rules list")
 

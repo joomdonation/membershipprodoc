@@ -31,7 +31,7 @@ Open **Membership Pro -> Dashboard**. If a new version is available, a notice ap
 Update Membership Pro the same way you install it, with these precautions:
 
 1. Back up your site before you update, so you can restore it if anything goes wrong. We recommend [Akeeba Backup](https://www.akeebabackup.com/products/akeeba-backup.html).
-2. Install the new version over the old one. Do not uninstall the old version first. If you do, you must recreate the menu items that link to the extension.
+2. Install the new version over the old one. You do not need to uninstall the old version before updating.
 
 >>>>> You can only update from Membership Pro 2.7.0 or later. For an older version, contact support.
 

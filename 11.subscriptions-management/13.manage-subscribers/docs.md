@@ -8,10 +8,7 @@ media_order: subscribers.png
 
 A subscriber is a person who signed up for one or more plans. The Subscribers screen lists each person once, with all their plans. A subscription record, in contrast, is created each time they subscribe, renew, or upgrade. Use this screen to find a person and update their profile.
 
-Open it in either of these ways.
-
-1. Click the **Subscribers** icon on the Membership Pro dashboard.
-2. From any Membership Pro page, open **Subscriptions -> Subscribers** in the menu.
+Open it from any Membership Pro page: go to **Subscriptions -> Subscribers** in the menu.
 
 ![subscribers](subscribers.png "subscribers")
 

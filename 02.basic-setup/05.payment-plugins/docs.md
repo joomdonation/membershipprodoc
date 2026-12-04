@@ -31,11 +31,10 @@ Each plugin has its own page with setup instructions:
 
 ## Open the Payment Plugins Screen
 
-Use any of these ways:
+Use either of these ways:
 
 1. Go to **Components -> Membership Pro -> Payment Plugins**.
-2. Open the Membership Pro dashboard and click the **Payment Plugins** icon.
-3. On any Membership Pro screen, open the **Setup -> Payment Plugins** menu item.
+2. On any Membership Pro screen, open the **Setup -> Payment Plugins** menu item.
 
 ![Payment Plugins management](payment-plugins.png "Payment Plugins management")
 

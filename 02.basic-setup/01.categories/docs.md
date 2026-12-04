@@ -13,11 +13,10 @@ Categories let you organize subscription plans into groups and subgroups. They a
 
 ## Open the Categories Page
 
-Use any of these ways:
+Use either of these ways:
 
 1. Go to **Components -> Membership Pro -> Categories**.
-2. Open the Membership Pro dashboard and click the **Categories** icon.
-3. On any Membership Pro page, go to **Setup -> Categories**.
+2. On any Membership Pro page, go to **Setup -> Categories**.
 
 The list shows each category with its number of plans (click the number to see those plans), access level, published state and ID. Subcategories appear indented under their parent. Drag the handle in the first column to reorder categories.
 
