@@ -78,5 +78,13 @@ To move Membership Pro data to another site, copy the database tables with phpMy
    - **jos_user_usergroup_map**
    - **jos_viewlevels**
 3. If the two sites use different table prefixes, open the exported SQL file in a text editor such as Notepad++ before importing. Replace the old prefix with the new one, then run the import.
+4. You will also need to move the following folders from the old site to the new one:
+   - **media/com_osmembership/upload**
+   - **/media/com_osmembership/avatars**
+   - **/media/com_osmembership/documents**
+   - **/media/com_osmembership/scheduledocuments**
+   - **/media/com_osmembership/userfiles**
+
+Please note that some of these folders may not exist if you have not used the corresponding features 
 
 >>>>> Install the same Membership Pro version on the new site first, and copy any uploaded files you use (for example invoice logos and plan images) to the new site.
