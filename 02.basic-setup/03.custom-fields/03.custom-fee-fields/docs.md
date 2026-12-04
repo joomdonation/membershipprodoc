@@ -1,6 +1,6 @@
 ---
 title: 'Custom Fee Fields'
-media_order: 'radio-custom-fee-field.png,radio-custom-field-display.png,checkboxes-list-custom-fee-field.png,checkbox-display.png,textbox-custom-fee-field.png'
+media_order: 'radio-custom-fee-field.png,checkboxes-list-custom-fee-field.png,textbox-custom-fee-field.png'
 taxonomy:
     category:
         - docs
@@ -32,25 +32,28 @@ Say you want subscribers to choose a membership type. Create a field with these 
 4. **Fee Field**: **Yes**.
 5. **Fee Values**: `0`, `10`, `20`, one per line.
 
-![Radio custom fee field](radio-custom-fee-field.png "radio-custom-fee-field")
+![Settings of a radio fee field with Values, Default Values, Fee Field and Fee Values](radio-custom-fee-field.png "Radio fee field settings")
 
-The form shows three options.
-
-![Radio custom fee field on the form](radio-custom-field-display.png "radio-custom-field-display")
+On the subscription form, **Silver Member** is selected by default. The subscriber pays the plan price plus the fee of the selected option:
 
 - **Basic Member** adds no fee.
-- **Silver Member** adds 10$.
-- **Gold Member** adds 20$.
+- **Silver Member** adds $10.
+- **Gold Member** adds $20.
 
 >>>>> Each line of **Fee Values** matches the line of **Values** at the same position. Keep both lists in the same order.
 
 ## Checkboxes and Multiple Select Fields
 
-These work the same way, but the subscriber can select several options and pays the sum of the fees of all selected options. With the setup above as **Checkboxes**, a subscriber who selects both **Silver Member** and **Gold Member** pays 30$ extra.
+These work like radio fields, but the subscriber can select several options and pays the sum of their fees. Say you want to offer optional add-ons. Create a field with these settings:
 
-![Checkboxes custom fee field](checkboxes-list-custom-fee-field.png "checkboxes-list-custom-fee-field")
+1. **Field Type**: **Checkboxes**.
+2. **Values**: `Printed membership card (+$10)`, `Event ticket bundle (+$20)`, `Annual member handbook (+$30)`, one per line.
+3. **Fee Field**: **Yes**.
+4. **Fee Values**: `10`, `20`, `30`, one per line.
 
-![Checkboxes on the form](checkbox-display.png "checkbox-display")
+![Settings of a checkboxes fee field with Values, Fee Field and Fee Values](checkboxes-list-custom-fee-field.png "Checkboxes fee field settings")
+
+A subscriber who selects **Printed membership card** and **Event ticket bundle** pays $30 extra.
 
 ## Text Fields
 
@@ -60,11 +63,11 @@ Say you want subscribers to add a donation. Create a field with these settings:
 2. **Title**: `Donation Amount`
 3. **Field Type**: **Text**
 4. **Fee Field**: **Yes**
-5. **Fee Formula**: `[FIELD_VALUE]` (you can leave it empty for **Text**, **Number**, **Range** and **Hidden** fields: the value is used as the fee)
+5. **Fee Formula**: `[FIELD_VALUE]` (you can leave it empty for **Text**, **Number** and **Range** fields: the entered value is then used as the fee)
 
-![Textbox custom fee field](textbox-custom-fee-field.png "textbox-custom-fee-field")
+![Settings of a text fee field with Fee Field and Fee Formula](textbox-custom-fee-field.png "Text fee field settings")
 
-If the subscriber enters 10, 10$ is added to the total. If they leave the field empty, no fee is added.
+If the subscriber enters 10, $10 is added to the total. If they leave the field empty, no fee is added.
 
 ## Fee Formula
 
