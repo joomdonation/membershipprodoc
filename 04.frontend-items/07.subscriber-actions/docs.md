@@ -35,7 +35,7 @@ Subscribers choose an upgrade option and complete the payment. The options come 
 
 ## Cancel a Recurring Subscription
 
-Subscribers can cancel a recurring subscription themselves from the **My Subscriptions** tab of the User Profile page. A **Cancel Subscription** button is shown next to an active subscription that was paid through a recurring payment. After the cancellation, the subscription shows **[Recurring Cancelled]** and no further payments are taken. The subscription itself is not ended: it stays active until its expiry date. Membership Pro sends the subscription cancel email and stops the renewal reminders for that plan.
+Subscribers can cancel a recurring subscription themselves from the **My Subscriptions** tab of the User Profile page. A **Cancel subscription** button is shown next to an active subscription that was paid through a recurring payment. After the cancellation, the subscription shows **[Recurring Cancelled]** and no further payments are taken. The subscription itself is not ended: it stays active until its expiry date. Membership Pro sends the subscription cancel email and stops the renewal reminders for that plan.
 
 Requirements:
 
@@ -52,7 +52,7 @@ Requirements:
 | Mollie (iDEAL plugin) | |
 | PayFast | |
 
-![Cancel a recurring subscription](cancel_recurring_subscriptions.png "Cancel Subscription button")
+![Cancel a recurring subscription](cancel_recurring_subscriptions.png "Cancel subscription button")
 
 For other payment plugins, subscribers cannot cancel from your site. Ask them to contact you, then cancel the subscription at the payment gateway. Administrators can also cancel recurring subscriptions from the subscription record in the administrator area (see [Cancel a Recurring Subscription](/subscriptions-management/cancel-recurring-subscription)).
 
