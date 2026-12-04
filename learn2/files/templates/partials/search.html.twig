@@ -1,0 +1,38 @@
+{% if config.plugins.tntsearch.enabled %}
+<div class="docs-search">
+    {% include 'partials/tntsearch.html.twig' with {
+        dropdown: true,
+        submit_to_search_page: true,
+        placeholder: 'THEME_LEARN2_SEARCH_DOCUMENTATION'|t,
+        limit: 10,
+        snippet: 120
+    } %}
+</div>
+<style>
+    #header .docs-search { margin-top: 0.5rem; text-align: left; }
+    #header .docs-search form, #header .docs-search #tntsearch-wrapper { margin: 0; }
+    #header .docs-search .tntsearch-field { width: 100%; box-sizing: border-box; height: 2.4rem; margin: 0; background: rgba(0, 0, 0, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 4px; box-shadow: none; color: #fff; }
+    /* Only the search button shows in an empty box, so leave more room for the placeholder */
+    #header .docs-search .tntsearch-field:placeholder-shown { padding-left: 0.75rem; padding-right: 2.5rem; }
+    #header .docs-search .tntsearch-field::placeholder { color: rgba(255, 255, 255, 0.7); font-size: 0.875em; }
+    #header .docs-search .tntsearch-button, #header .docs-search .tntsearch-clear { color: #fff; }
+    /* Open the results to the right of the sidebar edge, not off the left side of the screen */
+    #header .docs-search .tntsearch-results .row { left: 0; right: auto; width: 420px; max-width: calc(100vw - 2rem); text-align: left; }
+    #header .docs-search .tntsearch-results .title { margin: 12px 0 2px; font-size: 1rem; line-height: 1.35; }
+    #header .docs-search .tntsearch-results .title a { display: inline; color: #1694CA; }
+    #header .docs-search .tntsearch-results .route { display: none; }
+    #header .docs-search .tntsearch-results p { margin: 0 0 6px; font-size: 0.85rem; line-height: 1.5; overflow-wrap: anywhere; }
+    /* Keep the results above the previous/next page arrows */
+    #sidebar { z-index: 20; }
+    @media (max-width: 600px) {
+        #header .docs-search .tntsearch-results .row { width: 100%; }
+    }
+</style>
+{% else %}
+<div class="searchbox">
+    <label for="search-by"><i class="fa fa-search"></i></label>
+    <input id="search-by" type="text" placeholder="{{ 'THEME_LEARN2_SEARCH_DOCUMENTATION'|t }}"
+           data-search-input="{{ base_url_relative }}/search.json/query"/>
+    <span data-search-clear><i class="fa fa-close"></i></span>
+</div>
+{% endif %}

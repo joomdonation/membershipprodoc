@@ -1,0 +1,33 @@
+/* Top bar: keep the breadcrumbs and the "edit this page" link vertically centred */
+#body #top-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: auto;
+    min-height: 3rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    box-sizing: border-box;
+}
+
+#body #top-bar #breadcrumbs {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    line-height: 1.5;
+}
+
+#body #top-bar #top-github-link {
+    order: 2;
+    float: none;
+    margin-left: auto;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+/* Switch off the theme's own offset trick, which flexbox centring replaces */
+#body #top-bar #breadcrumbs,
+#body #top-bar #top-github-link {
+    position: static;
+    transform: none;
+}

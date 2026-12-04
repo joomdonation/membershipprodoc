@@ -1,5 +1,5 @@
 ---
-title: 'Basic Setup'
+title: Setup
 taxonomy:
     category:
         - docs
@@ -7,7 +7,7 @@ taxonomy:
 
 ### Chapter 2
 
-# Basic Setup
+# Setup
 
 Set up subscription plans and forms, configure payments and taxes, and customize the messages your subscribers receive. For optional features such as reminders, coupons, invoices and membership cards, see [Features](/features).
 
