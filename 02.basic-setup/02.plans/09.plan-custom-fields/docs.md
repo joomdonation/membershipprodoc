@@ -34,5 +34,5 @@ Keep this structure. Fields must be inside the `basic` fieldset:
 ```
 
 - Use a unique `name` for each field and don't rename a field that already holds data, or the saved values are lost.
-- You can use any Joomla field type. See [Standard form field types](https://docs.joomla.org/Standard_form_field_types).
+- You can use any Joomla field type. See [Standard form field types](https://manual.joomla.org/docs/general-concepts/forms-fields/standard-fields/).
 - Add `hide="1"` to a field to show it only in the plan form and hide it on the frontend.
