@@ -30,7 +30,7 @@ To add a field, go to **Components -> Membership Pro -> Custom Fields** and clic
 - **Prompt Text**: for **List** and **SQL** fields. The first, empty option of the dropdown. Default **Select**.
 - **Min**, **Max**, **Step**: for **Number** and **Range** fields.
 - **Allowed File Types**: for **File** fields. Extensions separated by commas, without the dot.
-- **Input Mask**: for **Text**, **Tel**, **Range** and **Number** fields. See [Input Mask](/basic-setup/custom-fields/input-mask).
+- **Input Mask**: for **Text** and **Tel** fields. See [Input Mask](/basic-setup/custom-fields/input-mask).
 - **Payment Method**: show the field only when subscribers select this payment method. Keep **All Payment Methods** unless you have a special case.
 - **Filterable**: if **Yes**, you can filter subscriptions by the options of this field.
 - **Depend On Field**, **Depend On Options**: show the field only when certain options are selected in another field. See [Conditional Fields](/basic-setup/custom-fields/conditional-fields).

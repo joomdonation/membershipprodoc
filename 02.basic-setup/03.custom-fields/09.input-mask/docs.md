@@ -8,12 +8,12 @@ An input mask controls what subscribers can type into a field and formats it as 
 ## Set Up a Mask
 
 1. Go to **Components -> Membership Pro -> Custom Fields** and edit the field.
-2. Check that **Field Type** is **Text** or **Tel**.
+2. Set **Field Type** to **Text** or **Tel**. The **Input Mask** setting appears only for these two types.
 3. Enter the mask in **Input Mask**.
 4. Optional: in **Place Holder**, enter an example such as `(555) 123-4567`, so subscribers know what to type.
 5. Save the field, then test it on your subscription form.
 
->>>>>> Don't use a mask on **Number** or **Range** fields, although the setting appears for them. On a **Number** field, typed digits get lost. On a **Range** field (a slider), the mask has no use. For digits only, use a **Text** or **Tel** field with a mask.
+>>>>> For a value that may contain digits only, use a **Text** or **Tel** field with a mask. If you change a masked field to another type, the mask stops applying.
 
 There are two kinds of mask:
 
@@ -89,7 +89,14 @@ Changing **Required** or **Data Type Validation** rewrites **Validation Rules**,
 
 ## Where the Mask Works
 
-The mask applies on the subscription form, the profile edit form and the subscription and subscriber edit forms, both on the frontend and in the backend. It does not apply on the forms for adding or editing group members.
+The mask applies on these forms, when they show the field:
+
+- The subscription form.
+- The **Subscription Payment** page, where users pay for a pending subscription. A field appears there if **Show On Subscription Payment** is **Yes**.
+- The profile edit form.
+- The subscription and subscriber edit forms, on the frontend and in the backend.
+- The forms for adding or editing group members, on the frontend and in the backend.
+- The **Join Group Membership** form, which invited members use.
 
 ## Before You Add a Mask to an Existing Field
 
@@ -105,7 +112,7 @@ The mask applies on the subscription form, the profile edit form and the subscri
 | Nothing can be typed. | The regular expression doesn't match a partly typed value, or the first character doesn't fit the mask. |
 | The mask text itself appears in the field. | The regular expression doesn't both start and end with `/`, for example because of a flag. |
 | A letter or digit in your fixed text is missing. | It is `a` or `0`. Put `\` in front of it. |
-| Digits disappear while typing. | The field type is **Number**. Change it to **Text** or **Tel**. |
+| The **Input Mask** setting is missing. | The field type isn't **Text** or **Tel**. |
 
 ## About the Library
 
