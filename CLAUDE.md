@@ -29,7 +29,7 @@ Exception: `15.developer-documentation` is for developers; keep its technical to
 - Code, tags and file paths in backticks; email/invoice tags like `[FIRST_NAME]` in backticks.
 
 ## Grav format rules (must keep the site working)
-- Keep the file name (`docs.md`, `default.md`, `chapter.md`) and folder names. **Never rename or move folders** — URLs are built from them.
+- Keep the file name (`docs.md`, `default.md`, `chapter.md`) and folder slugs. **Never change a folder's slug or move it** — URLs are built from them. The number prefix only sets the page order and is not part of the URL; change it only when asked to reorder pages.
 - Keep front matter keys. Keep `title` unless it is wrong. `media_order` must list exactly the media files that remain in the folder.
 - Internal links: `/chapter-slug/page-slug` where slug = folder name without the number prefix, e.g. `/basic-setup/payment-plugins`, `/frontend-items/user-profile`. Convert full `https://docs.joomdonation.com/membershippro/...` links to this form. Verify the target folder exists.
 - Images: keep existing image references (`![alt](file.png "title")`) near the text they illustrate; give them a meaningful alt text. You cannot create screenshots — if one is clearly outdated or wrong for the page, keep it and list it in your report.
