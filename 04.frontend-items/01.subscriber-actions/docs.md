@@ -39,7 +39,7 @@ Subscribers can cancel a recurring subscription themselves from the **My Subscri
 
 Requirements:
 
-- **Enable User Cancel Recurring Subscription** is **Yes** in **Membership Pro -> Configuration**, **General** tab, **Subscription Settings**. Default **Yes**.
+- **Enable User Cancel Recurring Subscription** is **Yes** in **Membership Pro -> Configuration**, **General** tab, **Subscription Settings**. Default **Yes**. Set it to **No** to stop subscribers from cancelling, so that only administrators and staff can.
 - The payment plugin used must be able to cancel the subscription at the gateway. Plugins that support it:
 
 | Payment plugin | Notes |
@@ -54,7 +54,7 @@ Requirements:
 
 ![Cancel a recurring subscription](cancel_recurring_subscriptions.png "Cancel Subscription button")
 
-For other payment plugins, subscribers cannot cancel from your site. Ask them to contact you, then cancel the subscription at the payment gateway. Administrators can also cancel recurring subscriptions from the subscription record in the administrator area (see [Add New Subscription](/subscriptions-management/add-new-subscription#refund-or-cancel-a-recurring-subscription)).
+For other payment plugins, subscribers cannot cancel from your site. Ask them to contact you, then cancel the subscription at the payment gateway. Administrators can also cancel recurring subscriptions from the subscription record in the administrator area (see [Cancel a Recurring Subscription](/subscriptions-management/cancel-recurring-subscription)).
 
 ## Update the Credit Card
 

@@ -36,4 +36,14 @@ Use tags in the subject and in the message. Membership Pro replaces them with th
 - The emails are sent right away. For a very large list, send in smaller groups to stay within your host's email limits.
 - You need at least one record selected, a subject, and a message. Otherwise Membership Pro shows an error.
 
-To text subscribers instead, use **Batch SMS** in the same **Actions** menu. It appears when the **System - Membership Pro** plugin is enabled and an SMS plugin is installed. See [SMS Reminders](/features/sms-reminders).
+## Send a Batch SMS
+
+To text the subscribers instead, use **Batch SMS** in the same **Actions** menu. It appears when the **System - Membership Pro** plugin is enabled. To actually send messages, you also need an SMS gateway plugin (**Membership Pro SMS - ...**) installed, enabled, and configured. See [SMS Reminders](/features/sms-reminders).
+
+1. Select the subscriptions.
+2. Click **Actions -> Batch SMS**.
+3. Enter the **SMS Message** and click **Process**.
+
+You can use tags such as `[PLAN_TITLE]`, `[FIRST_NAME]`, `[LAST_NAME]`, `[FROM_DATE]`, and `[TO_DATE]`. The popup lists all available tags. Records without a phone number cannot receive a message.
+
+>>>>> A success message does not prove delivery. Check the sending log of your SMS provider, especially the first time.

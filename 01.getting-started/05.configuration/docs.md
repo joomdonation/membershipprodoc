@@ -30,7 +30,7 @@ These options are on the **General** tab, under **Theme Settings**. They control
 - **Enable Coupon**: shows a coupon field on the subscription form. See [Coupons](/features/coupons).
 - **Generate Membership ID**: gives each subscriber a unique, auto-incremented membership ID. When you enable it, also review **Membership ID Prefix**, **Reset Membership ID Every Year**, **Membership ID start number**, and **Membership ID Length**.
 - **Enable Subscription Payment**: lets users pay for a pending subscription (failed payment or offline payment) from their subscription history.
-- **Enable User Cancel Recurring Subscription**: lets users cancel their own recurring subscription from their profile.
+- **Enable User Cancel Recurring Subscription**: lets users cancel their own recurring subscription from their profile. Default **Yes**. Set it to **No** if only administrators and staff should cancel. See [Cancel a Recurring Subscription](/subscriptions-management/cancel-recurring-subscription#let-members-cancel-themselves).
 - **Enable Select Show/Hide On Members List** and **Collect IP Address**: control the members list privacy choice and IP logging.
 
 ### User Registration Settings

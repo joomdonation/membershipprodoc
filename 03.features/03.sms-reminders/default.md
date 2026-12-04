@@ -104,4 +104,4 @@ Once a code is set, the plugin runs only for requests that include it. Each requ
 
 ## Send an SMS to Selected Subscribers
 
-In **Membership Pro -> Subscriptions**, select subscriptions and use the batch SMS action to send a one-off message to them.
+To send a one-off message, use **Batch SMS** on the Subscriptions screen. See [Send a Batch SMS](/subscriptions-management/mass-mail-subscriptions#send-a-batch-sms).

@@ -43,8 +43,8 @@ Besides the common Joomla menu item options:
 
 A subscriber can cancel a recurring subscription from the **My Subscriptions** tab with the **Cancel Subscription** button next to an active subscription.
 
-- Set **Enable User Cancel Recurring Subscription** to **Yes** in **Membership Pro -> Configuration**. The default is **Yes**.
-- The button only works with payment plugins that can cancel a subscription through the gateway's API. The documented list is PayPal Pro, Authorize.net, Stripe and Mollie. For other payment methods, the subscriber cannot cancel from the site.
+- **Enable User Cancel Recurring Subscription** in **Membership Pro -> Configuration** must be **Yes**, which is the default. Set it to **No** to hide the button and let only administrators and staff cancel.
+- The button only works with payment plugins that support cancellation. See the [supported payment plugins](/subscriptions-management/cancel-recurring-subscription#supported-payment-plugins). For other payment methods, the subscriber cannot cancel from the site.
 - If the payment plugin supports it, an **Update Card** button also appears for subscriptions that are not cancelled.
 
 ## Show Protected Resources in the Profile

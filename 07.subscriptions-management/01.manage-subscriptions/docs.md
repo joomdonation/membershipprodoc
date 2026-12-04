@@ -43,9 +43,9 @@ Group members are not listed here. They are managed with their group, see [Group
 | Active | The subscription is paid and valid. |
 | Expired | The end date has passed. |
 | Cancelled-Refund Pending | The subscription was cancelled and a refund is still to be made. Membership Pro does not set this status itself. You can choose it manually in the edit form. |
-| Cancelled-Refunded | The payment was refunded with the **Refund** button of the edit screen. See [Add New Subscription](/subscriptions-management/add-new-subscription). |
+| Cancelled-Refunded | The payment was refunded. See [Refund a Subscription](/subscriptions-management/refund-subscription). |
 
-In the list, **Pending** and **Active** are clickable icons, so you can switch a record with one click. A recurring subscription cancelled at the payment gateway also shows **[Recurring Cancelled]**.
+In the list, **Pending** and **Active** are clickable icons, so you can switch a record with one click. A [cancelled recurring subscription](/subscriptions-management/cancel-recurring-subscription) also shows **[Recurring Cancelled]**.
 
 ## What Happens When You Change a Status
 
@@ -93,3 +93,5 @@ The newest records appear first (ordered by created date, descending). Click a c
 - [Export Subscriptions](/subscriptions-management/export-subscriptions). Export to Excel, CSV, or PDF, and create export templates.
 - [Export Expired Subscribers](/subscriptions-management/export-expired-subscribers). Download a list of lapsed members.
 - [Report](/subscriptions-management/report). One row per subscriber and plan.
+- [Cancel a Recurring Subscription](/subscriptions-management/cancel-recurring-subscription). Stop future payments.
+- [Refund a Subscription](/subscriptions-management/refund-subscription). Return a payment through the gateway.

@@ -67,10 +67,23 @@ Click a subscription in the list, or select its checkbox and click **Edit**. The
 
 ### Refund or Cancel a Recurring Subscription
 
-Two more buttons can appear in the toolbar of a saved record.
+Two more buttons can appear in the toolbar of a saved record. Both depend on the payment plugin of the record.
 
-- **Cancel subscription** cancels a recurring subscription at the payment gateway. It appears if the payment method supports it and the subscription is not already cancelled.
-- **Refund** refunds the payment at the gateway. It appears when the payment method supports refunds, the record has an amount and a transaction ID, it was not refunded yet, and you have refund permission. The status changes to **Cancelled-Refunded** and the expiration plugins run.
+- **Cancel subscription** stops future payments of a recurring subscription at the payment gateway. See [Cancel a Recurring Subscription](/subscriptions-management/cancel-recurring-subscription).
+- **Refund** returns the payment through the gateway and sets the status to **Cancelled-Refunded**. See [Refund a Subscription](/subscriptions-management/refund-subscription).
+
+### Recurring Payment Amounts
+
+If you change the amount of a recurring payment at your gateway, you can store the new amount on the subscription so that later renewal records show it.
+
+1. Go to **Membership Pro -> Configuration**, **General** tab, **Subscription Settings**, and set **Enable Editing Recurring Payment Amount** to **Yes**. The default is **No**.
+2. Open a saved record of a recurring plan. Use the first record of the recurring payment. For Offline Payment, use the member's most recent record.
+3. In **Recurring Payment Amounts**, enter **Regular Amount**, **Regular Discount Amount**, **Regular Tax Amount**, and **Regular Gross Amount**. **Regular Payment Processing Fee** is also shown if the subscription has such a fee. If you leave **Regular Gross Amount** empty, it is calculated from the other amounts.
+4. Click **Save**.
+
+Membership Pro uses these amounts for the next renewal records when **Regular Amount** is greater than zero.
+
+>>>>>> This does not change what the payment gateway charges. Change the amount at the gateway first. To update all subscriptions of a plan at once, see [Update Recurring Payment Amount](/tools#update-recurring-payment-amount).
 
 ## Delete a Subscription
 

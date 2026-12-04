@@ -23,5 +23,3 @@ The reminders are sent by the process described in [Email Reminders](/features/s
 The edit form of a subscription shows **Reminder Emails Information**, where you can see which reminders were sent and which will not be sent.
 
 >>>>> Reminders are also disabled automatically for older records when the same user renews a plan. This way a member who has already renewed does not get a reminder for the previous subscription.
-
->>>>> The confirmation message after clicking **Enable Reminders** reads "Reminder emails were successfully disabled...". This is only the wording of the message. The reminders are enabled.

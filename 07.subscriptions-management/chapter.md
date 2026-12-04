@@ -22,3 +22,5 @@ Manage subscription records in the Joomla administrator area: add and edit them,
 - [Export Subscriptions](/subscriptions-management/export-subscriptions). Export to Excel, CSV, or PDF, and use export templates.
 - [Export Expired Subscribers](/subscriptions-management/export-expired-subscribers). Download a list of lapsed members.
 - [Report](/subscriptions-management/report). One row per subscriber and plan.
+- [Cancel a Recurring Subscription](/subscriptions-management/cancel-recurring-subscription). Stop future recurring payments.
+- [Refund a Subscription](/subscriptions-management/refund-subscription). Return a payment through the payment gateway.
