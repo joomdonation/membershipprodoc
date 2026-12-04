@@ -83,7 +83,7 @@ The start date rule does not apply to lifetime plans being purchased, or to plan
 
 >>>>>> Take care with upgrades between plans in a grouping category. An upgrade ends the old subscription immediately, but the new one can be dated to start on the old end date. Use an upgrade option whose **Prorated** setting is one of the **Keep Duration** choices, or leave **Grouping Plans** set to **No**.
 
-Access can differ before the new start date. Membership Pro counts a subscription as active only from its start date, but the [Joomla Groups](/joomla-groups-integration) plugin can assign the new plan's user groups as soon as the subscription is activated.
+Access can differ before the new start date. Membership Pro counts a subscription as active only from its start date, but the [Joomla Groups](/features/joomla-groups-integration) plugin can assign the new plan's user groups as soon as the subscription is activated.
 
 ### Using Both Together
 

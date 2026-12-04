@@ -81,7 +81,7 @@ Show a privacy policy checkbox and a newsletter checkbox on the subscription for
 | **Member Card Settings** | Enable member cards and design the card layout. | [Membership Card](/features/membership-card) |
 | **EU VAT Settings** | Select the VAT number custom field and validation provider. Valid VAT numbers remove tax for EU customers. | [Tax Rules](/basic-setup/tax-rules) |
 | **Export Settings** | Choose the columns included when you export subscriptions. | |
-| **API Settings** | Enable the API and set the API key for third-party apps. | [Web Services](/web-services) |
+| **API Settings** | Enable the API and set the API key for third-party apps. | [Web Services](/developer-documentation/web-services) |
 | **Invoice Translation** | Translate the invoice layout. Shown only on multilingual sites. | [Translation](/basic-setup/Translation) |
 | **Css Class Mapping** | Map the CSS classes used by Membership Pro to those of a custom framework. | |
 | **Custom CSS** | Add your own CSS to the Membership Pro pages. | |

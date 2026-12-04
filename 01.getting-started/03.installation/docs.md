@@ -91,3 +91,7 @@ Copy these folders from the old site to the same paths on the new site:
 Some folders may not exist if you have not used the matching features. Copy only the folders that exist on the old site. Plan thumbnail images are stored as files directly in `media/com_osmembership/`, so copy them too if you use plan images.
 
 >>>>> Install the same Membership Pro version on the new site first, before you copy any files.
+
+## Migrate From Another Extension
+
+To move membership data from AEC or Akeeba Subscriptions, see [Migrate From Third Party Extensions](/migrate-from-third-party-extensions).

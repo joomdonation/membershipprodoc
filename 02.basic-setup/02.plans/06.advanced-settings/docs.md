@@ -9,7 +9,7 @@ The **Advanced Settings** boxes in the right-hand column of the plan's **Basic I
 
 ## Group Membership
 
-Use these options when the plan is a group plan. See [Group Membership](/advanced-features/group-membership).
+Use these options when the plan is a group plan. See [Group Membership](/features/group-membership).
 
 - **Number Members Type**: **Fixed Number** or **From Custom Field**.
 - **Max Number Of Group Members**: the maximum number of members a group administrator can add. Shown for **Fixed Number**.

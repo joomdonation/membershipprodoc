@@ -67,4 +67,4 @@ Membership Pro creates its sample data (emails, messages, custom fields) in Engl
 1. **Custom fields**: go to **Membership Pro -> Custom Fields**, edit each field and translate its title and description.
 2. **Emails & messages**: go to **Membership Pro -> Emails & Messages** and translate every message.
 
-On a multilingual site, plans, categories and countries have a **Translation** tab for each language.
+On a multilingual site, plans, categories and countries have a **Translation** tab for each language. See [Multilingual](/features/multilingual).

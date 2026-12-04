@@ -1,5 +1,5 @@
 ---
-title: 'Frontend Items'
+title: 'Menu Items & Modules'
 taxonomy:
     category:
         - docs
@@ -7,10 +7,11 @@ taxonomy:
 
 ### Chapter 4
 
-# Frontend Items
+# Menu Items & Modules
 
-Use these menu item types to display subscription plans, let users sign up, and give subscribers access to their account and membership options.
+Use menu items and modules to display subscription plans, let users sign up, and give subscribers access to their account and membership options.
 
+- [Subscriber Actions](/frontend-items/subscriber-actions). See how subscribers update their profile, renew, upgrade and cancel.
 - [Categories](/frontend-items/categories). List plan categories.
 - [Categories Accordion](/frontend-items/categories-accordion). Show categories and their plans in an accordion.
 - [Plans](/frontend-items/plans). List plans from one or all categories.
@@ -24,3 +25,4 @@ Use these menu item types to display subscription plans, let users sign up, and 
 - [Manage Subscriptions](/frontend-items/manage-subscriptions). Give authorized users access to subscription management on the frontend.
 - [User's Resources](/frontend-items/user-resources). Show resources available to subscribers.
 - [QRCODE Scanner](/frontend-items/qrcode-scanner). Check membership status with the built-in scanner.
+- [Modules](/frontend-items/modules). Show plans, membership status and statistics in module positions.
