@@ -5,7 +5,7 @@ Source code of the extension: `D:\www\membershippro` (read-only reference — ne
 
 ## Reader
 Joomla **site builders and site administrators**. They know Joomla (menus, modules, plugins, user groups, scheduled tasks) but not PHP or the extension's internals. A page must let them understand what a feature does, decide whether they need it, and set it up correctly.
-Exception: `15.developer-documentation` is for developers; keep its technical tone, only fix accuracy and English.
+Exception: `16.developer-documentation` is for developers; keep its technical tone, only fix accuracy and English.
 
 ## Accuracy first
 - Every setting name, menu path, default value, option list and behaviour must match the source code. Trace it; don't guess.

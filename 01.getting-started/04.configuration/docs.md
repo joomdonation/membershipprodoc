@@ -27,7 +27,7 @@ These options are on the **General** tab, under **Theme Settings**. They control
 - **Subscription Renewal Behavior**: **Create new subscription** creates a new record for each renewal and keeps the subscription history. **Update subscription** only extends the end date of the existing record.
 - **Allow Upgrade From Expired Subscriptions** and **Apply Setup Fee on Upgrade**: control upgrades. See [Upgrade Membership](/frontend-items/upgrade-membership).
 - **Enable Captcha**: shows a captcha on the subscription form. It uses the Joomla captcha plugin, so configure that plugin too. See [Enable Captcha](/basic-setup/enable-captcha).
-- **Enable Coupon**: shows a coupon field on the subscription form. See [Coupons](/basic-setup/coupons).
+- **Enable Coupon**: shows a coupon field on the subscription form. See [Coupons](/features/coupons).
 - **Generate Membership ID**: gives each subscriber a unique, auto-incremented membership ID. When you enable it, also review **Membership ID Prefix**, **Reset Membership ID Every Year**, **Membership ID start number**, and **Membership ID Length**.
 - **Enable Subscription Payment**: lets users pay for a pending subscription (failed payment or offline payment) from their subscription history.
 - **Enable User Cancel Recurring Subscription**: lets users cancel their own recurring subscription from their profile.
@@ -77,8 +77,8 @@ Show a privacy policy checkbox and a newsletter checkbox on the subscription for
 | Tab | Purpose | More information |
 | --- | --- | --- |
 | **PDF Settings** | Font, margins, and CSS for generated PDFs (invoices, member cards). | [PDF Fonts](/troubleshooting/pdf-fonts) |
-| **Invoice Settings** | Enable invoices, email them to subscribers and administrators, set the start number and prefix, and edit the invoice layout. | [Invoice Integration](/basic-setup/invoice-integration) |
-| **Member Card Settings** | Enable member cards and design the card layout. | [Membership Card](/basic-setup/membership-card) |
+| **Invoice Settings** | Enable invoices, email them to subscribers and administrators, set the start number and prefix, and edit the invoice layout. | [Invoices](/features/invoice-integration) |
+| **Member Card Settings** | Enable member cards and design the card layout. | [Membership Card](/features/membership-card) |
 | **EU VAT Settings** | Select the VAT number custom field and validation provider. Valid VAT numbers remove tax for EU customers. | [Tax Rules](/basic-setup/tax-rules) |
 | **Export Settings** | Choose the columns included when you export subscriptions. | |
 | **API Settings** | Enable the API and set the API key for third-party apps. | [Web Services](/web-services) |
@@ -98,6 +98,6 @@ If you sell paid plans and want to send invoices:
 4. Enter an **Invoice Start Number** if numbering should not start at 1.
 5. Review the **Invoice Format** and change at least the logo.
 
-See [Invoice Integration](/basic-setup/invoice-integration) for details.
+See [Invoices](/features/invoice-integration) for details.
 
 ![Membership Pro configuration](mp-configuration.png "Configuration screen")

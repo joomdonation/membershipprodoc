@@ -70,7 +70,7 @@ The table lists the main emails. Each email has a subject and a body message.
 | **Subscription Approved** | Subscriber | A pending subscription becomes active, for example when you approve an offline payment. |
 | **Admin Subscription Approved** | Notification emails | The same event, as a notification to administrators. |
 | **Profile Update Email** | Notification emails | A subscriber updates their profile. Leave the subject empty to turn this email off. |
-| **First / Second / Third Reminder** | Subscriber | The number of days you set on the plan before or after expiry is reached. See [Setup Reminder](/basic-setup/setup-reminder). |
+| **First / Second / Third Reminder** | Subscriber | The number of days you set on the plan before or after expiry is reached. See [Email Reminders](/features/setup-reminder). |
 | **Recurring Subscription End Email** | Subscriber | A recurring subscription reaches its end. Set the timing with **Send Subscription End** on the plan. |
 | **Recurring Subscription Cancel Email** (user and admin) | Subscriber / Notification emails | A subscriber cancels a recurring subscription. |
 | **Offline Recurring Email** | Subscriber | A payment is due for an offline recurring subscription. |

@@ -35,7 +35,7 @@ These fields are in the right-hand column. Each one sends a reminder email for t
 - **Send Subscription End**: shown only when **Number Payments** is set on a recurring plan. It works the same way, relative to the subscription end date.
 - **Enable SMS**: shown only when the **System - Membership Pro SMS** plugin is enabled.
 
-Reminders are sent by a scheduled task or plugin, and the text comes from **Membership Pro -> Emails & Messages** unless you override it on the plan's **Reminder Messages** tab. See [Setup Reminder](/basic-setup/setup-reminder) and [Emails & Messages](/basic-setup/emails-messages).
+Email reminders are sent by the **System - Membership Pro Reminder** plugin. The text comes from **Membership Pro -> Emails & Messages** unless you override it on the plan's **Reminder Messages** tab. See [Email Reminders](/features/setup-reminder) and [Emails & Messages](/basic-setup/emails-messages).
 
 ## Other Tabs of the Plan Form
 
@@ -46,7 +46,7 @@ Reminders are sent by a scheduled task or plugin, and the text comes from **Memb
 | **Meta Data** (right column) | **Page Title**, **Page Heading**, **Keywords** and **Meta Description** for the plan details page. |
 | **Custom Fields** | Appears only when plan custom fields are enabled. See [Plan Custom Fields](/basic-setup/plans/plan-custom-fields). |
 | **Renew Options**, **Upgrade Options**, **Early Renewal Discounts** | See the pages of the same names in this chapter. |
-| **Member Card Settings** | Appears when the member card feature is activated in Configuration. See [Membership Card](/basic-setup/membership-card). |
+| **Member Card Settings** | Appears when the member card feature is activated in Configuration. See [Membership Card](/features/membership-card). |
 | **Emails & Messages**, **Reminder Messages** | Messages used only for this plan. Leave them empty to use the global ones. |
 | **SMS Reminder Settings**, **SMS Reminder Messages** | Appear when SMS reminders are installed. |
 | **Translation** | Appears on multilingual sites. |

@@ -39,4 +39,4 @@ Use these options when the plan is a group plan. See [Group Membership](/advance
 - **Subscriptions Manage User**: if set, only this user can manage subscriptions of this plan in the frontend subscriptions management.
 - **Created By**: the user who owns the plan. It is used by frontend plan management, where users see only their own plans.
 - **Term And Condition Article**: the Joomla article shown as the terms and conditions for this plan. If empty, the article from Configuration is used.
-- **Conversion Tracking Code**: tracking code, for example Google Ads conversion code, added to this plan's subscription complete page. See [Conversion Tracking Code](/basic-setup/conversion-tracking-code).
+- **Conversion Tracking Code**: tracking code, for example Google Ads conversion code, added to this plan's subscription complete page. See [Conversion Tracking Code](/integration/conversion-tracking-code).
