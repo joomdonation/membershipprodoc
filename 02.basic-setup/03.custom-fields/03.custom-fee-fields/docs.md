@@ -13,7 +13,7 @@ A custom fee field adds an extra fee to the plan price, based on what the subscr
 - Only fields with **Fee Field** set to **Yes** add a fee.
 - Fee fields work with these field types: **List** (single and multiple select), **Checkboxes**, **Radio**, **Text**, **Number** and **Range**.
 - A form can have several fee fields. The subscriber pays the plan price plus the sum of all fee fields.
-- A field that is hidden by a [conditional dependency](/basic-setup/custom-fields/add-new-custom-field) adds no fee.
+- A field that is hidden by a [conditional dependency](/basic-setup/custom-fields/conditional-fields) adds no fee.
 
 These settings appear when **Fee Field** is **Yes**:
 

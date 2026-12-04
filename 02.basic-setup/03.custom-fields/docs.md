@@ -34,6 +34,7 @@ Use the filters above the list to show fields of one plan, a published state, a 
 - [Supported Field Types](/basic-setup/custom-fields/field-types)
 - [Add New Custom Field](/basic-setup/custom-fields/add-new-custom-field)
 - [Custom Fee Fields](/basic-setup/custom-fields/custom-fee-fields)
+- [Conditional Fields](/basic-setup/custom-fields/conditional-fields)
 - [Assign to Joomla Groups](/basic-setup/custom-fields/assign-to-joomla-groups)
 - [Modify Subscription Duration](/basic-setup/custom-fields/modify-subscription-duration)
 - [Validate Field Data - Client Side](/basic-setup/custom-fields/validate-field-data-client-side)

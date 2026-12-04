@@ -1,6 +1,5 @@
 ---
 title: 'Add New Custom Field'
-media_order: 'conditional_custom_fields.png,dependency_fields.png'
 taxonomy:
     category:
         - docs
@@ -34,6 +33,7 @@ To add a field, go to **Components -> Membership Pro -> Custom Fields** and clic
 - **Input Mask**: for **Text**, **Tel**, **Range** and **Number** fields. See [Input Mask](/basic-setup/custom-fields/input-mask).
 - **Payment Method**: show the field only when subscribers select this payment method. Keep **All Payment Methods** unless you have a special case.
 - **Filterable**: if **Yes**, you can filter subscriptions by the options of this field.
+- **Depend On Field**, **Depend On Options**: show the field only when certain options are selected in another field. See [Conditional Fields](/basic-setup/custom-fields/conditional-fields).
 
 ### Fees, Groups and Duration
 
@@ -86,21 +86,3 @@ If you use Community Builder, JomSocial, a newsletter extension such as ACYMaili
 - **Field Mapping**: the Community Builder field name or the JomSocial field code.
 - **Newsletter Field Mapping**: the newsletter extension field.
 - **Joomla Profile Field Mapping**: a Joomla user field or profile field.
-
-## Conditional Fields
-
-Show a field only when a subscriber selects certain options in another field. The master field must be a published **List**, **Checkboxes** or **Radio** field.
-
-- **Depend On Field**: the master field.
-- **Depend On Options**: tick the options of the master field that make this field appear.
-
-For example, you have a **Programming Languages** checkboxes field with the options **PHP**, **HTML** and **CSS**. You want a version field for each language:
-
-1. Create a text field **PHP Version**. Set **Depend On Field** to **Programming Languages** and tick **PHP**.
-2. Do the same for **HTML Version** (tick **HTML**) and **CSS Version** (tick **CSS**).
-
-On the form, each version field appears when its checkbox is ticked and disappears when it is cleared.
-
-![Dependency setup](dependency_fields.png "dependency_fields")
-
-![Conditional fields on the form](conditional_custom_fields.png "conditional_custom_fields")
