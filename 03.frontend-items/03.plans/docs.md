@@ -65,12 +65,11 @@ To list plan features as in the demo site, edit the plan and enter this HTML in 
 
 ```html
 <ul>
-<li class="plan-feature">1 GB RAM</li>
-<li class="plan-feature">25 GB HD</li>
-<li class="plan-feature">2 GHz Speed</li>
-<li class="plan-feature">Unlimited upload</li>
-<li class="plan-feature">Unlimited download</li>
-<li class="plan-feature">24h</li>
+<li class="plan-feature">Members-only articles</li>
+<li class="plan-feature">10 downloads a month</li>
+<li class="plan-feature">Community forum</li>
+<li class="plan-feature">Email support</li>
+<li class="plan-feature">Cancel anytime</li>
 </ul>
 ```
 
