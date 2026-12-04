@@ -22,14 +22,11 @@ After installation, Joomla redirects you to the Membership Pro dashboard, where 
 
 ## Check for a New Version
 
-Open **Membership Pro -> Dashboard** and look at the update notification icon in the bottom-right corner.
+Open **Membership Pro -> Dashboard**. If there is new version available, there will be notice displayed at the top such as **Update Available: Membership Pro Version 4.8.0. Update Now !**. Update with Joomla Update or manually, as described below.
 
 ![Update notification icon](update_notification.png "Update notification")
 
-- If you have the latest version, the dashboard shows **Membership Pro is up-to-date**.
-- If an update is available, the dashboard shows a message such as **Membership Pro 2.1.0 Update now!**. Update with Joomla Update or manually, as described below.
-
-## Upgrade
+## Update
 
 Update Membership Pro the same way you install it, with these precautions:
 
@@ -59,9 +56,9 @@ If the update fails, see [Update does not work](/troubleshooting/update-does-not
 
 1. Log in to the backend of your site as a super administrator.
 2. Go to **System -> Manage -> Extensions**.
-3. Search for **membership** to list the Membership Pro component, modules, and plugins.
-4. Select the items you want to uninstall. Check the **Author** column: it must be **Tuan Pham Ngoc**, so you only remove Membership Pro extensions.
-5. Click **Uninstall** in the toolbar.
+3. Search for **Membership Pro Package**, the Membership Pro Package should be returned
+4. Check on the checkbox next to the item
+5. Click **Actions -> Uninstall** button in the toolbar.
 
 ![Uninstall](uinstall.png "Uninstall")
 

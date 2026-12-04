@@ -4,10 +4,10 @@ title: 'Getting Help'
 
 If you have questions about setting up or using Membership Pro, you can reach us through any of the following support channels.
 
-1. Search the [Membership Pro forum](http://joomdonation.com/forum/membership-pro) for your question. Another customer may have already received an answer. If you can't find one, open a new topic.
-2. Log in to our website and submit a ticket in the **Membership Pro** category at [http://joomdonation.com/support-tickets.html](http://joomdonation.com/support-tickets.html).
+1. Search the [Membership Pro forum](https://joomdonation.com/forum/membership-pro) for your question. Another customer may have already received an answer. If you can't find one, open a new topic.
+2. Log in to our website and submit a ticket in the **Membership Pro** category at [https://joomdonation.com/support-tickets.html](https://joomdonation.com/support-tickets.html).
 3. Send an email to services@joomdonation.com.
-4. Use the contact form on our website: [http://joomdonation.com/contact-us.html](http://joomdonation.com/contact-us.html).
+4. Use the contact form on our website: [https://joomdonation.com/contact-us.html](https://joomdonation.com/contact-us.html).
 5. For urgent support, contact us on Skype. The Skype nickname is **os.tuanpn**.
 
 We aim to respond within 24 hours on weekdays and within 48 hours on weekends.

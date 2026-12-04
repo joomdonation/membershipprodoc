@@ -7,8 +7,6 @@ Membership Pro creates default settings during installation. Review them and adj
 
 Go to **Membership Pro -> Configuration**. Settings are grouped in tabs. Click **Save** when you finish.
 
-![Membership Pro configuration](mp-configuration.png "Configuration screen")
-
 >>>>> Hover over an option name to see a short description.
 
 ## Frontend Framework
@@ -101,3 +99,5 @@ If you sell paid plans and want to send invoices:
 5. Review the **Invoice Format** and change at least the logo.
 
 See [Invoice Integration](/basic-setup/invoice-integration) for details.
+
+![Membership Pro configuration](mp-configuration.png "Configuration screen")
