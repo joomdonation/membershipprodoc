@@ -6,85 +6,97 @@ taxonomy:
 media_order: emails-messages.png
 ---
 
-When you install Membership Pro, Membership Pro will generate default **English Messages** which will be used to display on **subscription form**, display on **subscription complete page**, display in **emails**.....
+Membership Pro sends emails and shows messages at every step of the subscription process: the subscription form, the thank you page, confirmation emails, reminders and more. The **Emails & Messages** screen is where you edit all of them. Default English text is created when you install the extension. Review it and adapt it to your site, especially if your site is not in English.
 
-These messages are configurable in the system. You should review all of these generated messages and change it to suit your needs if needed, especial when you use a none English language on your site.
+## Open the Screen
 
-On the screen, there is a search box which allows you to easy find the message you want to change by entering:
+Go to **Components -> Membership Pro -> Emails & Messages**, or use **Setup -> Emails & Messages** in the Membership Pro menu.
 
-- The message key/name
-- The message title in English
-- Or the content of the message
+![Emails and messages list](emails-messages.png "Emails and messages list")
 
-So if you want to change certain message, you can take few words from that message and enter it into search box to search for that message.
+The list shows the name and title of each message. To work with it:
 
-To see the messages and change it to suit your needs, there are 3 ways:
-1. Access to **Components => Membership Pro => Emails & Messages**
-2. Access to Membership Pro Dashboard, then click on **Emails & Messages** icon.
-3. On any pages in Membership Pro, access to **Setup => Emails & Messages** menu item.
+- Use the group filter to show one group only (General, Renewal, Upgrade, Recurring, Reminder, Group Membership, Subscription Payment, SMS or Custom Messages).
+- Use the search box to find a message by its name, its English title or its content. To find a message you see on your site, search for a few words from it.
+- Click a message to edit it. The edit page lists the **Available Tags** for that message. If your site is multilingual, a **Translation** tab lets you enter the text for each language.
 
->>> If you want to use the old **Emails & Messages** interface (which loads all messages in a single page), you can access to Tools -> Legacy Emails & Messages. This will allows you managing emails & messages using the interface in Membership Pro older than  3.0.0
+>>>>> The old single-page editor is still available at **Tools -> Legacy Emails & Messages**.
 
-![emails-messages](emails-messages.png "emails-messages")
+## Tags
 
-## General Messages
+Tags are placeholders replaced with real data when the email or message is sent. Write them in square brackets, for example `[FIRST_NAME]`. In emails, tags are not case sensitive.
 
-1. **Admin email subject**: Subject of the notification email sent to admin when someone sign up for a subscription plan.
-2. **Admin email body**: Message of the notification email sent to admin when someone sign up for a subscription plan.
-3. **User email subject**: Subject of the confirmation email sent to subscriber after he sign up for a subscription plan.
-4.  **User email body**: Message of the confirmation email sent to subscriber after he sign up for a subscription plan.
-5.  **User email body (offline payment)**: Message of the confirmation email sent to subscriber after he sign up for a subscription plan using **offline payment** method.	
-6.  **Subscription approved subject**: Subscription of the notification email sent to subscriber when admin approve his subscription record (change the status from Pending to Active, usually when he uses offline payment method for the subscription)
-7.  **Subscription approved body**: Message of the notification email sent to subscriber when admin approve his subscription record (change the status from Pending to Active, usually when he uses offline payment method for the subscription)
-8.  **Subscription Form Message**: Message display above subscription form when subscribers sign up for a subscription plan
-9.  **Thank you message**: The message display to subscribers after they complete signin up for a subscription plan
-10.  **Thank you message (offline payment)**: The message display to subscribers after they complete signin up for a subscription plan using offline payment method.
-11.  **Content Restricted Message**: The message display to users when they access to an article which has content restricted - we will come back to this item later in this document
+The edit page of each message lists the tags that work in it. Most subscription emails support the tags below.
 
-## Renewal Messages
+| Tag | Replaced with |
+|---|---|
+| `[FIRST_NAME]`, `[LAST_NAME]`, `[EMAIL]` | Profile data entered by the subscriber. Every custom field also works as a tag, using the field name. |
+| `[PLAN_TITLE]`, `[PLAN_ID]`, `[PLAN_DESCRIPTION]`, `[PLAN_SHORT_DESCRIPTION]`, `[PLAN_PRICE]`, `[PLAN_DURATION]`, `[CATEGORY]`, `[PLAN_URL]` | Details of the plan. |
+| `[SUBSCRIPTION_DETAIL]` | A full summary of the subscription (plan, dates, amounts, payment details). |
+| `[ID]`, `[MEMBERSHIP_ID]`, `[INVOICE_NUMBER]`, `[TRANSACTION_ID]` | Subscription record ID, membership ID, invoice number and payment transaction ID. |
+| `[AMOUNT]`, `[DISCOUNT_AMOUNT]`, `[TAX_AMOUNT]`, `[GROSS_AMOUNT]`, `[PAYMENT_PROCESSING_FEE]` | Amounts. Each also has a `_WITH_CURRENCY` version, for example `[GROSS_AMOUNT_WITH_CURRENCY]`. |
+| `[FROM_DATE]`, `[TO_DATE]`, `[END_DATE]`, `[CREATED_DATE]`, `[DATE]` | Subscription start and end dates, the date it was created, and today's date. |
+| `[PAYMENT_METHOD]`, `[PAYMENT_LINK]` | Title of the payment method, and a link to complete a pending payment. |
+| `[COUPON_CODE]`, `[USERNAME]`, `[SUBSCRIPTION_STATUS]`, `[PAYMENT_STATUS]` | The coupon used, the Joomla username and the current statuses. |
 
-This section content the messages which will be used when subscribers renew their membership in **Membership Pro**
+Some messages add their own tags:
 
-1. **Subscription Renew Form Message** : Message display above subscription form when subscribers renew their membership
-2. **Subscription renewal Admin Email Subsject**: Subject of the notification email sent to admin when a subscriber renew his membership
-3. **Subscription renewal Admin Email Body**: Message of the notification email sent to admin when a subscriber renew his membership
-4. **Subscription renewal user email subject**: Subject of the confirmation email sent to subscriber after he renew his membership
-5. **Subscription renewal user email body**: Message of the confirmation email sent to subscriber after he renew his membership
-6. **Subscription renewal user email body (offline payment)**: Message of the confirmation email sent to subscriber after he renew his membership using offline payment method.
-7. **Subscription renewal thanks message**: The message display to subscribers after they complete renewing their membership
-8. **Subscription renewal thanks message (offline payment)**: The message display to subscribers after they complete renewing their membership using offline payment method.
+- Renewal emails and reminders: `[NUMBER_DAYS]`. Reminders also have `[EXPIRE_DATE]`.
+- Upgrade emails: `[TO_PLAN_TITLE]`. The upgrade form message also has `[FROM_PLAN_TITLE]`.
+- Renewal form message: `[RENEW_OPTION]`.
+- Content Restricted Message: `[PLAN_TITLES]` and `[SUBSCRIPTION_URL]`.
+- Admin approval emails: `[APPROVAL_USERNAME]`, `[APPROVAL_NAME]`, `[APPROVAL_EMAIL]`.
+- New group member email: `[GROUP_ADMIN_NAME]` and `[PASSWORD]`.
 
-## Upgrade Messages
+### Common Tags
 
-This section contains the messages which will be used when subscribers upgrade their membership from one plan to another (higher level) plan
+To define your own tags, for example `[COMPANY_NAME]`, go to **Membership Pro -> Configuration -> Common Tags**. They can be used in all emails and messages.
 
-1. **Subscription Upgrade Form Message**: Message display above subscription form when subscribers upgrade their membership
-2. **Subscription upgrade Admin Email Subsject**: Subject of the notification email sent to admin when a subscriber upgrade his membership
-3. **Subscription upgrade Admin Email Body**: Message of the notification email sent to admin when a subscriber upgrade his membership
-4. **Subscription upgrade user email subject**: Subject of the confirmation email sent to subscriber after he upgrade his membership. 
-5. **Subscription upgrade user email body**: Message of the confirmation email sent to subscriber after he upgrade his membership. 
-6. **Subscription upgrade thanks message**: The message display to subscribers after they complete upgrading their membership
+### Show Text Conditionally
 
-## Recurring Subscription Messages
+You can show a block of text only when a tag has a given value. See [Conditional Text](/basic-setup/conditional-text).
 
-This section contains the messages which will be used when payment for a recurring subscription (not at the time subscriber sign up but from the second payment in the payment cycble for recurring subscriptions)
+## Which Message Is Used When
 
-1. **Recurring subscription cancel message**: The message display to subscriber when he cancels his recurring subscription
-2. **User recurring subscription cancel email subject**: Subject of the confirmation email sent to subscriber after he cancel his recurring subscription.
-3. **User recurring subscription cancel email body**: Message of the confirmation email sent to subscriber after he cancel his recurring subscription.
-4. **Admin recurring subscription cancel email subject**: Subject of the notification email sent to admin when subscribers cancel their recurring subscription.
-5. **Admin recurring subscription cancel email body**: Message of the notification email sent to admin when subscribers cancel their recurring subscription.
+The table lists the main emails. Each email has a subject and a body message.
 
-## Reminder Messages
+| Email | Sent to | Sent when |
+|---|---|---|
+| **User Email** | Subscriber | A new subscription is completed (payment successful), or created with offline payment. |
+| **User Email (Offline Payment)** | Subscriber | A new subscription is created with an offline payment method and is still pending. |
+| **Admin Email** | Notification emails | A new subscription is created. |
+| **Subscription Renewal User / Admin Email** | Subscriber / Notification emails | A subscriber renews. There is also an offline payment version for the subscriber. |
+| **Subscription Upgrade User / Admin Email** | Subscriber / Notification emails | A subscriber upgrades. There is also an offline payment version for the subscriber. |
+| **Subscription Approved** | Subscriber | A pending subscription becomes active, for example when you approve an offline payment. |
+| **Admin Subscription Approved** | Notification emails | The same event, as a notification to administrators. |
+| **Profile Update Email** | Notification emails | A subscriber updates their profile. Leave the subject empty to turn this email off. |
+| **First / Second / Third Reminder** | Subscriber | The number of days you set on the plan before or after expiry is reached. See [Setup Reminder](/basic-setup/setup-reminder). |
+| **Recurring Subscription End Email** | Subscriber | A recurring subscription reaches its end. Set the timing with **Send Subscription End** on the plan. |
+| **Recurring Subscription Cancel Email** (user and admin) | Subscriber / Notification emails | A subscriber cancels a recurring subscription. |
+| **Offline Recurring Email** | Subscriber | A payment is due for an offline recurring subscription. |
+| **Subscription Payment** (user and admin) | Subscriber / Notification emails | A payment is made for an existing subscription, for example from a payment request. |
+| **Request Payment Email** | Subscriber | You use the request payment action on a subscription. It contains `[PAYMENT_LINK]`. |
+| **New Group Member Email** | New group member | A group admin adds a member to the group. |
+| **Join Group** emails | Subscriber / group admin | A user joins a group using an invitation. |
 
-This section contains the messages use to send to subscribers to notify them before their subscription expires. Right now, Membership Pro allows sending up to 3 reminder emails before subscription expires
+The **Notification Emails** are the addresses set in **Membership Pro -> Configuration**. A plan can use its own notification emails instead.
 
-1. **First Reminder Email Subject**: Subject of the first reminder email sent to subscribers.
-2. **First Reminder Email Body**: Message of the first reminder email sent to subscribers.
-3. **Second Reminder Email Subject**: Subject of the second reminder email sent to subscribers.
-4. **Second Reminder Email Body**: Message of the second reminder email sent to subscribers.	
-5. **Third Reminder Email Subject**: Subject of the third reminder email sent to subscribers.
-6. **Third Reminder Email Body**: Message of the third reminder email sent to subscribers.
+## Messages Shown on the Website
 
+These messages are shown on pages, not emailed:
 
+- **Subscription Form Message**: above the subscription form. Renewal, upgrade and group forms have their own versions.
+- **Thank You Message**: after a successful subscription. The renewal and upgrade versions are used for those actions. Each also has an **Offline Payment** version.
+- **Payment Cancel Message** and **Payment Failure Message**: shown if the subscriber cancels the payment, or the payment fails.
+- **Recurring Subscription Cancel Message**: shown after a subscriber cancels a recurring subscription.
+- **Content Restricted Message**: shown when someone opens an article restricted to subscribers, by the content restriction plugin.
 
+## Override Messages per Plan or Category
+
+The messages here are global. To use different text for one plan, edit the plan and use its **Emails & Messages** tab (reminders have their own **Reminder Messages** tab). To do it for all plans in a category, use the category's **Emails & Messages** tab. A plan message has priority over the category, and the category over the global message here. If a plan or category message is empty, the global one is used.
+
+## Tips
+
+- Send a test subscription after editing messages, to see exactly how each email looks.
+- Emails are sent in the language of the subscription. If you use several languages, fill in the **Translation** tab for each message.
+- Enable **Log Emails** in **Membership Pro -> Configuration**, then check **Tools -> Emails Log** if a subscriber says they did not get an email.

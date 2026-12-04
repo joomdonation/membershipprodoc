@@ -6,11 +6,22 @@ taxonomy:
 media_order: user-membership-pro.png
 ---
 
-This plugin automatically signs users up for a selected plan when they register for a Joomla account or when an administrator creates an account for them.
+The **User - Membership Pro** plugin automatically signs new users up for a selected plan when their Joomla account is created, either through Joomla's own registration form or by an administrator. It is usually used with a free plan, for example to give every registered user a basic membership.
 
-If you want to use these features, please follow the steps below:
+## Enable and Configure the Plugin
 
-1. Go to **System** -> **Plugins**, find and enable the plugin **User - Membership Pro**
-2. In the **Plan** parameter, select the plan users should be signed up for when their Joomla account is created.
+1. Go to **System -> Plugins**.
+2. Find **User - Membership Pro** and open it.
+3. Set **Plan** to the plan new users should be signed up for. Default **0** (none: the plugin does nothing).
+4. Set **Status** to **Enabled** and click **Save**.
 
-![User - Membership Pro](user-membership-pro.png "user-membership-pro")
+![User - Membership Pro plugin settings](user-membership-pro.png "user-membership-pro")
+
+## How It Works
+
+- The plugin runs only when a **new** Joomla user is created. Editing an existing user does nothing.
+- It creates a subscription for the selected plan, using the name and email of the new user. The name is split at the first space into first name and last name.
+- It does not run for accounts created by the Membership Pro registration process itself, because those users already get their subscription.
+- If the user already has a subscription to the plan (active, expired, or created with an offline payment method), no new one is created.
+
+>>>>> Users who sign up this way don't fill in the plan's custom fields, so only the name and email are stored. Use a plan that doesn't require other information.

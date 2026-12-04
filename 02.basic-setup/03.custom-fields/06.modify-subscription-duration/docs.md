@@ -1,29 +1,30 @@
 ---
 title: 'Modify Subscription Duration'
+media_order: modify_subscription_duration.png
 ---
 
-Sometimes, you might want to offer different subscription length options for the same subscription plan. For example, you create a **3 Months** subscription plan but want to allow your subscribers to choose other options such as 6 Months, 9 Months.. then they sign up for that plan. To do that, you can use **Modify Subscription Duration** feature of custom field which is supported starting with version 2.7.0
+Use **Modify Subscription Duration** to offer different subscription lengths for the same plan. For example, you create a **3 Months** plan, and subscribers can choose to subscribe for 6 or 9 months instead. This feature is supported from version 2.7.0.
 
-Go to Membership Pro => Custom Fields, create a new custom field with below important settings:
+## Set Up
 
-1. **Name** : osm_subscription_option (of course, you can use any name you want)
-2. **Title**: Subscription Option (or any title you want)
-3. **Values**: **3 Months**, **6 Months**, **9 Months** (each value in one line)
-4. **Modify Subscription Duration**: **SPACE_CHARACTER**, **+3 months**, **+6 months** (each option in one line)
-* **SPACE_CHARACTER** is just a space character. Since the original subscription plan has subscription length set to 3 Months already, of subscribers choose 3 Months option, there will be no modification to subscription end date needed
-* If users choose **6 Months** option, we need to add extra 3 months to the original subscription (because the plan has 3 months membership already), thus the need to use **+3 months** instead of **+6 months**
-* If users choose **9 Months** option, we need to add extra 6 months to the original subscription (because the plan has 3 months membership already), thus the need to use **+6 months** instead of **+9 months**
+Create a custom field in **Components -> Membership Pro -> Custom Fields** with these settings:
 
-Some notes if you use this feature/option:
-1. This should be a custom fee field. If subscribers choose a longer subscription option, they should have to be charged more money
-2. You can use string such as +3 days, +5 weeks, +1 year, +2 years... in **Modify Subscritpion Duration** setting of the custom field
+1. **Name**: `osm_subscription_option` (or any name you like).
+2. **Title**: `Subscription Option`.
+3. **Field Type**: **List** or **Radio**. The setting is available for these two types only.
+4. **Values**: `3 Months`, `6 Months`, `9 Months`, one per line.
+5. **Modify Subscription Duration**: a single space on the first line, then `+3 months` and `+6 months`, one per line.
+6. **Fee Field**: **Yes**, with **Fee Values** such as `0`, `30`, `60`. See [Custom Fee Fields](/basic-setup/custom-fields/custom-fee-fields).
 
+![Modify subscription duration setting](modify_subscription_duration.png "modify_subscription_duration")
 
- ![](modify_subscription_duration.png)
+Each line of **Modify Subscription Duration** matches the line of **Values** at the same position, and is added to the length of the plan:
 
+- **3 Months**: the plan is already 3 months long, so the line contains only a space and the end date doesn't change. An empty line works too.
+- **6 Months**: add 3 months to the plan's length, so the line is `+3 months`.
+- **9 Months**: add 6 months to the plan's length, so the line is `+6 months`.
 
+## Notes
 
-
-
-
-
+- Write each line in a format PHP understands, such as `+3 days`, `+5 weeks`, `+1 year` or `+2 years`. If a line is invalid, a warning is shown and the end date doesn't change.
+- Make the field a fee field. Otherwise subscribers get a longer subscription for the same price.

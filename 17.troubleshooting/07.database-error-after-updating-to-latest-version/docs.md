@@ -2,15 +2,25 @@
 title: 'Database error after updating to latest version'
 ---
 
-Sometimes, after updating from an older version to the latest version of the extension, you see an SQL error while working with the extension. The reason is because in new version, the extension add some fields to database and for some reason, upgrade was not success and these fields are not added. To solve this issue, you can:
+After updating Membership Pro, you see an SQL error such as an unknown column. Run **Fix Database Schema** to add the missing database changes.
 
-1. Log in to administrator area of your site
-2. Access to Membership Pro, then Tools -> Fix Database Schema.
+## Symptom
 
-After that, the database schema will be updated to the latest version and you should not get error anymore. You can also run that tool by access to this URL directly after log in to administrator area of your site:
+An SQL error appears while using Membership Pro right after an update.
 
-https://domain.com/administrator/index.php?option=com_osmembership&task=update.update
+## Cause
 
-(Of course https://domain.com/administrator must be replaced with URL to access administrator area of your site)
+Each new version can add tables, fields and indexes. If the update did not finish creating them, the code expects fields the database does not have.
 
+## Fix
 
+1. Log in to the administrator area of your site.
+2. Go to **Membership Pro -> Tools -> Fix Database Schema**.
+
+If you cannot open Membership Pro because of the error, run the tool directly. Open this URL while logged in to the administrator area, replacing `https://domain.com/administrator` with your administrator URL:
+
+`https://domain.com/administrator/index.php?option=com_osmembership&task=update.update`
+
+The tool creates missing tables, adds missing fields, default data and indexes, re-registers the update site, and (on multilingual sites) adds the fields needed for your content languages. It does not delete data. You return to the Membership Pro dashboard when it finishes.
+
+See [Tools](/tools) for other maintenance tools.

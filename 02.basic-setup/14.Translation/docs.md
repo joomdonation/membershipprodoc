@@ -6,39 +6,66 @@ taxonomy:
 media_order: translation.png
 ---
 
-The Translation feature lets you edit or add language items and translate Membership Pro on both the frontend and backend without opening the language files directly.
+The Translation page lets you change any Membership Pro text on the frontend or backend, add new language strings and translate the extension into another language, without editing language files by hand.
 
-To open Translation management page, there are 3 different ways:
+## Open the Translation Page
 
-1. Access to **Components => Membership Pro => Translation**
-2. Access to Membership Pro Dashboard, then click on **Translation** icon.
-3. On any pages in Membership Pro, **Translation** menu item
+Use any of these ways:
 
-![Translation Management](translation.png)
+1. Go to **Components -> Membership Pro -> Translation**.
+2. Open the Membership Pro dashboard and click the **Translation** icon.
+3. On any Membership Pro page, click **Translation** in the menu.
 
-## Update / Change existing language items
-If you need to update an existing languages items, on Translation management screen, search for that language item / language string, make the change, the press Save button in the toolbar to get it saved.
+![Translation management](translation.png "Translation management")
 
-## Add New Language Item
-Sometimes, you will have to add a new language item to your language file. This usually needed when you install a new payment plugin and need to add extra language items to the extension
+## Choose What to Edit
 
-To do that, please follow the steps below:
-1. Press **New Item** Button in the toolbar
-2. Enter the **language key** into **Key** textbox
-3. Enter the **language string** corresponding to that **language key** into **Translation** textbox
-4. Click the **Save** button in the toolbar
+Use the two dropdowns at the top right:
 
-## Translate Language Files To New Language
+- **Select Language**: the language to edit. Only languages installed on your site are listed.
+- **--Select Item--**: the language file to edit.
 
-If you use a none Engling language in Membership Pro and there is not a language package for that language avialable yet, you will need to translate language files of Membership Pro from English to your language. To do that, on Translation Mangement Screen:
+| Item | Contains |
+| ---- | -------- |
+| **Membership Pro - Frontend** | Texts shown on the site. |
+| **Membership Pro - Backend** | Texts shown in the administrator. |
+| **Membership Pro - Common** | Texts shared by frontend and backend. |
+| **Membership Pro - System** | Texts for menu items and menu item types. |
 
-1. Select the language you want to translate to in **Select language** dropdown
-2. Choose the language file you want to translate in **--Select Item--** dropdown. Choose **Membership Pro - Frontend** if you want to translate frontend language items, choose **Membership Pro - Backend** to translate backend language items, choose **Membership Pro - Common** to translate common language items (shared language item use by both frontend and backend), choose **Membership Pro - System** to translate system language items (use for menu items, menu item types when create a new menu item)
-3. Do the translation
-4. Click the **Save** button in the toolbar
+The table shows each **Key**, the **Original** English text and the **Translation**. A red asterisk marks keys that have no translation yet. Use the search box to find a key or text.
 
-## Using Membership Pro in none English language
-When you install **Membership Pro**, sample data (including emails messages, custom fields...) is generated using English language. In case you use Membership Pro in a different language, beside translate language items to your language, you will also have to translate some other items in the extension to your language:
+## Change an Existing Text
 
-1. **Translate Custom Fields**: Go to **Membership Pro -> Custom Fields**, edit the custom field, change the title (and description if available) to your language
-2. **Translate Emails & Messages**: Go to **Membership Pro -> Emails & Messages**, translate all existing messages to your language
+1. Select the language and the language file.
+2. Search for the key or text you want to change.
+3. Edit the value in the **Translation** column.
+4. Click **Save**, or **Apply** to stay on the page.
+
+>>>>>> Saving writes directly to the extension's language file: `language/<code>/<code>.com_osmembership.ini` for the frontend, and the same file name under `administrator/language/<code>/` for the backend. Updating the extension or a language pack can overwrite your changes, so keep a note of the keys you changed.
+
+## Add a New Language Item
+
+You may need this after installing a plugin that has extra language strings.
+
+1. Select the language and the language file.
+2. Click **New Item** in the toolbar. A new row appears at the top of the table.
+3. Enter the language key in the first column and its text in the **Translation** column.
+4. Click **Save**. Rows with an empty key or text are ignored.
+
+## Translate Into a New Language
+
+If no language package exists for your language, translate the files yourself.
+
+1. Install the Joomla language pack for your language so that it appears in **Select Language**.
+2. Select the language and one of the four items above, then translate the values in the **Translation** column.
+3. Click **Save**.
+4. Repeat for the other items.
+
+## Other Content to Translate
+
+Membership Pro creates its sample data (emails, messages, custom fields) in English. On a non-English site, also translate:
+
+1. **Custom fields**: go to **Membership Pro -> Custom Fields**, edit each field and translate its title and description.
+2. **Emails & messages**: go to **Membership Pro -> Emails & Messages** and translate every message.
+
+On a multilingual site, plans, categories and countries have a **Translation** tab for each language.

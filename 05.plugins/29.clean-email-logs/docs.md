@@ -6,13 +6,12 @@ taxonomy:
 media_order: clean_email_logs.png
 ---
 
->>> This plugin was removed starting with version 4.2.1. Please use **[Membership Pro - Clean Emails Log](/scheduled-tasks/clean-emails-log)** scheduled task instead.
+>>> The **System - Membership Pro Clean Email Logs** plugin was removed in version 4.2.1 and is no longer part of Membership Pro. Use the **Membership Pro - Clean Emails Log** scheduled task instead. See [Clean Emails Log](/scheduled-tasks/clean-emails-log).
 
+## What It Did
 
-This plugin deletes emails older than certain Number Days (by default 90 days) from Emails Log. It is useful if you enable Log Emails option in Membership Pro.
+The plugin deleted emails older than a number of days from the Membership Pro emails log. This is useful if you enable the **Log Emails** option in Membership Pro, because the log grows over time.
 
-Go to **System** -> **Plugins**, find and enable **System - Membership Pro Clean Email Logs** plugin and emails from emails log will be deleted automatically by the system if these emails are older than the configured Number Days
+The scheduled task does the same. Set **Days to delete emails log after it is sent** to keep emails for a shorter or longer time. Follow the [scheduled task page](/scheduled-tasks/clean-emails-log) to set it up.
 
-You might want to change **Number Days** parameter if you want to keep the emails shorter/longer than the default **90 days**.
-
-![System - Membership Pro Clean Email Logs](clean_email_logs.png "clean_email_logs")
+![Clean emails log settings](clean_email_logs.png "clean_email_logs")

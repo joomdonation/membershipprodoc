@@ -3,28 +3,51 @@ title: 'Offline Payment Reminder'
 media_order: task-offline-payment-reminders.png
 ---
 
-If you enable [**Offline Payment**](/basic-setup/payment-plugins/offline-payment) plugin to allow users to make a payment for their subscriptions using Offline Payment method, you can use use this scheduled task to send emails to subscribers to remind them to make a payment for their subscriptions if payment is not received after certain number of days:
+If subscribers can pay with the [**Offline Payment**](/basic-setup/payment-plugins/offline-payment) plugin, some of them will forget to send the payment. This task emails them a reminder when their subscription is still unpaid after a number of days.
 
-1. Go to **System -> Plugins** and make sure the **Task - Membership Pro** plugin is enabled.
-2. Go to **System -> Scheduled Tasks** and click New in the toolbar. Select the **Membership Pro - Offline Payment Reminder** task type.
-3. Configure the required parameters and save the task.
+- **Task type**: **Membership Pro - Offline Payment Reminder** (`membershippro.offlinePaymentReminder`)
 
-![task-offline-payment-reminders](task-offline-payment-reminders.png "task-offline-payment-reminders")
+## How It Works
 
-## Task Basic Fields
-This scheduled task should be run several times per day. Each time it runs, it will send reminder to 10 - 20 subscribers, so you can setup **Basic Fields** to following values
+Each time the task runs, it looks for subscriptions that:
 
-- **Execution Rule**: Set to **Interval, Hours**
-- **Interval in Hours**: Set to the number you want, for example, if you set it to 3, the task will be run every 3 hours.
+- have status **Pending**,
+- use an offline payment method (payment method name starting with `os_offline`),
+- have not received a reminder yet, and
+- were created at least **Number Days** days ago.
 
-## Task Parameters
-- **Number Days**: Enter number of days into this parameter (for example, 7 days). Then if users choose to use offline payment and did not send payment to you within 7 days, the system will send reminder email to them.
-- **Number Subscribers**: Control the number of subscribers which the system will send reminder emails to each time the task is run. You should not set to a too high number to avoid time out or reach server email sending limit per hours. Recommended value could be from 10 to 20 (15 should be enough).
-- **BCC Emails**:  If you want to receive copy of the emails sent by this task schedule, enter emails you want here. Multiple emails are supported, just separate these emails by comma.
+It sends one reminder email to each of them, up to **Number Subscribers** subscriptions per run, then marks those subscriptions so they never get a second reminder. If you use the BCC option, the BCC addresses receive a copy of every reminder.
 
-## Setup Email Subject and Email Body
+This is not the expiry reminder. To remind active subscribers that their membership is about to expire, see [Setup Reminder](/basic-setup/setup-reminder).
 
-Go to **Membership Pro -> Emails & Messages**, find and change the following message items to customize the subject and body of the email if needed:
+## Create the Task
 
-- **offline_payment_reminder_email_subject**
-- **offline_payment_reminder_email_body**
+1. Go to **System -> Plugins** and make sure **Task - Membership Pro** is enabled.
+2. Go to **System -> Scheduled Tasks** and click **New**. Select the **Membership Pro - Offline Payment Reminder** task type.
+3. Set the execution rule and parameters below, then save.
+
+![Offline Payment Reminder task](task-offline-payment-reminders.png "task-offline-payment-reminders")
+
+### Execution Rule
+
+Run the task several times a day, so reminders go out soon after a subscription reaches the number of days. Recommended:
+
+- **Execution Rule**: **Interval, Hours**
+- **Interval in Hours**: **3** (the task runs every 3 hours).
+
+### Task Parameters
+
+- **Number Days**: send the reminder when a subscription is still unpaid after this number of days. Default **7**, minimum **3**.
+- **Number Subscribers**: the maximum number of subscriptions reminded per run. Default **15**, minimum **5**. Keep it between 10 and 20 to avoid PHP time-outs and the hourly email limit of your host. If more subscriptions are waiting, the next runs handle them.
+- **BCC Emails**: optional. Addresses that receive a copy of each reminder. Separate several addresses with commas. Default empty.
+
+## Customize the Email
+
+Go to **Membership Pro -> Emails & Messages** and edit these message items:
+
+- `offline_payment_reminder_email_subject`
+- `offline_payment_reminder_email_body`
+
+The subscription tags (for example `[FIRST_NAME]`) are replaced in both. If your site is multilingual, the message in the language of the subscription is used when it exists.
+
+>>>>> Emails sent by this task are written to the emails log when **Log Emails** is enabled in the configuration.

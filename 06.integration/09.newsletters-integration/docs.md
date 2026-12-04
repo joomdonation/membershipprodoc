@@ -6,48 +6,111 @@ taxonomy:
         - docs
 ---
 
-Membership Pro provides plugins that add subscribers to mailing lists so you can send them newsletters.
+Membership Pro can add subscribers to your mailing lists automatically when their subscription becomes active, and remove them when it expires. Use it to send newsletters to members without exporting and importing contacts by hand.
 
-At the moment, Membership Pro supports [**ACYMailing**](https://www.acyba.com/) (a popular Joomla newsletter extension) and [Mailchimp](http://mailchimp.com/) (a popular email online marketting service)
+Three services are supported, each through its own plugin: [ACYMailing](https://www.acymailing.com/), [Mailchimp](https://mailchimp.com/) and [ActiveCampaign](https://www.activecampaign.com/).
 
-## ACYMailing integration
-This feature only works if you are using **ACYMailing** extension on your site. If you don't use **ACYMailing** extension, please ignore this section
+## How It Works
 
-1. Go to Extensions -> Plugins Manager, find and publish the plugin **Membership Pro - Acymailing plugin**
-2. Now, when you add/edit a subscription plan, you will see a new tab called **Acymailing Settings**. On this tab, there are two sections:
+1. You enable the plugin for the service you use (**System -> Plugins**, plugin group **Membership Pro**).
+2. When you add or edit a plan, the plugin adds its own tab to the plan form. There you choose the lists to join when the subscription is active and the lists to leave when it expires.
+3. When a subscription becomes active (after payment, or after you approve it), the subscriber is added to the lists. When it expires, they are removed or moved. If the subscriber has renewed the same plan in the meantime, nothing is removed.
 
-### When subscription active
-* **Assign To Mailing Lists**: Choose the mailing lists you want subscribers will be assigned to when they sign up for this subscription plan.
-* **Remove From Mailing Lists**: Choose the mailing lists you want subscribers will be removed from when they sign up for this subscription plan. Usually, you don't need to choose any mailing lists here unless in **When subscription expired** section, you choose to assign expired subscribers to certain mailing list (like **Expired Members**) and if you do so, you should choose to remove them from that **Expired Members** mailing list when they sign up for this plan.
+The plan tab only appears when the plugin is enabled. Settings are stored per plan, so each plan can use different lists.
 
-### When subscription expired
+### Plugin Options Shared by All Three Plugins
 
-* **Remove From Mailing Lists**: Choose the mailing lists which you want subscribers of this plan will be removed from when their subscription for this plan is expired. Usually, it should be the same with the mailing lists you selected in **Assign to mailing lists** setting under **When subscription active** section.
-* **Assign to mailing lists**: Choose the mailing lists you want subscribers will be assigned to their subscription for this plan is expired. Usually, you don't need to choose any mailing lists here unless you want to assign expired subscribers to **Expired Members** mailing list for your records (for example, send them newsletter email to ask them to renew their subscription...)
-![ACYMailing settings](acy_mailing_settings.png)
+- **Subscribe Group Members**: for [group membership](/advanced-features/group-membership) plans. If set to **No**, members added by a group admin are not subscribed. Default **Yes**.
+- **Show On Frontend**: ACYMailing and Mailchimp only. If set to **Yes**, the plan tab is also shown when plans are managed from the frontend. Default **No**.
 
-### Allow subscribers to choose the mailing lists
-If you want to allow your subscribers to choose the mailing lists they want to subscribe to (instead of assigned them automatically to the pre-selected mailing lists like in the setup above), you can follow the instructions below:
-1. Go to Membership Pro -> Custom Fields, create a Checkboxes custom field to allow users to choose the mailing lists they want to subscribe to. Each option in this Checkboxes custom field must have exact same value with List Name you created in ACYMailing.
-2. Edit the plan, look at **Acymailing Settings** tab, choose the custom field which you created above for **Mailing Lists Custom Field** setting.
-3. Now, when users sign up for this plan, they can choose the mailing lists they want to subscribe to and the system will only assigned them to the mailing lists which they selected.
+### Let Subscribers Choose Whether to Subscribe
 
-## Mailchim Integration
+By default, every subscriber is added to the lists. To make it optional:
 
-1. Go to Extensions -> Plugins Manager, find and publish the plugin **Membership Pro - Mailchimp** plugin.
-2. Get the **API Key** of your Mailchimp account (you can see instructions at [http://kb.mailchimp.com/accounts/management/about-api-keys](http://kb.mailchimp.com/accounts/management/about-api-keys), **enter it into API key of the plugin parameter**.
-3. Now, when you add/edit a subscription plan, you will see a new tab called **Mailchimp Settings**. Choose the Mailing Lists you want subscribers of this plan will be assigned to in **Assign to Lists** parameter
+1. Go to **Membership Pro -> Configuration**, open the **Privacy Policy (GDPR) Settings** tab.
+2. Set **Show Subscribe To Newsletters Checkbox** to **Yes**.
 
-![Mailchimp plugin settings](mailchimp-integration.png)
-After that, when users sign up for this subscription plan, they will be assigned to the selected mailing lists and you can use **Mailchimp** to send newsletter to them in the future.
+The subscription form then shows a checkbox, and subscribers are only added to the lists if they tick it. Set **Hide Newsletters Checkbox On Renewal** to **Yes** if you don't want to show the checkbox again when subscribers renew. This applies to all three plugins.
 
-## Active Campaign
-1. Go to Extensions -> Plugins Manager, find and enable the plugin **Membership Pro - ActiveCampaign**
-2. Click on the plugin to edit:
-- Get **URL**, **Key** from your ActiveCampaign account (in Settings -> Developer section), enter into API URL and API Key parameters of the plugin.
-- In the **Fields Mapping**, map the fields which you want to pass from Membership Pro to ActiveCampaign if needed (first_name, last_name, phone, email are passed by default, so you don't need to map these fields)
-4. Now, when you add/edit a subscription plan, you will see a new tab called **ActiveCampaign Integration**. Here you can choose the **lists**, **tags**  which subscribers will be added to when their subscription active and will be removed from when their subscription expires.
+## ACYMailing
 
-![active_campaign_parameters](active_campaign_parameters.png "active_campaign_parameters")
-![activecampaign_plan_setup](activecampaign_plan_setup.png "activecampaign_plan_setup")
+This works only if [ACYMailing](https://www.acymailing.com/) (version 6 or later) is installed on your site.
 
+1. Go to **System -> Plugins** and enable **Membership Pro - AcyMailing**.
+2. Edit a plan and open the **Acymailing Settings** tab.
+
+![ACYMailing settings](acy_mailing_settings.png "ACYMailing settings")
+
+**When Subscription Active**
+
+- **Assign To Mailing Lists**: the lists subscribers are added to.
+- **Remove From Mailing Lists**: the lists subscribers are removed from. Usually leave this empty. Use it only if the expired section puts subscribers into a list such as **Expired Members**: select that list here so renewing members leave it.
+- **Mailing Lists Custom Field**: see below.
+
+**When Subscription Expired**
+
+- **Remove From Mailing Lists**: the lists subscribers leave. Usually the same lists you selected under **Assign To Mailing Lists** above.
+- **Assign To Mailing Lists**: the lists subscribers join. Usually empty. Use it to collect expired members in a list such as **Expired Members**, for example to send them a renewal offer.
+
+If the subscriber does not exist in ACYMailing yet, the plugin creates them.
+
+### Let Subscribers Choose Their Lists
+
+Instead of fixed lists, you can let subscribers pick lists on the subscription form.
+
+1. Go to **Membership Pro -> Custom Fields** and create a custom field of type **Checkboxes**, **List** or **Radio**. Each option must be exactly the same as a list name in ACYMailing.
+2. Edit the plan, open the **Acymailing Settings** tab and select that field in **Mailing Lists Custom Field**.
+
+Subscribers are added to the lists they selected, in addition to any lists in **Assign To Mailing Lists**. When a subscriber later edits their profile, their list subscriptions are updated to match their new selection.
+
+### Map Custom Fields to ACYMailing Fields
+
+You can copy Membership Pro data into ACYMailing custom fields. Edit the Membership Pro custom field and set **Newsletter Field Mapping** (in the **Field Mapping** section) to the ACYMailing field. This setting is only shown when the ACYMailing plugin is enabled.
+
+## Mailchimp
+
+1. Go to **System -> Plugins** and enable **Membership Pro - Mailchimp**.
+2. Open the plugin and enter your Mailchimp **API Key**. See Mailchimp's guide [About API keys](https://mailchimp.com/help/about-api-keys/) to create one.
+3. Set **Double opt-in** to **Yes** if Mailchimp should send a confirmation email before the subscriber is added. Default **No**.
+4. Edit a plan and open the **Mailchimp Settings** tab.
+
+![Mailchimp plugin settings](mailchimp-integration.png "Mailchimp plugin settings")
+
+**When Subscription Active**
+
+- **Assign to Audiences**: the Mailchimp audiences (lists) subscribers join.
+- **Add To Tags**: tags to apply to the subscriber in the audience.
+- **Add To Groups**: Mailchimp groups (interests) to put the subscriber in.
+
+**When Subscription Expired**
+
+- **Remove From Audiences**: audiences the subscriber is removed from.
+- **Remove From Tags**: tags to remove.
+- **Remove From Groups**: groups to remove.
+
+The plugin sends the subscriber's email, first name, last name and phone number. The address is sent only if address, address 2, city, state and zip are all filled in.
+
+>>>>> On expiry, the plugin does not remove a subscriber from an audience, tag or group that another active plan of the same subscriber still assigns.
+
+## ActiveCampaign
+
+1. Go to **System -> Plugins** and enable **Membership Pro - ActiveCampaign**.
+2. Open the plugin and fill in:
+   - **API URL** and **API Key**: copy both from your ActiveCampaign account, under **Settings -> Developer**.
+   - **Fields Mapping** (optional): map ActiveCampaign fields to Membership Pro fields to send extra data. First name, last name, phone and email are sent automatically.
+3. Edit a plan and open the **ActiveCampaign Integration** tab.
+
+![ActiveCampaign plugin settings](active_campaign_parameters.png "ActiveCampaign plugin settings")
+
+**When Subscription Active**
+
+- **Add To Lists**: lists the contact is added to.
+- **Add To Tags**: tags added to the contact.
+
+**When Subscription Expired**
+
+- **Remove From Lists**: lists the contact is removed from.
+- **Remove From Tags**: tags removed from the contact.
+- **Subscription Cancel Remove Tags**: tags removed when the subscriber cancels a recurring subscription.
+
+![ActiveCampaign plan settings](activecampaign_plan_setup.png "ActiveCampaign plan settings")

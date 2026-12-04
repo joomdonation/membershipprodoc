@@ -6,21 +6,37 @@ taxonomy:
 media_order: custom_fields.png
 ---
 
-**Custom fields** appear on the subscription form and collect information from subscribers when they sign up for a plan.
+Custom fields make up the subscription form. They collect information from subscribers when they sign up for a plan, and they can also add fees, assign users to Joomla groups or change the subscription length.
 
-When you install Membership Pro, it creates these **core fields** by default: **First Name**, **Last Name**, **Organization**, **Address**, **Address2**, **City**, **State**, **Zip**, **Country**, **Phone**, **Fax**, **Email**, and **Comment**.
+Membership Pro creates these **core fields** when you install it: **First Name**, **Last Name**, **Organization**, **Address**, **Address2**, **City**, **State**, **Zip**, **Country**, **Phone**, **Fax**, **Email** and **Comment**. You can edit them, but you can't change their name or type.
 
-You can open the custom fields management page in three ways.
+## Open the Custom Fields Page
 
-1. Access to **Components -> Membership Pro -> Custom Fields**.
-2. Access to Membership Pro Dashboard, then click on **Custom Fields** icon
-3. On any pages in Membership Pro, access to **Setup -> Custom Fields**
+Use any of these ways:
 
-![custom_fields](custom_fields.png "custom_fields")
+- Go to **Components -> Membership Pro -> Custom Fields**.
+- Open the Membership Pro dashboard and click the **Custom Fields** icon.
+- On any Membership Pro page, open the **Setup** menu and click **Custom Fields**.
 
-Common tasks for configuring the fields on your subscription form include the following.
-1. **Change title of the field**. In this case, just edit the custom field, change the title to meet your need and save it.
-2. **Show / Hide** some of the existing custom fields on subscription form. In that case, just **Publish / Unpublish** the field you want.
-2. **Make some fields become required / optional**. If so, just edit the custom field, set **Require** property to **Yes / No**.
-3. **Add new custom fields**. In that case, just press New button in the toolbar to add new field.
-4. **Change ordering of the custom fields**. In that case, just drag & drop the field to the position you want (same with Joomla core)
+![Custom fields list](custom_fields.png "custom_fields")
+
+Use the filters above the list to show fields of one plan, a published state, a field type, core fields or fee fields. The **Batch** toolbar button changes the settings of several selected fields at once.
+
+## Common Tasks
+
+- **Change a field title**: edit the field, change **Title** and save.
+- **Show or hide a field**: publish or unpublish it.
+- **Make a field required or optional**: edit the field and set **Required** to **Yes** or **No**.
+- **Add a field**: click **New** in the toolbar. See [Add New Custom Field](/basic-setup/custom-fields/add-new-custom-field).
+- **Change the order of fields**: drag and drop the rows, as in Joomla core lists.
+
+## In This Chapter
+
+- [Supported Field Types](/basic-setup/custom-fields/field-types)
+- [Add New Custom Field](/basic-setup/custom-fields/add-new-custom-field)
+- [Custom Fee Fields](/basic-setup/custom-fields/custom-fee-fields)
+- [Assign to Joomla Groups](/basic-setup/custom-fields/assign-to-joomla-groups)
+- [Modify Subscription Duration](/basic-setup/custom-fields/modify-subscription-duration)
+- [Validate Field Data - Client Side](/basic-setup/custom-fields/validate-field-data-client-side)
+- [Validate Field Data - Server Side](/basic-setup/custom-fields/validate-field-data-server-side)
+- [Input Mask](/basic-setup/custom-fields/input-mask)

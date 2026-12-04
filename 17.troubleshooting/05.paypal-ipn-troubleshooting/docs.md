@@ -3,19 +3,27 @@ title: 'Subscription status is Pending after paid'
 visible: true
 ---
 
-Sometimes, during testing period, you see that after making payment at PayPal, the status of subscription record is Pending instead of Active as expected. Don't worry, there could be many reasons causing this issue and we will figure it out:
+A customer pays at PayPal, but the subscription stays **Pending** instead of becoming **Active**. This is common while testing.
 
-1. First, please make sure your site is public accessible, so:
+## Symptom
 
-- If your site is on local computer (localhost), you need to upload it to a liver server (which people can access to from internet)
-- Joomla allows you to turn of your site offline mode. If you use offline mode, PayPal won't work, so you need to make your site Online (Go to System - Global Configuration, set Offline parameter to No)
-- If frontend of your site is protected by username and password (htaccess/server protection) - usually happens during development while you don't want users to see the site on development mode, please turn off this protection
+The payment succeeds on PayPal, but the subscription record keeps the **Pending** status.
 
-2. Make sure PayPal IPN is enabled in your PayPal account (the one which receives payment)
+## Cause
 
-By default, PayPal IPN is turned on in your PayPal account. Each time a payment processed, PayPal will send an IPN message to Membership Pro to notify this payment. If for some reason, PayPal IPN is turned off on your PayPal account, Membership Pro won't work and you will need to turn it on.
+Membership Pro activates a subscription when PayPal sends an Instant Payment Notification (IPN) to your site, and the plugin verifies it. If PayPal cannot reach your site, or the notification fails a check, the subscription is never activated.
 
-- Follow the instructions at https://www.jotform.com/help/276-How-to-Enable-IPN-for-Paypal to enable PayPal IPN in the PayPal account which receive payment on your site. PayPal will ask for IPN URL, simply enter URL of your site into that parameter
-- Go to Membership Pro -> Payment Plugins, click on os_paypal payment plugin to edit, set Log IPN Messages parameter to Yes. 
+## Fix
 
-After that, try to subscribe again, make payment. If it still doesn't work, submit a support ticket sending us super admin account of your site so that we can check and correct it for you
+1. **Make sure PayPal can reach your site.**
+   - A site on a local computer (localhost) cannot receive IPN messages. Test on a live server.
+   - Joomla's **Site Offline** mode blocks the notification. Go to **System -> Global Configuration** and set **Site Offline** to **No**.
+   - Remove any password protection (htaccess or server-level) from the frontend of the site.
+2. **Make sure IPN is enabled in the PayPal account that receives the payment.** IPN is normally on by default. If it is off, enable it in your PayPal account. PayPal asks for a notification URL. Enter your site URL. The plugin sends the exact URL with each payment.
+3. **Check the plugin settings.** Go to **Membership Pro -> Setup -> Payment Plugins** and edit **os_paypal**:
+   - **Environment** must match the account you are using (**Sandbox** or **Live**), with the matching **Paypal Email** or **Sandbox Paypal Email**.
+   - **Paid Payment Subscription Status** should be **Active**. If it is set to **Pending**, paid subscriptions stay pending by design.
+4. **Check the IPN log.** Set **Enable Log** to **Yes** in **os_paypal**, save, and make a new test payment. Membership Pro writes the IPN messages and validation failures to `ipn_os_paypal.php` in the Joomla log folder (the **Path to Log Folder** option in **System -> Global Configuration -> Server**). Typical messages are an invalid amount, receiver, currency or payment status. Set **Enable Log** back to **No** when you finish.
+5. If it still does not work, send the log to support.
+
+>>>>> In **Sandbox** mode the plugin does not require the PayPal payment status to be **Completed**. In **Live** mode it does.

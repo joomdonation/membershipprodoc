@@ -4,23 +4,32 @@ media_order: task-clean-email-logs.png
 published: true
 ---
 
-If you have **Log Emails** config option in Membership Pro set to **Yes**, the system will store every email sent from Membership Pro in a database table and make these emails viewable from Membership Pro, Tools -> Emails Log. This scheduled task is used to deletes emails older than certain Number Days (by default 30 days) from Emails Log to clean up un-necessary data and save hosting space. To use this feature:
+When **Log Emails** is set to **Yes** in **Membership Pro -> Configuration**, Membership Pro stores every email it sends. You can review them in **Membership Pro -> Tools -> Emails Log**. The table grows quickly, so use this task to delete old entries.
 
-## Create and configure the scheduled task
+- **Task type**: **Membership Pro - Clean Emails Log** (`membershippro.cleanEmailLogs`)
 
-1. Go to **System -> Plugins** and make sure the **Task - Membership Pro** plugin is enabled.
-2. Go to **System -> Scheduled Tasks**, press New button in the toolbar to create a new scheduled task for **Membership Pro - Clean Emails Log
-** task type.
-3. Configure the required parameters and save the task.
+If you updated from a version that used the **System - Membership Pro Clean Email Logs** plugin, the update converted it into this task automatically, keeping its number of days.
 
-![task-clean-email-logs](task-clean-email-logs.png "task-clean-email-logs")
+## How It Works
 
-## Task Basic Fields
-This scheduled task should not be run so often. Run it every few days should be enough. So you can setup **Basic Fields** to following values
+Each time the task runs, it deletes every entry of the emails log that was sent **Days to delete emails log after it is sent** or more days ago. There is no limit on the number of entries per run. The task deletes only log entries. Nothing is sent, and subscriptions are not affected.
 
-- **Execution Rule**: Set to **Interval, Days**
-- **Interval in Days**: Set to the number you want, for example, if you set it to 3, the task will be run every 3 days.
-- **Execution Time (UTC)**: Choose the time in the day the task will be executed, for example 10:00 AM.
+## Create the Task
 
-## Task Parameters
-- **Days to delete emails log after it is sent**:  Enter a number here (for example 30) and emails from Emails Log will be deleted after 30 days.
+1. Go to **System -> Plugins** and make sure **Task - Membership Pro** is enabled.
+2. Go to **System -> Scheduled Tasks** and click **New**. Select the **Membership Pro - Clean Emails Log** task type.
+3. Set the execution rule and parameters below, then save.
+
+![Clean Emails Log task](task-clean-email-logs.png "task-clean-email-logs")
+
+### Execution Rule
+
+Running it every few days is enough:
+
+- **Execution Rule**: **Interval, Days**
+- **Interval in Days**: **3**
+- **Execution Time (UTC)**: a quiet time, for example **10:00**.
+
+### Task Parameters
+
+- **Days to delete emails log after it is sent**: entries older than this number of days are deleted. Default **30**, minimum **1**.

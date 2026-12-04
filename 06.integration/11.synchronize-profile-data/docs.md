@@ -6,62 +6,84 @@ taxonomy:
         - docs
 ---
 
-Membership Pro has plugins to allow you to synchronize subscriber's data which is stored in Membership Pro with **Joomla User Profile** and third party extensions. Right now, the folllowing third party extensions are supported: **Community Builder**, **Jomsocial**, **Jomsocial**, **EasyProfile**.
+Membership Pro can copy the details subscribers enter on the subscription form into their Joomla user profile, or into the profile of a community extension. Use it so members don't have to enter the same data twice, and so your profile pages always show current information.
 
-1. When an existing user signs up, Membership Pro fills in the subscription form from their profile (**Joomla User Profile or third party extensions profile**). This saves the user from re-entering their information. If they change a field on the form, Membership Pro syncs the change back to their profile (**Joomla User Profile or third party extensions profile**).
-2. When someone signs up without an existing account (**Joomla account or third party extensions account**), Membership Pro creates a Joomla account and updates their profile (**Joomla User Profile or third party extensions profile**) with the information from the subscription form.
-3. When subscribers update their details on their Membership Pro profile page, those changes sync to **Joomla User Profile or third party extensions profile**.
-4. **The integration is one way only**. Membership Pro syncs changes to **Joomla User Profile or third party extensions profile**. Changes made in those external profiles do not sync back to Membership Pro.
+Supported targets: **Joomla User Profile**, **Joomla User Custom Fields**, **Community Builder**, **JomSocial**, **EasySocial** and **Easy Profile**. Each has its own plugin in the **Membership Pro** plugin group.
 
-## Joomla User Profile 
-To synchronize data with **Joomla User Profile**, please follow the steps below:
-1. Go to Extensions -> Plugins Manager, find and publish the plugin **Membership Pro - Userprofile plugin**
-2. Go to **Membership Pro -> Custom Fields**, click on the custom field you want to synchronize data to edit, look at **Joomla Profile Field Mappping** property, select the corresponding field in **Joomla User Profile** which will be synchronized with this field. Save it.
-3. Repeat step #2 for all other fields you want
+## How It Works
 
-## Joomla User Custom Fields 
-To synchronize data with **Joomla User Custom Fields**, please follow the steps below:
-1. Go to Extensions -> Plugins Manager, find and publish the plugin **Membership Pro - Userprofile plugin**
-2. Go to **Membership Pro -> Custom Fields**, click on the custom field you want to synchronize data to edit, look at **Joomla Profile Field Mappping** property, select the corresponding field in **Joomla user custom fields** which will be synchronized with this field. Save it.
-3. Repeat step #2 for all other fields you want
+1. When an existing user signs up, Membership Pro fills in the form from their profile. If they change a value, the change is saved back to the profile.
+2. When a new user signs up, Membership Pro creates the Joomla account and writes the form data to the profile.
+3. When subscribers edit their details on the Membership Pro profile page, the changes are saved to the profile.
 
-### Change Fields Permissions Setting
-You might have to go to **Users** -> **Manage**, click the **Options** button in the toolbar, select **Public** user group, set **Edit Custom Field Value** permission to **Allowed**. That will allow **Membership Pro** to save data to Joomla User Custom Fields when users first sign up for your plan (they do not have user account yet)
+>>>>> The synchronization is one way. Changes made in the Joomla or third-party profile are not copied back to Membership Pro, except with the two-way Community Builder plugin described below.
+
+## Map Custom Fields to Profile Fields
+
+Synchronization is controlled per custom field:
+
+1. Enable the plugin for your profile extension (see the sections below).
+2. Go to **Membership Pro -> Custom Fields** and edit the field you want to synchronize.
+3. In the **Field Mapping** section, select the matching profile field. The label depends on the target (see below).
+4. Save. Repeat for every field you want to synchronize.
+
+Fields that are not mapped are not synchronized. The **Field Mapping** section only appears when at least one of these plugins is enabled.
+
+>>>>> Only one third-party profile plugin should be enabled at a time. If several are enabled, only the field list of the first one is shown in the **Field Mapping** setting.
+
+## Joomla User Profile
+
+1. Go to **System -> Plugins** and enable **Membership Pro - Userprofile**. The Joomla core plugin **User - Profile** must also be enabled.
+2. On each custom field, select the Joomla profile field in **Joomla Profile Field Mappping** (spelling as shown in the admin).
+
+The plugin options are:
+
+- **Update User Profile When Admin Update A Subscription**: if **Yes**, editing a subscription in the backend also updates the user's profile. Default **No**.
+- **Update Name Of User**: if **Yes**, the Joomla user's name is set to first name plus last name from the subscription. Default **Yes**.
+
+If **Only Create User Account When Membership Active/Approved** is enabled in the configuration (the account is created only after payment or approval), the profile is written when the subscription becomes active.
+
+## Joomla User Custom Fields
+
+You can also map to fields created in **Users -> Fields**. Use the same plugin (**Membership Pro - Userprofile**) and the same **Joomla Profile Field Mappping** setting: custom user fields appear in the same list.
+
+New subscribers have no account yet, so they are treated as guests. In **Users -> Manage**, click **Options**, open the **Permissions** tab, select the **Public** group and set **Edit Custom Field Value** to **Allowed**. Without this, Joomla refuses to save the values.
 
 ## Community Builder
-This feature only works if you are using [**Community Builder**](http://extensions.joomla.org/extension/community-builder) extension on your site. If you don't use Community Builder extension, please ignore this section.
 
-To synchronize data with **Community Builder**, please follow the steps below:
+Works only if [Community Builder](https://extensions.joomla.org/extension/community-builder/) is installed.
 
-1. Go to Extensions -> Plugins Manager, find and publish the plugin **Membership Pro - CB plugin**
-2. Go to **Membership Pro -> Custom Fields**, click on the custom field you want to synchronize data to edit, look at **Field Mapping** property, select the corresponding field in **Community Builder** which will be synchronized with this field. Save it.
-3. Repeat step #2 for all other fields you want
+1. Enable **Membership Pro - CB** in **System -> Plugins**.
+2. On each custom field, set **Field Mapping** to the Community Builder field.
 
-By default, only data changed in Membership Pro is added/updated to Community Builder. If you want data changed from CB is updated to all subscription records of the user in Membership Pro, please download and install the CB Membership Pro plugin [plug_cbmembershippro.zip](plug_cbmembershippro.zip) (to support two ways data synchronization)
+The plugin creates or updates the user's Community Builder profile when they subscribe and when they edit their profile. Plugin options:
 
-## Jomsocial
-This feature only works if you are using [**Jomsocial**](http://www.jomsocial.com/) extension on your site. If you don't use Jomsocial extension, please ignore this section.
+- **Block User When Membership Expired**: if **Yes**, the user is blocked in Community Builder when the subscription expires and they have no other active plan. Default **No**.
+- **Synchronize Data For Pending Subscriptions**: if **Yes**, data is also synchronized for subscriptions paid with offline payment that are still **Pending**. Default **No**.
 
-To synchronize data with **Jomsocial**, please follow the steps below:
+For two-way synchronization (changes made in Community Builder are written to all the user's subscription records), install the Community Builder plugin [plug_cbmembershippro.zip](plug_cbmembershippro.zip).
 
-1. Go to Extensions -> Plugins Manager, find and publish the plugin **Membership Pro - Joomsocial plugin**
-2. Go to **Membership Pro -> Custom Fields**, click on the custom field you want to synchronize data to edit, look at **Field Mapping** property, select the corresponding field in **Jomsocial** which will be synchronized with this field. Save it.
-3. Repeat step #2 for all other fields you want
+## JomSocial
+
+Works only if [JomSocial](https://www.jomsocial.com/) is installed.
+
+1. Enable **Membership Pro - Joomsocial**.
+2. On each custom field, set **Field Mapping** to the JomSocial field.
+
+The plugin also adds a **Jomsocial Settings** tab to the plan form. **Assign To Jomsocial Groups** adds subscribers to JomSocial groups when the subscription is active. **Remove From Jomsocial Groups** removes them when it expires.
 
 ## EasySocial
-This feature only works if you are using [**EasySocial**](http://stackideas.com/easysocial/) extension on your site. If you don't use EasySocial extension, please ignore this section.
 
-To synchronize data with **EasySocial**, please follow the steps below:
+Works only if [EasySocial](https://stackideas.com/easysocial) is installed.
 
-1. Go to Extensions -> Plugins Manager, find and publish the plugin **Membership Pro - Easysocial plugin**
-2. Go to **Membership Pro -> Custom Fields**, click on the custom field you want to synchronize data to edit, look at **Field Mapping** property, select the corresponding field in **EasySocial** which will be synchronized with this field. Save it.
-3. Repeat step #2 for all other fields you want
+1. Enable **Membership Pro - Easysocial**.
+2. On each custom field, set **Field Mapping** to the EasySocial field.
 
-## EasyProfile
-This feature only works if you are using [**EasyProfile**](https://www.easy-profile.com/) extension on your site. If you don't use EasyProfile extension, please ignore this section.
+The plugin adds an **Easysocial Settings** tab to the plan form with **Assign To Easysocial Groups** and **Remove From Easysocial Groups**, which work like the JomSocial options.
 
-To synchronize data with **EasyProfile**, please follow the steps below:
+## Easy Profile
 
-1. Go to Extensions -> Plugins Manager, find and publish the plugin **Membership Pro - Easy Profile plugin**
-2. Go to **Membership Pro -> Custom Fields**, click on the custom field you want to synchronize data to edit, look at **Field Mapping** property, select the corresponding field in **EasyProfile** which will be synchronized with this field. Save it.
-3. Repeat step #2 for all other fields you want
+Works only if [Easy Profile](https://www.easy-profile.com/) is installed.
+
+1. Enable **Membership Pro - Easy Profile**.
+2. On each custom field, set **Field Mapping** to the Easy Profile field.

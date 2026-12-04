@@ -2,9 +2,21 @@
 title: 'Validate Mail Settings'
 ---
 
-Before asking us to investigate an email issue with Membership Pro, verify that your site's mail settings are correct.
+Before asking for support on an email problem, check that Joomla itself can send email from your site.
 
-1. Log in to administrator area of your site
-2. Access to Users -> Manage, create a new user account
-- If that user receives email notification about the account, the mail settings on your site is correct
-- If that user does not receive email notification about the account, that mean there is a problem with Mail Settings on your site. In this case, you will need to go to System -> Global Configuration, look at Server Tabs, Mail Settings section and correct mail settings from there.
+## Symptom
+
+Membership Pro emails are not delivered.
+
+## Cause
+
+Membership Pro sends email through Joomla. If Joomla's mail settings are wrong, no extension on the site can send email.
+
+## Fix
+
+1. Go to **System -> Global Configuration -> Server** and look at the **Mail** section.
+2. Click **Send Test Mail**, or create a test user:
+   1. Go to **Users -> Manage** and create a new user with an email address you can read.
+   2. Check whether that address receives the account notification.
+3. If the email does not arrive, correct the mail settings in **System -> Global Configuration -> Server** (mailer, sender address, SMTP details) or ask your hosting provider.
+4. If Joomla email works but Membership Pro email does not, continue with [Use Email Logs](/troubleshooting/use-email-logs) and [Don't receive email when subscribe to plan](/troubleshooting/dont-receive-email-when-subscribe-to-plan).

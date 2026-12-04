@@ -1,49 +1,50 @@
 ---
 title: MPDF
-media_order: user_actions_log.png
 taxonomy:
     category:
         - docs
 ---
 
-By default, Membership Pro uses TCPDF to generate PDF invoices and membership cards. The **Membership Pro - MPDF** plugin provides an alternative with better CSS support and documentation. Follow these steps to use it.
+By default, Membership Pro uses TCPDF to generate PDF invoices and membership cards. The **Membership Pro - MPDF** plugin is an alternative that supports CSS much better. Use it if you need more control over the layout of PDF files.
 
-- If you use **Joomla 3 or Joomla 4**, please download the plugin at [https://joomdonation.com/downloads/plg_osmembership_mpdf.zip](https://joomdonation.com/downloads/plg_osmembership_mpdf.zip)
-- If you use **Joomla 5**, **Joomla 6**, [https://joomdonation.com/downloads/plg_osmembership_mpdf_joomla5.zip](https://joomdonation.com/downloads/plg_osmembership_mpdf_joomla5.zip)
+>>>>> This plugin is distributed separately from the Membership Pro package. Download the version that matches your Joomla version.
 
-2.  Go to Extensions -> Manage, install the downloaded plugin
-3.  Go to Extensions -> Plugins, find and publish **Membership Pro - MPDF** plugin
-4. Access to Membership Pro, then **Tools -> Download MPDF Fonts** to download fonts required for MPDF library to work. These fonts have large size, so we could not ship with Membership Pro package by default.
-5. The best thing about MPDF is that it supports css very well (see [https://mpdf.github.io/css-stylesheets/introduction.html](https://mpdf.github.io/css-stylesheets/introduction.html) for full documentation), so you should enter necessary css code to improve the layout of the generated PDF file. There are two way to enter css code for PDF:
+## Install and Enable
 
-## Use PDF CSS config option
-1. Go to Extensions -> Plugins, make sure **Editor - CodeMirror** plugin is enabled.
-2. Go to Membership Pro -> Configuration, look at **PDF Settings** tab, look at **PDF CSS** and enter css code to change appearance of PDF file there.
+1. Download the plugin:
+   - Joomla 3 or Joomla 4: [plg_osmembership_mpdf.zip](https://joomdonation.com/downloads/plg_osmembership_mpdf.zip)
+   - Joomla 5 or Joomla 6: [plg_osmembership_mpdf_joomla5.zip](https://joomdonation.com/downloads/plg_osmembership_mpdf_joomla5.zip)
+2. Go to **System -> Install -> Extensions** and install the downloaded file.
+3. Go to **System -> Plugins**, find **Membership Pro - MPDF** and set its status to **Enabled**.
+4. Go to **Membership Pro -> Tools -> Download MPDF Fonts**. The fonts are large, so they are not included in the Membership Pro package. Until you download them, Membership Pro shows a warning in the backend.
 
-## Enter CSS Code into CSS file directly
+## Style the PDF With CSS
 
-- The common css code for PDF can be entered into **plugins/osmembership/mpdf/css/pdf.css**
-- The css code for **PDF Invoices** can be entered into **plugins/osmembership/mpdf/css/invoice.css**
-- The css code for **PDF Member Card** can be entered into **plugins/osmembership/mpdf/css/member_card.css**
+MPDF supports CSS well (see the [mPDF CSS documentation](https://mpdf.github.io/css-stylesheets/introduction.html)). You can add CSS in two ways.
 
-## Use Custom Font
-The MPDF library only supports certain fonts. If you want to use custom TTF fonts :
-- Upload these font files to plugins/eventbooking/mpdf/mpdf/ttfonts folder.
-- Create file **plugins/osmembership/mpdf/config.php** with the content below (You actually can just rename the file **plugins/osmembership/mpdf/config.php.dist** and adjust it) :
+### Use the PDF CSS Option
+
+1. Make sure the **Editor - CodeMirror** plugin is enabled in **System -> Plugins**. Without it, a plain text area is used.
+2. Go to **Membership Pro -> Configuration**, open the **PDF Settings** tab and enter your CSS in **PDF CSS**. This option is only shown when the MPDF plugin is enabled.
+
+### Edit the CSS Files
+
+- Common CSS for all PDF files: `plugins/osmembership/mpdf/css/pdf.css`
+- CSS for **PDF invoices**: `plugins/osmembership/mpdf/css/invoice.css`
+- CSS for **PDF member cards**: `plugins/osmembership/mpdf/css/member_card.css`
+
+## Use a Custom Font
+
+MPDF supports only certain fonts by default. To use your own TTF fonts:
+
+1. Upload the font files to `plugins/osmembership/mpdf/mpdf/ttfonts`.
+2. Create the file `plugins/osmembership/mpdf/config.php`. The easiest way is to rename `config.php.dist` in the same folder and adjust it:
 
 ```php
 <?php
-/**
- * @package        Joomla
- * @subpackage     Membership Pro
- * @author         Tuan Pham Ngoc
- * @copyright      Copyright (C) 2012 - 2023 Ossolution Team
- * @license        GNU/GPL, see LICENSE.php
- */
-
 defined('_JEXEC') or die;
 
-// This is a sample config.php file which can be used to load custom font into MPDF, see https://mpdf.github.io/fonts-languages/fonts-in-mpdf-7-x.html for documentation
+// Load custom fonts into MPDF, see https://mpdf.github.io/fonts-languages/fonts-in-mpdf-7-x.html
 return [
 	'fontdata'     => [ // lowercase letters only in font key
 		'frutiger' => [
@@ -53,8 +54,7 @@ return [
 	],
 	'default_font' => 'frutiger',
 
-	// You can also pass following custom config keys with it values to override default settings if needed
-
+	// You can also override other default settings if needed
 	//	'default_font_size' => 10,
 	//	'margin_left'       => 0,
 	//	'margin_top'        => 0,
@@ -64,15 +64,13 @@ return [
 ];
 ```
 
-As you can see from the code above, frutiger is font family, **Frutiger-Normal.ttf** is the font file for Regular style, **FrutigerObl-Normal.ttf** is the font file for Italic style. See [https://mpdf.github.io/fonts-languages/fonts-in-mpdf-7-x.html](https://mpdf.github.io/fonts-languages/fonts-in-mpdf-7-x.html) for more details documentation
+In this example, `frutiger` is the font family, `Frutiger-Normal.ttf` is the font file for the regular style and `FrutigerObl-Normal.ttf` is the font file for the italic style. See the [mPDF font documentation](https://mpdf.github.io/fonts-languages/fonts-in-mpdf-7-x.html) for details.
 
-5. Use css font-family to set font use to generate PDF if needed [](https://developer.mozilla.org/en-US/docs/Web/CSS/font-family)
+3. Optional: set the font with the CSS `font-family` property, for example in the invoice layout or in your CSS:
 
 ```css
-<style>
 table.invoice-container
 {
  font-family: "Times New Roman";
-}   
-</style>
+}
 ```

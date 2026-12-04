@@ -4,21 +4,27 @@ published: true
 media_order: 'com_aec2membershippro.zip,os_osm_paypal.zip,plug_system_aec2osmembership.zip'
 ---
 
-AEC was a popular Membership extension for Joomla. For some reasons, the author of that extension discontinued the development, shut-down his website, so I decided to develop a migration script to allow migrating data from AEC to Membership Pro. The following data will be migrated:
+Use the AEC migrator to copy your categories, plans and subscriptions from **AEC** (Account Expiration Control) into Membership Pro. AEC is no longer developed or supported, so this migrator is the way to move your existing members to Membership Pro.
+
+The migrator copies the following data:
+
 1. Categories
 2. Plans
 3. Subscriptions
 
-Furthermore, if you use recurring subscription in **AEC**, these recurring subscriptions will still work well in **Membership Pro** (when PayPal notify **AEC** about the recurring payment, there will be a plugin routing this notification into Membership Pro and Membership Pro will extend the related recurring subscription)
+If you use recurring subscriptions in **AEC**, they keep working in Membership Pro. When PayPal sends a recurring payment notification to AEC, the AEC routing plugin (step 4) passes it to Membership Pro, which extends the related recurring subscription.
 
-If you want to migrate from AEC into Membership Pro, please follow the instructions below:
+>>>>>> The migrator can clear your existing Membership Pro data. Back up your site before you start. Read step 2 before you click any button.
 
-1. Go to Extensions -> Manager, install this component **com_aec2membershippro.zip**. You can get it here [com_aec2membershippro.zip](com_aec2membershippro.zip)
-2. Now, access to **Components -> AEC to Membership Pro migrator** to perform the migration:
-* If you want to **delete existing membership pro data** (categories, plans, subscriptions) to perform the migration from scratch, click on **CLEAR EXISTING DATA** button.   
-* Then click on **Start the migration** button. The migrator component will perform the migration, wait until the process completed.
-3. Check the subscription plans in Membership Pro again, make sure it is all correct
-4. If your AEC setup has recurring subscriptions, you need to do the additional steps below:
-* Go to Extensions -> Manager, install and publish this plugin **plug_system_aec2osmembership.zip**, you can get the plugin here [plug_system_aec2osmembership.zip](plug_system_aec2osmembership.zip)
+## Migration Steps
 
-Congratulations! You are done. All the important data in AEC was successfuly migrated to Membership Pro and you can now turn disable AEC extension on your Joomla site.
+1. Go to **Extensions -> Manager**, and install the component **com_aec2membershippro.zip**. You can download it here: [com_aec2membershippro.zip](com_aec2membershippro.zip)
+2. Go to **Components -> AEC to Membership Pro** and run the migration:
+    - To start from scratch, click **CLEAR EXISTING DATA**. This deletes all categories, plans and subscriptions in Membership Pro. Only use this button if you want to reset the data and run the migration again.
+    - Click **Start The Migration**. The migrator copies categories first, then plans, then subscriptions. Wait until the process completes.
+3. Go to **Membership Pro** and check the categories, plans and subscriptions. Make sure they are correct.
+4. If your AEC setup has recurring subscriptions, install and publish the routing plugin:
+    - Go to **Extensions -> Manager**, install the system plugin **plug_system_aec2osmembership.zip**, and publish it. You can download it here: [plug_system_aec2osmembership.zip](plug_system_aec2osmembership.zip)
+    - This plugin is named **AEC To OS Membership routing**. It catches AEC PayPal IPN messages and sends them to Membership Pro.
+
+Once the migration is complete and checked, you can disable the AEC extension on your Joomla site.

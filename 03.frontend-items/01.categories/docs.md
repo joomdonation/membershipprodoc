@@ -3,10 +3,21 @@ title: Categories
 media_order: categories.png
 ---
 
-The Categories page lists the categories you set up in Membership Pro. Users can select a category to see its subscription plans.
+The Categories page lists the plan categories you set up in Membership Pro. Visitors select a category to see its subscription plans.
 
-To use this layout, you need to ceate a menu item to link to **Categories List** menu option of **Membership Pro**. Before common Joomla menu items parameters, this menu option supports the following parameters specific to Membership Pro:
+![Categories](categories.png "Categories list")
 
-- **Select Category**: If you choose a category in this parameter, the system will display all children categories of that selected category, otherwise, top level categories will be displayed.
+## Create the Menu Item
 
-![Categories](categories.png)
+1. Go to **Menus**, open your menu and click **New**.
+2. Click **Select** next to **Menu Item Type**, then choose **Membership Pro -> Categories List**.
+3. Set the options below, then save.
+
+## Menu Item Options
+
+Besides the common Joomla menu item options, this menu item type has these options:
+
+- **Select Category**: the parent category. The page lists its child categories. If you leave it empty (default **0**), the top-level categories are listed.
+- **Intro Text**: text shown at the top of the page.
+- **Categories** (Data Filtering tab): show only the categories you select.
+- **Exclude Categories** (Data Filtering tab): hide the categories you select.

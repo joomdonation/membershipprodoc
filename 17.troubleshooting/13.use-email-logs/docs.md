@@ -3,10 +3,25 @@ title: 'Use Email Logs'
 published: true
 ---
 
-Sometimes, you could see that email could not be delivered to administrator or subscribers from your site. To troubleshoot this problem, you can use Emails Logs feature in the extension:
+The emails log shows every email Membership Pro handed to Joomla for sending. Use it to find out whether a missing email was sent at all.
 
-1. Go to Membership Pro -> Configuration, set **Log Emails** config option to Yes
-2. Then sign up for the plan again. If the plan is a paid subscription plan, you will need to pay for the subscription (or use offline payment method) for the email to be sent
-3. Access to Membership Pro, then Tools -> Emails Logs. There it will display logged emails:
-- If you see the email for your test subscription logged there, that mean Membership Pro has called Joomla! API to send email to subscriber and administrator already. If they do not receive email for some reason, try to change to use a different email. If it still does not work, you need to contact the hosting provider, ask them to check to see why email is not delivered (it's the job of mail server to deliver email, so if email could not be delivered, it is out of Membership Pro control)
-- If you do not see email logged, that mean there is something wrong with Membership Pro. In this case, please submit a support ticket so that we can check it further.
+## Symptom
+
+An administrator or subscriber does not receive an email from your site.
+
+## Cause
+
+Either Membership Pro did not send the email, or it sent it but the mail server did not deliver it. The log tells you which.
+
+## Fix
+
+1. Go to **Membership Pro -> Configuration**. On the **General** tab, under **Mail Settings**, set **Log Emails** to **Yes** and save.
+2. Repeat the action that should send an email. For a paid plan, complete the payment or use the offline payment method.
+3. Go to **Membership Pro -> Tools -> Emails Log**. The list shows the **Subject**, **Email**, **Sent To** (administrator or subscriber), **Sent At Time** and **Type** of each email. Use the search and type filter to find your test email.
+
+Then check:
+
+- **The email is in the log.** Membership Pro called Joomla to send it. If it is not delivered, try another email address, then ask your hosting provider to check why the mail server did not deliver it. Delivery is the mail server's job.
+- **The email is not in the log.** Membership Pro did not try to send it. Contact support.
+
+>>>>> The log can grow quickly. You can clean it automatically with the [Clean Emails Log](/scheduled-tasks/clean-emails-log) scheduled task. Turn **Log Emails** off when you finish testing.

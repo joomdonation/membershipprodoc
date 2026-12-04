@@ -12,9 +12,12 @@ Membership Pro integrates with the Joomla Web Services (API application). Resour
 
 ## Requirements
 
-1. Joomla 4.x or later.
-2. Enable the plugin **Web Services - Membership Pro** (Extensions > Plugins, folder `webservices`).
-3. Enable the Joomla **API Authentication - Token** plugin and **User - Joomla API Token** plugin, then generate an API token for a Super User (or a user with `core.manage`, `core.create`, `core.edit` and `core.delete` permissions on Membership Pro) from the user's *Joomla API Token* tab.
+1. Joomla 4.x or later with Membership Pro installed. The plugin is part of the Membership Pro package.
+2. Go to **System -> Plugins** and enable **Web Services - Membership Pro**. It registers the Membership Pro routes in Joomla's API application.
+3. Enable the Joomla plugins **API Authentication - Token** and **User - Joomla API Token** (both are enabled by default in Joomla 4 and later).
+4. Create an API token: go to **Users -> Manage**, edit the user the API will act as, open the **Joomla API Token** tab, enable the token and save. Copy the token shown there. Use a Super User, or a user whose group has the Membership Pro permissions **Access Administration Interface**, **Create**, **Edit** and **Delete** (see the table below) and can log in to the API (**API Login** in Joomla's Global Configuration permissions).
+
+Treat the token like a password: whoever has it can act as that user. Always use HTTPS.
 
 ## Authentication and headers
 
@@ -26,7 +29,7 @@ Accept: application/vnd.api+json
 Content-Type: application/json
 ```
 
-Alternatively, send the token as a ****** in the standard Authorization header.
+Alternatively, send the token in the standard header `Authorization: Bearer YOUR_API_TOKEN`.
 
 Base URL used in the examples below: `https://example.com/api/index.php`
 
@@ -43,6 +46,8 @@ Base URL used in the examples below: `https://example.com/api/index.php`
 A missing permission returns HTTP `403`; a non-existing record returns `404`; invalid data returns `400`.
 
 ## Common request parameters (list endpoints)
+
+The `filter[search]`, `filter[published]`, `filter[access]` and `filter[language]` filters work on categories and plans. Subscriptions have their own filters, listed in the Subscriptions section.
 
 | Parameter | Description | Example |
 |-----------|-------------|---------|
@@ -119,7 +124,7 @@ Errors:
 | GET | `/v1/membershippro/subscriber/:user_id/mysubscriptions` | Plans a user subscribed to, with subscription info |
 | GET | `/v1/membershippro/subscriber/:user_id/activesubscriptions` | Active subscriptions of a user |
 
-For POST and PATCH requests the data is sent as a JSON object of field names and values. On PATCH, fields not sent keep their current value. After a successful POST the response has status `201` and contains the created record; DELETE returns `204` with no body.
+For POST and PATCH requests send the data as a JSON object of field names and values in the request body (with `Content-Type: application/json`). An empty body returns `400`. On PATCH, fields not sent keep their current value. After a successful POST the response has status `201` and contains the created record; DELETE returns `204` with no body.
 
 ---
 
@@ -322,9 +327,9 @@ List filters:
 | `filter[search]` | Search by name, email, transaction ID... |
 | `filter[plan_id]` | Plan ID |
 | `filter[category_id]` | Plan category ID |
-| `filter[published]` | Status: `0` pending, `1` active, `2` expired, `3` cancelled. All statuses are returned by default |
+| `filter[published]` | Status: `0` pending, `1` active, `2` expired, `3` cancelled (refund pending), `4` cancelled (refunded). All statuses are returned by default |
 | `filter[subscription_type]` | Subscription type (`1` new, `2` renewal, `3` upgrade) |
-| `filter[from_date]`, `filter[to_date]` | Created date range |
+| `filter[from_date]`, `filter[to_date]` | Date range, format `YYYY-MM-DD HH:MM:SS`. Applied to the created date, or to another date when you also send `filter[date_field]` set to `tbl.from_date` or `tbl.to_date` |
 
 ### List subscriptions
 

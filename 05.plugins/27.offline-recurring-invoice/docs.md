@@ -6,25 +6,29 @@ taxonomy:
 media_order: offline-recurring-invoice.png
 ---
 
->>> This plugin was removed from version 4.2.1. Please use **[Membership Pro - Offline Recurring Invoice](/scheduled-tasks/incomplete-payment-subscriptions-notification)** scheduled task instead.
+>>> The **System - Membership Pro Offline Recurring Invoice** plugin was removed in version 4.2.1 and is no longer part of Membership Pro. Use the **Membership Pro - Offline Recurring Invoice** scheduled task instead. See [Offline Recurring Invoice (scheduled task)](/scheduled-tasks/offline-recurring-invoice).
 
-## When you need to use this plugin
-This plugin can be used if you:
-- Have recurring subscription plans on your site
-- You allow subscribers to use offline payment method to sign up for these recurring subscription plans
+## When You Need It
 
-## How does it work
-When this plugin is enabled, it will be run every 6 hours. Each time the plugin runs, it will find offline subscription records which will be expired in the next 10 days (Number of days can be configured in plugin parameter) and:
-- Create a renewal subscription record with Pending subscription status
-- Send an invoice (Pending status) to subscriber so that they know about this renewal and makes payment for the renewal manually (via bank transfer for example)
-- After receiving payment for that renewal, administrator will approve/publish the renewal record to extend the active subscription for the subscriber.
+Use this feature if:
 
-## Enable and configure the plugin
+- You have recurring subscription plans on your site, and
+- You let subscribers sign up for these plans with an offline payment method.
 
-1. Go to **System -> Plugins**, find and enable **System - Membership Pro Offline Recurring Invoice** plugin. Configure it's parameters (Cache Time, Number Subscribers, Number Days, Renewal Subscription Status...) if needed. However, default values for these parameters should be good enough
-2. Go to **Membership Pro** -> **Emails & Messages**, look at **Recurring Subscription Messages** tab, find and setup the following email messages (which will be used to send emails to subscriber when the renewal happens containing the invoice):
+## How It Works
 
-- Offline Recurring Email Subject
-- Offline Recurring Email Body
+The task finds offline subscriptions that expire soon. For each of them it:
 
-![Offline Recurring Invoice](offline-recurring-invoice.png "offline-recurring-invoice")
+1. Creates a renewal subscription record with **Pending** status.
+2. Sends an invoice to the subscriber, so they know about the renewal and can pay it manually (for example by bank transfer).
+
+After you receive the payment, approve (publish) the renewal record to extend the subscriber's membership.
+
+## Set Up
+
+1. Create and configure the scheduled task as described in [Offline Recurring Invoice (scheduled task)](/scheduled-tasks/offline-recurring-invoice).
+2. Go to **Membership Pro -> Emails & Messages**, open the **Recurring Subscription Messages** tab and set up the email sent to subscribers with the invoice:
+   - **Offline Recurring Email Subject**
+   - **Offline Recurring Email Body**
+
+![Offline recurring invoice settings](offline-recurring-invoice.png "offline-recurring-invoice")

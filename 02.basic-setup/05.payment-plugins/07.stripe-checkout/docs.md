@@ -4,26 +4,19 @@ visible: true
 media_order: signing_secret.png
 ---
 
-## Installation
-When you purchase the payment plugin, you will receive a zip file called **os_osm_stripecheckout_unzip_first.zip**. Unzip that file, you will get the file os_osm_stripecheckout.zip. Go to Membership Pro -> Payment Plugins to install it as any other payment plugin. See [https://docs.joomdonation.com/membershippro/basic-setup/payment-plugins#install-new-payment-plugin](/basic-setup/payment-plugins#install-new-payment-plugin) for installation instructions if needed.
+The Stripe Checkout plugin (`os_stripe`) sends subscribers to a payment page hosted by Stripe. It supports recurring payments. It is sold separately and does not come with Membership Pro.
 
-## Configuration
-1. Click on the payment plugin to edit, enter payment plugin parameters, then publish it
+## Install the Plugin
 
-- For API Keys, you can follow instructions at https://stripe.com/docs/keys#api-keys to get it.
-- For Signing Secret, you need to setup Webhook URL (see the next step) and get the information from there. In the webhook URL setting, click the **Reveal** button to get it (see the screenshot at the end for more details)
+After you buy the plugin, unzip **os_osm_stripecheckout_unzip_first.zip** to get **os_osm_stripecheckout.zip**. Install that file in **Membership Pro -> Payment Plugins** like any other payment plugin. See [Install a New Payment Plugin](/basic-setup/payment-plugins#install-a-new-payment-plugin) for the steps.
 
-2. You will need to log in to your Stripe account, add a "Webhook URL" below (see https://stripe.com/docs/webhooks/setup#add-endpoint-dashboard for instructions)
+## Configure the Plugin
 
-**https://domain.com/index.php?option=com_osmembership&task=recurring_payment_confirm&payment_method=os_stripe**
+1. Add a webhook endpoint in your Stripe account (see [Stripe's instructions](https://stripe.com/docs/webhooks/setup#add-endpoint-dashboard)):
+   - **URL**: `https://domain.com/index.php?option=com_osmembership&task=recurring_payment_confirm&payment_method=os_stripe`. Replace `domain.com` with your domain.
+   - **Events**: select `checkout.session.completed` and `invoice.payment_succeeded`.
+2. Click the plugin to edit it, enter its settings and publish it:
+   - **API keys**: get them by following [Stripe's instructions](https://stripe.com/docs/keys#api-keys).
+   - **Signing Secret**: open the webhook endpoint you just created in Stripe and click **Reveal** to see it.
 
-(Of course, need to replace **https://domain.com/** with your website url)
-
-Stripe will also asks you for the events for webhook, select two events below:
-
-**checkout.session.completed**
-
-**invoice.payment_succeeded**
-
-
-![signing_secret](signing_secret.png "signing_secret")
+![Stripe webhook signing secret](signing_secret.png "Stripe webhook signing secret")

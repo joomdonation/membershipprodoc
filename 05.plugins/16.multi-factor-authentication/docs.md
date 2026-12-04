@@ -7,8 +7,19 @@ published: true
 media_order: mfa.png
 ---
 
-This plugin lets subscribers set up multi-factor authentication for their accounts from their Membership Pro user profile.
+The **Membership Pro - Multi-factor Authentication** plugin lets subscribers manage the Joomla multi-factor authentication (MFA) methods of their account from the Membership Pro user profile page. They don't need to open the Joomla user edit form.
 
-To use this plugin, go to **System -> Plugins**, find and publish **Membership Pro - Multi-factor Authentication** plugin. Now, when subscriber access to his Membership Pro user profile, he will see his a new tab on profile to allow setting up Multi-factor Authentication methods for his account.
+## Enable the Plugin
 
-![mfa](mfa.png "mfa")
+1. Go to **System -> Plugins**.
+2. Find **Membership Pro - Multi-factor Authentication** (plugin group `osmembership`) and set its status to **Enabled**.
+
+The plugin has no settings of its own.
+
+## How It Works
+
+When a subscriber opens the Membership Pro user profile, a new **Multi-Factor Authentication** tab appears. It shows the standard Joomla MFA setup screen, where the subscriber can add, edit or remove authentication methods for their account.
+
+![Multi-factor authentication tab in the user profile](mfa.png "mfa")
+
+>>>>> The methods available to subscribers are the ones enabled in Joomla (**System -> Plugins**, plugin group **Multi-factor Authentication**). Enable at least one of them, otherwise the tab is not shown.

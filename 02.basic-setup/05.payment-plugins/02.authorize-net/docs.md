@@ -4,31 +4,45 @@ media_order: 'authorize.net_plugin_parameters.png,webhook.png'
 visible: true
 ---
 
-## Configure Plugin Parameters
-Log in to your authorize.net account, access to **Account** -> **Account and API Settings**  -> **API Credentials and Keys**. Get API Login, Transaction Key (generate it if needed), Signature Key (generate if needed) and enter it to Associated parameters in the **os_authnet** payment plugin parameters.
+The **os_authnet** plugin lets subscribers pay by credit card through Authorize.net. It supports one-time and recurring payments. It also lets admins refund a payment and subscribers cancel a recurring subscription.
 
-1. **Authorize.net Mode**: Set to **Test Mode** if you are testing the system and set it to **Live Mode** when you go live.
-2. **API Login**
-3. **Transaction Key**
-4. **Signature Key** (this parameter is needed if you have recurring subscription plans)
+## Configure the Plugin
 
-![authorize.net_plugin_parameters](authorize.net_plugin_parameters.png "authorize.net_plugin_parameters")
+In your Authorize.net account, go to **Account -> Account and API Settings -> API Credentials & Keys**. Get your **API Login ID**, **Transaction Key** and **Signature Key** (generate the keys if needed).
 
-Sometimes, your Authorize.net might not work well in Test Mode. But it does works in Live Mode. In that case, if you want to test it in test mode, you can use the following Authorize.net account for testing purpose:
+Then go to **Membership Pro -> Payment Plugins**, click **os_authnet** and set:
 
-1. **API Login**: 2Sht9m67PD
-2. **Transaction Key**: 35J2rq5d6LtJ2Yg6
+- **Environment**: **Sandbox** for testing, **Live** for real payments. The credential fields below change with this choice.
+- **API Login** / **Sandbox API Login**: your API Login ID.
+- **Transaction Key** / **Sandbox Transaction Key**: your transaction key.
+- **Signature Key** / **Sandbox Signature Key**: your signature key. Needed for recurring plans. Membership Pro uses it to verify that webhook notifications come from Authorize.net.
+- **Icon**: an image to show instead of the plugin title. See [Show Icons Instead of Titles](/basic-setup/payment-plugins#show-icons-instead-of-titles).
+- **Payment Processing Fee ($)** and **Payment Processing Fee (%)**: a fixed and/or percentage fee added to the amount the subscriber pays.
+- **Enable Log**: default **No**. Set to **Yes** only for debugging, when support asks.
 
-## Configure Webhook
-If you have recurring subscription plans, you will need to configure webhook so that each time Authorize.net charges users for recurring payment, Membership Pro will be informed about the charge and extends/renews subscription for user.  Access to **Account** -> **Account and API Settings**  -> **API Credentials and Keys** -> Webhooks, create a new webhook
-- The webhook URL is https://yourdomain.com/mp_authnet_webhook.php (replace https://yourdomain.com with URL of your site)
-- Select event **Authcapture Created (net.authorize.payment.authcapture.created)** for the webhook
+![Authorize.net plugin settings](authorize.net_plugin_parameters.png "Authorize.net plugin settings")
 
-![webhook](webhook.png "webhook")
+Sandbox mode sometimes does not work well, even though live mode does. To test in sandbox mode anyway, you can use this shared test account:
 
-## Configure Slient Post URL
+- **API Login**: `2Sht9m67PD`
+- **Transaction Key**: `35J2rq5d6LtJ2Yg6`
 
-If you use older version of Membership Pro (4.4.2 and older), it does not support webhook yet. So you will need to configure Slient Post URL for it to work. Set set **Slient Post URL** of your authorize.net account to http://domain.com/index.php?option=com_osmembership&task=recurring_payment_confirm&payment_method=os_authnet. Of course, you need to replace domain.com with your site domain. You can follow the instructions at [https://support.authorize.net/knowledgebase/Knowledgearticle/?code=000001399](https://support.authorize.net/knowledgebase/Knowledgearticle/?code=000001399) to setup silent post URL in your Authorize.net account.
+## Configure the Webhook
 
-Keep in mind that Slient Post URL is not reliable. So unless you are using Joomla 3, better update to the latest version of Membership Pro to use webhook to make recurring subscription works reliable.
+If you have recurring plans, set up a webhook so that Authorize.net tells Membership Pro about each recurring charge. Membership Pro then renews the subscription.
 
+1. In your Authorize.net account, go to **Account -> Account and API Settings -> API Credentials & Keys -> Webhooks** and create a new webhook.
+2. Set the webhook URL to `https://yourdomain.com/mp_authnet_webhook.php`. Replace `yourdomain.com` with your site's domain.
+3. Select the event **Authcapture Created** (`net.authorize.payment.authcapture.created`).
+
+![Authorize.net webhook](webhook.png "Authorize.net webhook")
+
+Membership Pro processes only this event. If a **Signature Key** is entered and the webhook's signature does not match it, the notification is ignored.
+
+## Silent Post URL (Old Versions)
+
+Membership Pro 4.4.2 and older do not support webhooks. They need the **Silent Post URL** of your Authorize.net account set to:
+
+`https://yourdomain.com/index.php?option=com_osmembership&task=recurring_payment_confirm&payment_method=os_authnet`
+
+See [Authorize.net's instructions](https://support.authorize.net/knowledgebase/Knowledgearticle/?code=000001399) to set it. Silent Post is not reliable, so update to the latest Membership Pro and use the webhook instead.

@@ -4,19 +4,33 @@ published: true
 media_order: scheduled-task-trigger-active-event.png
 ---
 
-This task triggers **onMembershipActive** for subscriptions with a future **Subscription Start Date**. Use it for plans whose **Subscription Start Date Option** is set to **Fixed Date**, or to **Determine By Customer** if the customer selects the start date from a Date custom field. See **[Advanced Subscription Start Date](/basic-setup/plans/advanced-subscription-start-date)** for more information.
+When a subscription starts in the future, Membership Pro must wait until the start date before it treats the subscription as active. This task triggers the `onMembershipActive` event for these subscriptions once their start date is reached.
 
-If you use this task, disable the **System - Membership Pro Trigger Active Event** plugin.
+- **Task type**: **Membership Pro - Trigger Active Event** (`membershippro.triggerActiveEvent`)
 
-1. Go to **System -> Plugins** and make sure the **Task - Membership Pro** plugin is enabled.
-2. Go to **System -> Scheduled Tasks** and click New in the toolbar. Select the **Membership Pro - Trigger Active Event** task type.
-3. Configure the required parameters and save the task.
+## When You Need It
 
+Use it if you have plans whose **Subscription Start Date Option** is not the default, that is **Fixed Date**, or **Determine By Customer** where the customer picks the start date from a Date custom field. See [Advanced Subscription Start Date](/basic-setup/plans/advanced-subscription-start-date).
 
-## Task Basic Fields
-This scheduled task should be run several times per day. Each time it runs, it process 20 subscriptions, so you can setup **Basic Fields** to following values
+Plugins that act on activation (for example adding the user to a Joomla group) wait for this event. Membership Pro delays the event only while this task exists and is enabled in **System -> Scheduled Tasks**. Without the task, the event is triggered immediately, even if the start date is in the future.
 
-- **Execution Rule**: Set to **Interval, Hours**
-- **Interval in Hours**: The value of this parameter depends on your estimation about how many subscriptions will be expired per day. Each time the scheduled task run, it will update status of maximum 20 subscriptions. Set this parameter to 1 hour for example, in a day, it will be able to process about 24 x 20 = 480 subscriptions and it will be more than enough. If you have small number of subscriptions expires per day, reduce this to 2, 4 6 or more hours...if needed. In general, set it to 1 or 2 hours would be OK for almost all sites. 
+## How It Works
 
-![scheduled-task-trigger-active-event](scheduled-task-trigger-active-event.png "scheduled-task-trigger-active-event")
+Each time the task runs, it looks at published plans with a custom start date option. From those plans it takes up to **20** subscriptions that are **Active**, have not been processed yet and whose start date is now or in the past (oldest start date first). For each one it marks the subscription as processed and triggers `onMembershipActive`. The task sends no email by itself.
+
+If you updated from a version before 5.8.0 that used the **System - Membership Pro Trigger Active Event** plugin, the update converted that plugin into this task and uninstalled it.
+
+## Create the Task
+
+1. Go to **System -> Plugins** and make sure **Task - Membership Pro** is enabled.
+2. Go to **System -> Scheduled Tasks** and click **New**. Select the **Membership Pro - Trigger Active Event** task type.
+3. Set the execution rule below, then save. The task has no other parameters.
+
+![Trigger Active Event task](scheduled-task-trigger-active-event.png "scheduled-task-trigger-active-event")
+
+### Execution Rule
+
+- **Execution Rule**: **Interval, Hours**
+- **Interval in Hours**: **1** or **2** is right for almost all sites. Use a shorter interval if start dates must be honored promptly.
+
+Each run handles at most 20 subscriptions, so an hourly task handles up to 480 subscriptions a day.

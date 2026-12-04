@@ -3,9 +3,28 @@ title: 'Early Renewal Discounts'
 media_order: early_renewal_discount.png
 ---
 
-Use **Early Renewal Discounts** to offer subscribers a discount when they renew before their subscription expires.
+Use early renewal discounts to reward subscribers who renew before their subscription expires. The discount is applied automatically at renewal, to the plan price or to the price of the chosen [renew option](/basic-setup/plans/renew-options).
 
-1. Edit the subscription plan, look at **Renew Options** tab, Early **Renewal Discount Options** section.
-2. Add any number of rearly renewal discount options you want for that plan (see the screenshot below). In this example, if someone renews his subscription 30 days before expiring, he will get 10% discount. If he renews 20 days before expiring, he will get 8% discount, and if he renews 10 days before expiring, he will get 5$ discount (discount can be a fixed amount or by percent).
+## Set Up Discounts
 
-![early_renewal_discount](early_renewal_discount.png "early_renewal_discount")
+1. Edit the plan and open the **Early Renewal Discounts** tab.
+2. Click the **+** button to add a row for each discount level.
+3. For each row, set:
+   - **Number Days Left**: the number of days before expiry at which the discount starts.
+   - **Discount**: the amount of the discount.
+   - **Discount Type**: **%** for a percentage, or your currency symbol for a fixed amount.
+4. Save the plan.
+
+![Early renewal discounts](early_renewal_discount.png "early_renewal_discount")
+
+In the example above:
+
+- Renewing 30 or more days before expiry gives 10% off.
+- Renewing 20 or more days before expiry gives 8% off.
+- Renewing 10 or more days before expiry gives a $5 discount.
+
+## How a Discount Is Chosen
+
+- A row applies when the subscriber has at least **Number Days Left** days remaining. If several rows match, Membership Pro applies the one with the highest **Discount** value, whatever its type. Avoid mixing percentage and fixed discounts that could compete.
+- Enter a **negative** number of days to discount renewals *after* expiry. For example, **-10** gives the discount to subscribers who renew up to 10 days after their subscription expired.
+- The discount applies only when the subscriber already has a subscription to the plan that is active (or expired, for negative values).

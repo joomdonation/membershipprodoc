@@ -4,59 +4,82 @@ media_order: 'open_exchange_rate_app_id.png,os-paypal.png,paypal_rest_api_parame
 visible: true
 ---
 
-On Payment Plugins management screen, click on **os_paypal** payment plugin to edit it. The following parameters need to be configured:
+The **os_paypal** plugin sends subscribers to PayPal to pay (PayPal Payment Standard) and receives the payment confirmation through PayPal IPN. It supports one-time and recurring payments.
 
-1. **Payment Mode**: Set to **Sandbox** (for testing payment) or **Live Mode** (for real payment).
-2. **Paypal Email**: Enter the PayPal Email associated with your PayPal account.
-3. **Icon**: If you want to display an icon instead of title of payment method, choose the icon you want to use from the dropdown
-4. **Payment Processing Fee ($)**: If you want subscribers to pay for payment processing fee (a fixed fee amount), enter that fee into this parameter.
-5. **Payment Processing Fee (%)**: If you want subscribers to pay for payment processing fee (a percent fee amount), enter that fee into this parameter.
-![Paypal Payment Plugin Configuration](os-paypal.png)
+## Configure the Plugin
+
+Go to **Membership Pro -> Payment Plugins** and click **os_paypal**. On the **Basic** tab, set:
+
+- **Environment**: **Sandbox** for testing, **Live** for real payments. The fields below change with this choice.
+- **Paypal Email** (Live) / **Sandbox Paypal Email** (Sandbox): the PayPal ID or email of the account that receives the payments.
+- **Icon**: an image to show instead of the plugin title. See [Show Icons Instead of Titles](/basic-setup/payment-plugins#show-icons-instead-of-titles).
+- **Paid Payment Subscription Status**: the status given to a subscription after a successful payment. Default **Active**. Change it to **Pending** only if you want to approve each subscription yourself.
+- **Locale**: the PayPal locale used on the payment page. Default `en_US`.
+- **Payment Processing Fee ($)** and **Payment Processing Fee (%)**: a fixed and/or percentage fee added to the amount the subscriber pays.
+- **Use custom certs**: default **No**, which uses the PHP certificates for cURL. Set to **Yes** only if support asks you to.
+- **Enable Log**: default **No**. Set to **Yes** only for debugging (see [Troubleshooting](#ipn-troubleshooting)).
+
+![PayPal payment plugin settings](os-paypal.png "PayPal payment plugin settings")
 
 ## Advanced Settings
-If you have a business PayPal account, you can follow the instructions at [https://developer.paypal.com/api/rest/#link-getclientidandclientsecret](https://developer.paypal.com/api/rest/#link-getclientidandclientsecret), get **Client ID**, **Client Secret** of your PayPal account, enter it into os_paypal payment plugin parameters (Advanced tab) to allow:
 
-- Subscribers to cancel recurring subscription from their account
-- Admin can refund for a subscription from the administrator area of the site
+Subscribers can cancel a recurring subscription from their account, and you can refund a payment from the administrator area, only if the plugin has REST API credentials. Get the **Client ID** and **Client Secret** from your PayPal developer dashboard (see [PayPal's instructions](https://developer.paypal.com/api/rest/#link-getclientidandclientsecret)). Then open the **Advanced** tab of the plugin and enter:
 
-![paypal_rest_api_parameters](paypal_rest_api_parameters.png "paypal_rest_api_parameters")
+- **Client ID** and **Client Secret** for live mode.
+- **Sandbox Client ID** and **Sandbox Client Secret** for sandbox mode.
 
-## Recurring Settings Notes
-If you are using recurring subscriptions with PayPal payment plugin, please note that PayPal has some restrictions related to subscription length:
+![PayPal REST API settings](paypal_rest_api_parameters.png "PayPal REST API settings")
 
-- If **Subscription Length** is **Days**, the value will have to be from **1 to 90**. Sometimes, you set it to 365 Days and PayPal does not allow that, you will have to change it to 1 Year instead
-- If **Subscription Length** is **Weeks**, the value will have to be from **1 to 52**
-- If **Subscription Length** is **Months**, the value will have to be from **1 to 24**
-- If **Subscription Length** is **Years**, the value will have to be from **1 to 5**
+## Recurring Subscriptions
 
-## Enable PayPal IPN
-In some special cases, PayPal IPN might be disabled in your PayPal account. If you want to enable IPN (usually when being asked by our support staff during support), please follow instructions at [PayPal IPN Setup](https://developer.paypal.com/docs/api-basics/notifications/ipn/IPNSetup/#setting-up-ipn-notifications-on-paypal) to enable PayPal IPN for your PayPal account. PayPal will ask you for IPN URL, just enter URL of your site into that field (for example https://domain.com/index.php - replace https://domain.com with URL of your site)
+PayPal limits the subscription length of recurring plans:
 
-## IPN Trouble Shooting Instructions
-Sometimes, PayPal is not working on your site and our support team will have to ask you for help to check this issue. Usually, you will have to:
+| Subscription length unit | Allowed value |
+| --- | --- |
+| Days | 1 to 90 |
+| Weeks | 1 to 52 |
+| Months | 1 to 24 |
+| Years | 1 to 5 |
 
-- Log in to your administrator area of your site, access to **Membership Pro** -> **Payment Plugins**, click on **os_paypal** payment plugin to edit, set **Enable Log** parameter to Yes.
-- Subscribe for the plan, make payment.
-- Log in to the PayPal account which receives payment, access to IPN History Page [https://www.paypal.com/cgi-bin/webscr?cmd=_display-ipns-history](https://www.paypal.com/cgi-bin/webscr?cmd=_display-ipns-history)
-- Find the IPN message related to that payment, click on it to edit, make a screenshot of that IPN message details
-- Send us that screenshot via support ticket
-- Base on the received information, we will guide you to check it further
+For example, PayPal does not accept 365 days. Use 1 year instead.
 
 ## Requirements
-- Your site must be on public accessible server. For example, if your site is on local computer, it won't work (because PayPal could not reach your local computer to inform Membership Pro about the payment
-- Your site must be online mode. If you set your site to offline mode, it won't work because PayPal could not inform Membership Pro about the payment.
-- In case frontend of your site is protected (by .htaccess password for example) to prevent public users to access (this usually happens during development period), PayPal won't work, too, because PayPal could not inform Membership Pro about the payment.
 
-## Test PayPal account
-If you want to test PayPal payment but don't want to register for a sandbox PayPal account yourself, you can use mine:
+PayPal must be able to send the payment notification to your site. So:
 
-- Seller account (enter into os_paypal payment plugin to receive payment): thucdam84-facilitator@yahoo.com 
-- Buyer account (can be used to login to PayPal when you are being redirected to PayPal for processing payment): thucdam84-buyer@yahoo.com / dangthucdam 
+- Your site must be on a publicly accessible server. A site on your local computer does not work.
+- Your site must be online. It does not work when the site is in offline mode.
+- The frontend must not be password protected (for example by `.htaccess`), which is common during development.
 
-## Use PayPal With None Supported Currency
-PayPal only supports certain currencies listed here [Supported Currency](https://developer.paypal.com/docs/reports/reference/paypal-supported-currencies/). If your site uses a currency not supported by PayPal, Membership Pro needs to convert the payment amount from your currency to USD before passing to PayPal for processing payment. To do that, Membership Pro relies on a service called [https://openexchangerates.org/](https://openexchangerates.org/) for currency converter. To use that service, you will need to:
+## Enable PayPal IPN
 
-1. Go to [https://openexchangerates.org/signup/free](https://openexchangerates.org/signup/free), register for a free account
-2. Check your email to get APP ID or login and access to [https://openexchangerates.org/account/app-ids](https://openexchangerates.org/account/app-ids), enter it into **Open Exchange Rate APP ID** config option of Membership Pro
+PayPal IPN may be disabled in your PayPal account. Enable it if support asks you to, following [PayPal's IPN setup instructions](https://developer.paypal.com/docs/api-basics/notifications/ipn/IPNSetup/#setting-up-ipn-notifications-on-paypal). When PayPal asks for the notification URL, enter your site URL, for example `https://yourdomain.com/index.php`.
 
-![open_exchange_rate_app_id](open_exchange_rate_app_id.png "open_exchange_rate_app_id")
+## IPN Troubleshooting
+
+If PayPal payments do not work, support may ask you to collect the IPN details:
+
+1. Edit **os_paypal** and set **Enable Log** to **Yes**.
+2. Subscribe to a plan and make a payment.
+3. Log in to the PayPal account that receives the payment and open the [IPN history page](https://www.paypal.com/cgi-bin/webscr?cmd=_display-ipns-history).
+4. Find the IPN message for that payment, open it and take a screenshot of its details.
+5. Send the screenshot to support in a ticket.
+
+Set **Enable Log** back to **No** afterwards.
+
+## Test With a Sandbox Account
+
+If you don't want to create your own PayPal sandbox account, you can use the one below:
+
+- Seller account (enter it as **Sandbox Paypal Email** in the plugin): `thucdam84-facilitator@yahoo.com`
+- Buyer account (log in with it when PayPal asks you to pay): `thucdam84-buyer@yahoo.com` / `dangthucdam`
+
+## Use PayPal With an Unsupported Currency
+
+PayPal supports only [certain currencies](https://developer.paypal.com/docs/reports/reference/paypal-supported-currencies/). If your site uses another currency, Membership Pro converts the amount to USD before sending it to PayPal. It uses the free [Open Exchange Rates](https://openexchangerates.org/) service for this:
+
+1. Register a free account at [openexchangerates.org/signup/free](https://openexchangerates.org/signup/free).
+2. Copy your App ID from the email, or from [openexchangerates.org/account/app-ids](https://openexchangerates.org/account/app-ids).
+3. Enter it in **Open Exchange Rate APP ID** in the Membership Pro configuration (**Membership Pro -> Configuration**).
+
+![Open Exchange Rate APP ID setting](open_exchange_rate_app_id.png "Open Exchange Rate APP ID setting")

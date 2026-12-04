@@ -7,24 +7,35 @@ media_order: 'system-update-status-plugin.png,curl.png'
 published: true
 ---
 
-This plugin is run periodically every 2 hours to update status of the subscription records from **Active** to **Expired** when the current datetime is greater than **Subscription End Date** of the subscription. It is enabled automatically by Membership Pro during installation process. Go to **System** -> **Plugins**,  find the publish **System - Membership Pro Update Subscribers Status**, click on it to edit, review and change the following parameters:
+This plugin changes subscriptions from **Active** to **Expired** after their **Subscription End Date** has passed (plus the grace period, if you set one in the configuration). It also triggers the expiration events, so other plugins (for example [Subscription Control](/plugins/subscription-control)) can act on the expired subscription.
 
-- **Cache Time (Hours)**: Control how often the plugin will run to send reminder emails. By default, it's 1 hour.
+Membership Pro enables the plugin during installation. Lifetime plans are never expired.
 
-![system-update-status-plugin](system-update-status-plugin.png "system-update-status-plugin")
+>>>>> Instead of this plugin, you can use the [Update Subscriptions Status](/scheduled-tasks/update-subscriptions-status) scheduled task. If you use the scheduled task, disable this plugin so the work is not done twice.
 
-## Use Cron Job
-By default, Membership Pro uses a system plugin to trigger update subscriptions status. That means it requires someone access to the site (search engine bots are also counted) to trigger the process. Sometimes, it is not reliable because there will be delay to update status of there is no-one access to the site during that time. To address that limitation, you can set up cron job from your hosting account to trigger update status process if needed. Please see detailed instructions below:
+## Settings
 
-1. Go to System -> Plugins, find the plugin **System - Membership Pro Update Subscribers Status**, click on it to edit. You should see a  parameter called **Secret Code**. Enter a secret string there
+Go to **System -> Plugins**, find **System - Membership Pro Update Subscribers Status** and open it.
 
-2. Setup a cron job to make a request to this URL using CURL (note that you should use the CURL so that the variable can be passed in the GET request, see [https://stackoverflow.com/questions/11375260/cron-command-to-run-url-address-every-5-minutes](https://stackoverflow.com/questions/11375260/cron-command-to-run-url-address-every-5-minutes) for detailed instructions
+- **Cache Time (Hours)**: the minimum number of hours between two runs of the plugin. Default **1**. The plugin runs at the end of a page request, only when this time has passed since the last run.
+- **Secret Code (Empty Unless Using Cronjob)**: leave empty to let visitors' requests trigger the plugin. Enter a secret string to run the plugin only from a cron job (see below).
+- **Last Run Time**: a hidden field where the plugin stores when it last ran.
 
-**https://domain.com/index.php?secret_code=SECRETCODE**
+![Update Subscribers Status plugin settings](system-update-status-plugin.png "system-update-status-plugin")
 
-- Replace **https://domain.com/** with URL of your site.
-- Replace **SECRETCODE** with the secret string which you entered in the **Secret Code** parameter.
+Each run processes up to 100 subscriptions. If more are due, the rest are processed on the next run.
 
-That will make the update subscription status process only triggered when there is a request made to that URL (which should be secret as no real users will access to that URL). It will make it more reliable compare to replying a system plugin.
+## Use a Cron Job
 
-![curl](curl.png "curl")
+By default, the plugin runs when someone visits the site (search engine bots count). If your site has little traffic, subscriptions may expire late. To avoid this, trigger the plugin from a cron job on your hosting account.
+
+1. Edit the plugin and enter a secret string in **Secret Code (Empty Unless Using Cronjob)**. Save.
+2. Create a cron job that requests this URL with `curl`, so the parameter is passed in the request:
+
+   `https://domain.com/index.php?secret_code=SECRETCODE`
+
+   Replace `https://domain.com/` with your site URL and `SECRETCODE` with your secret string.
+
+![Cron job using curl](curl.png "curl")
+
+When a secret code is set, the plugin ignores **Cache Time (Hours)** and normal visits. It runs only for requests that include the correct `secret_code`. Keep the URL private. Run the cron job as often as you need, for example every hour.

@@ -7,8 +7,25 @@ media_order: delete-user-account.png
 published: true
 ---
 
-Enable **Membership Pro - Delete User Account** under System -> Plugins to delete a subscriber's Joomla account when all of their Membership Pro subscription records are removed. Use **Exclude User Groups** to keep accounts that belong to the selected groups.
+This plugin deletes a subscriber's Joomla user account when their last subscription record is deleted from Membership Pro. Use it to keep your user list clean, for example when you delete test subscriptions or old records.
 
-By default, the plugin excludes groups such as Super Users, Administrator, Editor, and Publisher. Adjust the selection to suit your needs.
+## Enable the Plugin
 
-![delete-user-account](delete-user-account.png "delete-user-account")
+1. Go to **System -> Plugins**, find **Membership Pro - Delete User Account** and enable it.
+2. Open the plugin and review **Exclude User Groups**.
+
+## Settings
+
+- **Exclude User Groups**: users in the selected groups are never deleted, even when all their subscriptions are deleted. Default: Author, Editor, Publisher, Manager, Administrator and Super Users.
+
+![Delete User Account plugin settings](delete-user-account.png "delete-user-account")
+
+>>>>> Administrator and Super Users are always excluded, even if you remove them from the list.
+
+## How It Works
+
+- The plugin runs each time a subscription record is deleted.
+- If the user has no active or expired subscription left (and no offline-payment subscription waiting for approval), the Joomla account is deleted, together with any remaining subscription records of that user.
+- Subscriptions without a Joomla user are ignored.
+
+>>>>>> Deleting a user account cannot be undone. Test with a non-critical account first.

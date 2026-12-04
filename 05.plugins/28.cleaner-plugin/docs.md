@@ -6,11 +6,12 @@ taxonomy:
 media_order: membershippro-cleaner.png
 ---
 
->>> This plugin was removed starting with version 4.2.1. Please use **[Membership Pro - Delete Incomplete Payment Subscriptions](/scheduled-tasks/delete-incomplete-payment-subscriptions)** scheduled task instead.
+>>> The **System - Membership Pro Cleaner** plugin was removed in version 4.2.1 and is no longer part of Membership Pro. Use the **Membership Pro - Delete Incomplete Payment Subscriptions** scheduled task instead. See [Delete Incomplete Payment Subscriptions](/scheduled-tasks/delete-incomplete-payment-subscriptions).
 
-When users sign up for your subscription plans, they might ignore the payment for some reason (for example, close the browser without making payment after being redirected to PayPal...). In these cases, the subscription records will still remain in the system with **Pending** status.
+## What It Did
 
-If you want to clean up (mean delete) these records like that (it won't affect the function of the system), you can use **System - Membership Pro Cleaner** plugin. Go to **System** => **Plugins**, find and enable the plugin to use this feature.
+Sometimes subscribers choose an online payment method but never complete the payment, for example by closing the browser after being redirected to PayPal. These subscription records stay in the system with **Pending** status. They don't affect how the system works, but you may want to delete them.
 
+The scheduled task deletes the records of subscribers who selected an online payment method but did not complete payment, after the number of days you configure (**Days to delete incomplete payment subscriptions after**). Follow the [scheduled task page](/scheduled-tasks/delete-incomplete-payment-subscriptions) to set it up.
 
-![membershippro-cleaner](membershippro-cleaner.png "membershippro-cleaner")
+![Membership Pro cleaner settings](membershippro-cleaner.png "membershippro-cleaner")

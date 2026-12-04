@@ -2,72 +2,69 @@
 title: 'Validate Field Data - Server Side'
 ---
 
-Beside [client side validation](http://membershipprodoc.joomservices.com/basic-setup/custom-fields/validate-field-data-client-side), starting with version 2.14.0 of Membership Pro, you can also validate custom fields data using server side validation (using PHP code). You can use both built-in validators and implement custom validators yourself. To use server side validation, you can edit the custom field, enter the rules you want to use into **Server Validation Rules**
-## Built-in validators
+Besides [client-side validation](/basic-setup/custom-fields/validate-field-data-client-side), you can validate custom field data on the server with PHP. Use the built-in validators, or write your own. Server-side validation can't be bypassed by the browser. This feature is supported starting with version 2.14.0.
 
-We use **Valitron Validation** library - the most awesome validation engine ever created for PHP for validating custom fields data in Events Booking. See https://github.com/vlucas/valitron#built-in-validation-rules for list of supported validators you can use. 
+To use it, edit the custom field and enter the rules in **Server Validation Rules**, in the **Data Filter & Validation** section.
 
-The syntax which you can enter into **Server Validation Rules** is **rule1|rule2:param1,param2**. Basically:
-- You can add many rules you want to validate data for the filed. Each rule must be separated by | character
-- You can add parameters to rule by adding : character after rule name, list of parameters separated by comma
+## Built-in Validators
+
+Membership Pro uses the [Valitron](https://github.com/vlucas/valitron#built-in-validation-rules) library. See its documentation for all supported rules.
+
+The syntax is `rule1|rule2:param1,param2`:
+
+- Separate several rules with the `|` character.
+- Add parameters after the rule name with `:`, separated by commas.
 
 Examples:
-* **min:10**: will force the field to be a a number greater than or equal 10
-* **max:10**: will force the field to be a a number smaller than or equal 10
-* **length:10**: will force the field to be a string with exactly 10 characters
-* **lengthMin:10**: will force the field to be a string has at least 10 characters
-* **lengthMax:10**: will force the field to be a string has maximum 10 characters
-* **lengthBetween:5,15**: will force the field to be a string with minimum 5 characters and maximum 15 characters
-* **age:18,40**: will force the field to be a date time with age between 18 and 40 (usually use for birthday field)
 
-## Build custom validators
+- `min:10`: the value must be a number greater than or equal to 10.
+- `max:10`: the value must be a number less than or equal to 10.
+- `length:10`: the value must be a string of exactly 10 characters.
+- `lengthMin:10`: the value must be a string of at least 10 characters.
+- `lengthMax:10`: the value must be a string of at most 10 characters.
+- `lengthBetween:5,15`: the value must be a string of 5 to 15 characters.
+- `age:18,40`: the value must be a date that gives an age between 18 and 40. Use it for birthday fields.
+- `lengthMax:20|alphaNum`: two rules together.
 
-Sometimes, you will need to build custom validator to validate the custom field data using the logic you want. To do that:
+If the field has **Required** set to **Yes**, the `required` rule is added automatically.
 
-1. Create a field **validator.php** and upload it to **components/com_osmembership/helper** folder on your site
-2. Edit that file, add the code like below to the file:
+## Custom Validators
+
+To use your own logic:
+
+1. Create a file named `validator.php` in the `components/com_osmembership/helper` folder of your site.
+2. Add your rules to the file:
 
 ```php
 <?php
-/**
- * @package            Joomla
- * @subpackage         Membership Pro
- * @author             Tuan Pham Ngoc
- * @copyright          Copyright (C) 2010 - 2018 Ossolution Team
- * @license            GNU/GPL, see LICENSE.php
- */
 
 defined('_JEXEC') or die;
 
-Valitron\Validator::addRule('my_custom_rule', function($field, $value, array $params, array $fields) {
-    if (strlen($value) != 9)
-	{
-			return false;
-	}
-	
-    return true;
-}, 'The field must has exactly 9 characters');
+Valitron\Validator::addRule('my_custom_rule', function ($field, $value, array $params, array $fields) {
+    return strlen($value) === 9;
+}, 'The field must have exactly 9 characters');
 
-Valitron\Validator::addRule('my_custom_rule2', function($field, $value, array $params, array $fields) {
-    if ($value != 9)
-	{
-			return false;
-	}
-	
-    return true;
-}, 'The field must has value = 9');
-
-
+Valitron\Validator::addRule('my_custom_rule2', function ($field, $value, array $params, array $fields) {
+    return $value == 9;
+}, 'The field must have the value 9');
 ```
-Each rule contains a block of code like that with the following parameters:
-- $field: Name of the field which the rule is applied
-- $value: Value of that field
-- $params: Array of parameters which users passed to the rule when setup the server validation rules
-- $fields: Array contains data of other fields in the form
 
-See [https://github.com/vlucas/valitron#adding-custom-validation-rules](https://github.com/vlucas/valitron#adding-custom-validation-rules) for more detailed instructions from the original library
+Each rule function receives:
 
-4. To use this custom rule, you just need to edit the field and enter **my_custom_rule** into **Server Validation Rules** setting of the field. Now, when the form is submitted, the system will use the code in your  my_custom_rule to validate data of that field.
+- `$field`: the name of the field.
+- `$value`: the value of the field.
+- `$params`: the parameters passed to the rule in **Server Validation Rules**.
+- `$fields`: the data of all fields in the form.
 
-## Custom error message
-When data for a field is not valid, the system will show an error message to registrants so that they will know about the error and correct it. Yoi should set up a clear error message for the field in **Validation error message** setting like [FIELD_NAME] must be a string with maximum 20 characters..., [FIELD_NAME] must be a integer number between 10 and 20....
+3. Edit the custom field and enter `my_custom_rule` in **Server Validation Rules**.
+
+When the form is submitted, Membership Pro runs your rule. See the [Valitron documentation](https://github.com/vlucas/valitron#adding-custom-validation-rules) for more details.
+
+## Error Messages
+
+When validation fails, subscribers see an error message. Enter your own message in **Validation Error Message**. Use `[FIELD_NAME]` for the field title. For example:
+
+- `[FIELD_NAME] must be a string with a maximum of 20 characters`
+- `[FIELD_NAME] must be an integer between 10 and 20`
+
+If you leave it empty, Membership Pro shows the default message of the rule.

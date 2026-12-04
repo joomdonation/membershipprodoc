@@ -2,78 +2,59 @@
 title: 'Code Customization (override)'
 ---
 
-Starting with version 2.6.4, **Membership Pro** has a mechanism to allow you to override its code (static methods, model, view, controller classes). So in case you have to customize **Membership Pro** to meet your own need, you won't have to worry about upgrading to loosing this customization while updating to future releases of the extension anymore. Below you can see the details:
+Starting with version 2.6.4, Membership Pro lets you override its helper methods and its controller, model and view classes. Your overrides are stored in separate `override` folders, so updating the extension does not remove them.
 
-## Override static methods (helper methods)
+The override class name is the original class name with `Override` inserted after the class prefix (`OSMembershipHelper`, `OSMembershipController`, `OSMembershipModel`, `OSMembershipView`). Membership Pro finds the class through its autoloader and uses it instead of the original, so you only need to create the file.
 
-**Membership Pro** has some helper classes which you can see in components/com_osmembership/helper folder. Currently, the following static methods can be overrided:
+>>>>> After you override a method, you maintain it. When you update Membership Pro, compare the original method with your copy to pick up fixes and changes.
 
-1. OSMembershipHelper::buildTags
-2. OSMembershipHelper::calculateSubscriptionFee
-3. OSMembershipHelper::generateInvoicePDF
-4. OSMembershipHelperMail::sendEmails
-5. OSMembershipHelperMail::sendMembershipRenewalEmails
-6. OSMembershipHelperMail::sendMembershipUpgradeEmails
-7. OSMembershipHelperMail::sendMembershipApprovedEmail
-8. OSMembershipHelperMail::sendSubscriptionCancelEmail
-9. OSMembershipHelperMail::sendProfileUpdateEmail
-10. OSMembershipHelperMail::sendReminderEmails
-11. OSMembershipHelperJquery::validateForm
-12. OSMembershipHelperData::excelExport
+## Override Static Methods (Helper Classes)
 
+Helper classes are in `components/com_osmembership/helper`. A static helper method can be overridden if Membership Pro calls it through `OSMembershipHelper::callOverridableHelperMethod()` or checks it with `OSMembershipHelper::isMethodOverridden()`. These methods can be overridden:
 
-To customize a method in one of these classes, please folow the steps below:
+| Helper class | Override class | Override file | Overridable methods |
+|---|---|---|---|
+| `OSMembershipHelper` | `OSMembershipHelperOverrideHelper` | `helper/override/helper.php` | `buildTags`, `calculateSubscriptionFee`, `calculateTaxRate`, `canSubscribe`, `convertAmountToUSD`, `formatInvoiceNumber`, `generateInvoicePDF`, `generateSubscriptionsInvoices`, `generateSubscriptionsPDF`, `getContentRestrictedMessages`, `getFieldSuffix`, `getLanguages`, `getMembershipId`, `getRestrictionRedirectUrl`, `getSubscriptionInvoiceOutput`, `needToCreateInvoice`, `setupMultilingual` |
+| `OSMembershipHelperMail` | `OSMembershipHelperOverrideMail` | `helper/override/mail.php` | `sendEmails`, `sendMembershipRenewalEmails`, `sendMembershipUpgradeEmails`, `sendMembershipApprovedEmail`, `sendSubscriptionPaymentEmail`, `sendSubscriptionCancelEmail`, `sendProfileUpdateEmail`, `sendNewGroupMemberEmail`, `sendOfflineRecurringEmail`, `sendReminderEmails`, `sendRequestPaymentEmail`, `sendSubscriptionEndEmails`, `sendJoinGroupMembershipInvite` |
+| `OSMembershipHelperSubscription` | `OSMembershipHelperOverrideSubscription` | `helper/override/subscription.php` | `calculateOnetimeSubscriptionFee`, `calculateRecurringSubscriptionFee`, `calculateSubscriptionTaxRate`, `calculateProratedUpgradePrice`, `disableFreeTrialForPlan`, `generateMemberCard`, `generatePlanMemberCard`, `getDurationText`, `getRenewOptions`, `getSubscriptionCoupon`, `getUpgradeRules`, `getUserSubscriptionsInfo`, `processUpgradeMembership` |
+| `OSMembershipHelperJquery` | `OSMembershipHelperOverrideJquery` | `helper/override/jquery.php` | `validateForm` |
+| `OSMembershipHelperData` | `OSMembershipHelperOverrideData` | `helper/override/data.php` | `excelExport` |
 
-1. Create folder **override** under components/com_osmembership/helper folder 
-2. Create a php file (same name with the php file which contains the method you want to override, for example **helper.php**, **mail.php**, **jquery.php**
+>>>>> Other helper methods are not overridable. To customize them, override the method that calls them, or use a plugin event instead (see [Develop Membership Pro plugin](/developer-documentation/dev-plugin)).
 
-3. Add a blank class into that PHP file. The class name must follow this Rule: It has the word **Override** inserted after **OSMembershipHelper** compare to the original class name and extends the original class. For example:
+To override a method:
+
+1. Create the folder `override` inside `components/com_osmembership/helper`.
+2. Create a PHP file in that folder with the same name as the helper file: `helper.php`, `mail.php`, `subscription.php`, `jquery.php` or `data.php`.
+3. Add a class to the file. The class name is the original class name with `Override` inserted after `OSMembershipHelper`, and it extends the original class:
 
 ```php
-/**
- * OSMembershipHelperOverrideHelper class
- *
- * This class can be used to override some common methods used in OSMembershipHelper class. It is needed when you need to
- * override these methods without having to worry about losing the customization while updating to future releases of Membership Pro
- */
+defined('_JEXEC') or die;
+
 class OSMembershipHelperOverrideHelper extends OSMembershipHelper
 {
 }
 
-
-/**
- *  OSMembershipHelperOverrideMail class
- *
- * This class can be used to override some common methods used in OSMembershipHelperMail class. It is needed when you need to
- * override these methods without having to worry about losing the customization while updating to future releases of Membership Pro
- */
 class OSMembershipHelperOverrideMail extends OSMembershipHelperMail
 {
-
 }
 
-
-/**
- * OSMembershipHelperOverrideJquery class
- *
- * This class can be used to override some common methods used in OSMembershipHelperOverrideJquery class. It is needed when you need to
- * override these methods without having to worry about losing the customization while updating to future releases of Membership Pro
- */
-class OSMembershipHelperOverrideJquery extends OSMembershipHelperJquery
+class OSMembershipHelperOverrideSubscription extends OSMembershipHelperSubscription
 {
 }
 ```
-4.Copy the original code of the method you want to override into the class you defined above and customize it to suit your needs. Please note that these classes extends the original class, so you can call any (public/protected) methods in the parent class
 
-You can see the skeleton of the override code for these methods here https://github.com/joomdonation/osmembership-override-skeleton/tree/master/helper/override
+Each class goes in its own file. They are shown together here for brevity.
 
-## Override method in a controller class
+4. Copy the original code of the method you want to change into your class, keeping the same signature (`public static function`), and customize it. Your class extends the original class, so you can call its public and protected methods.
 
-If you need to override a method inside a controller, please follow the steps below:
+See the skeleton at [https://github.com/joomdonation/osmembership-override-skeleton/tree/master/helper/override](https://github.com/joomdonation/osmembership-override-skeleton/tree/master/helper/override).
 
-1. Create folder **override** under components/com_osmembership/controller folder (or under  administrator/components/com_osmembership/controller if you want to override a backend controller)
-2. Create a php file (same name with the php file which contains the method you want to override, for example **register.php**, **coupon.php**, **subscription.php**)
-3. Add a blank class into that PHP file. The class name must follow this Rule: It has the word **Override** inserted after **OSMembershipController** compare to the original class name and extends the original class. For example:
+## Override a Controller Method
+
+1. Create the folder `override` inside `components/com_osmembership/controller` (or inside `administrator/components/com_osmembership/controller` to override a backend controller).
+2. Create a PHP file in that folder with the same name as the original controller file, for example `register.php`, `coupon.php` or `subscription.php`.
+3. Add a class that extends the original class. The class name is the original name with `Override` inserted after `OSMembershipController`:
 
 ```php
 /**
@@ -86,15 +67,15 @@ class OSMembershipControllerOverrideRegister extends OSMembershipControllerRegis
 
 }
 ```
-4.Copy the original code of the method you want to override into the class you defined above and customize it to suit your needs. Please note that these classes extends the original class, so you can call any (public/protected) methods in the parent class. See [https://github.com/joomdonation/membershippro-override-skeleton/blob/master/controller/override/register.php](https://github.com/joomdonation/membershippro-override-skeleton/blob/master/controller/override/register.php) for sample of controller override
+4. Copy the original code of the method you want to change into your class and customize it. Your class extends the original, so you can call its public and protected methods.
 
-## Override method in a model class
+See [https://github.com/joomdonation/membershippro-override-skeleton/blob/master/controller/override/register.php](https://github.com/joomdonation/membershippro-override-skeleton/blob/master/controller/override/register.php) for a sample controller override.
 
-If you need to override a method inside a model, please follow the steps below:
+## Override a Model Method
 
-1. Create folder **override** under components/com_osmembership/model folder (or under  administrator/components/com_osmembership/model if you want to override a backend model)
-2. Create a php file (same name with the php file which contains the method you want to override, for example **register.php**, **plans.php**, **categories.php**)
-3. Add a blank class into that PHP file. The class name must follow this Rule: It has the word **Override** inserted after **OSMembershipModel** compare to the original class name and extends the original class. For example:
+1. Create the folder `override` inside `components/com_osmembership/model` (or inside `administrator/components/com_osmembership/model` to override a backend model).
+2. Create a PHP file in that folder with the same name as the original model file, for example `register.php`, `plans.php` or `categories.php`.
+3. Add a class that extends the original class. The class name is the original name with `Override` inserted after `OSMembershipModel`:
 
 ```php
 /**
@@ -107,16 +88,18 @@ class OSMembershipModelOverrideRegister extends OSMembershipModelRegister
 
 }
 ```
-4.Copy the original code of the method you want to override into the class you defined above and customize it to suit your needs. Please note that these classes extends the original class, so you can call any (public/protected) methods in the parent class. See https://github.com/joomdonation/osmembership-override-skeleton/blob/master/model/override/register.php for a sample of override model classs.
+4. Copy the original code of the method you want to change into your class and customize it. Your class extends the original, so you can call its public and protected methods.
 
-## Override method in a view class
+See [https://github.com/joomdonation/osmembership-override-skeleton/blob/master/model/override/register.php](https://github.com/joomdonation/osmembership-override-skeleton/blob/master/model/override/register.php) for a sample model override.
 
-If you need to override a method inside a view, please follow the steps below:
+## Override a View Class
 
-1. Create folder **override** under components/com_osmembership/view folder (or under administrator/components/com_osmembership/view if you want to override a backend model)
-2. Create a new folder - the name of this folder must be the same with name of the view you want to override, for example **register**, **subscriptions**, **profile**...
-3. Create a php file - same name with the php file which contains the method you want to override, usually html.php, put it into the above folder
-4. Add a blank class into that PHP file. The class name must follow this Rule: It has the word **Override** inserted after OSMembershipView compare to the original class name and extends the original class. For example:
+This overrides the PHP class of a view (usually `html.php`). To change the HTML output only, use a [template override](/developer-documentation/customize-layout) instead.
+
+1. Create the folder `override` inside `components/com_osmembership/view` (or inside `administrator/components/com_osmembership/view` to override a backend view).
+2. Inside it, create a folder named after the view, for example `register`, `subscriptions` or `profile`.
+3. Create a PHP file in that folder with the same name as the original view file, usually `html.php`.
+4. Add a class that extends the original class. The class name is the original name with `Override` inserted after `OSMembershipView`:
 
 ```php
 /**
@@ -128,4 +111,6 @@ class OSMembershipViewOverrideRegisterHtml extends OSMembershipViewRegisterHtml
 {
 }
 ```
-5.Copy the original code of the method you want to override into the class you defined above and customize it to suit your needs. Please note that these classes extends the original class, so you can call any (public/protected) methods in the parent class. See https://github.com/joomdonation/osmembership-override-skeleton/blob/master/view/override/register/html.php for sample of override view class
+5. Copy the original code of the method you want to change into your class and customize it. Your class extends the original, so you can call its public and protected methods.
+
+See [https://github.com/joomdonation/osmembership-override-skeleton/blob/master/view/override/register/html.php](https://github.com/joomdonation/osmembership-override-skeleton/blob/master/view/override/register/html.php) for a sample view override.

@@ -3,28 +3,33 @@ title: 'Upgrade Options'
 media_order: plan_upgrade_options.png
 ---
 
-You might want to give users the option to **upgrade** their membership from a subscription plan with **lower prority** (access to less resources in less time) to other subscription plan with higher priority (access to more resources in a longer time). For example, upgrade from **3 Months Memebership** to **6 Months Memebership** or **12 Months Memebership**. In this case, you can add upgrade options when you add / edit subscription plan as you see in this screenshot:
+Upgrade options let subscribers move from one plan to a higher-level plan, for example from **3 Months Membership** to **6 Months Membership** or **12 Months Membership**. You define the options on the plan subscribers upgrade **from**.
 
-## Add upgrade options
-To add upgrade options, in add / edit subscription plan plage, look at **Upgrade Options** tab and add the upgrade options you want. For each upgrade option, you need to select the plan which subscribers of this plan can upgrade their membership to and enter the price of the upgrade. You can
+## Add Upgrade Options
 
+1. Edit the plan subscribers upgrade from and open the **Upgrade Options** tab.
+2. Click the **+** button to add a row.
+3. For each row, set:
+   - **To Plan**: the plan subscribers can upgrade to.
+   - **Price**: the price of the upgrade.
+   - **Prorated**: how the remaining time or money of the current subscription is handled. See [Prorated Upgrade Options](/basic-setup/plans/prorated-upgrade-options). Default **No**.
+   - **Published**: set to **No** to hide the option without deleting it.
+4. Save the plan.
 
->>>Currently, **upgrade from a recurring subscription plan to another recurring subscription plan is only supported for Stripe payment plugin**. The reason is because to perform upgrade from plan A to plan B, we first need to cancel the recurring subscription for plan A. However, most of payment gateways such as PayPal doesn't have API allows us to do that, so for these gateways, it could not be implemented.
+![Upgrade options](plan_upgrade_options.png "plan_upgrade_options")
 
-![plan_upgrade_options](plan_upgrade_options.png "plan_upgrade_options")
+## How an Upgrade Works
 
-## Upgrade pro-rated explanation
-In Membership Pro, when subscribers upgrade from plan A to plan B:
+When a subscriber upgrades from plan A to plan B:
 
-1. The system will create a new subscription record for plan B.
-2. The subscription record for plan A will be marked as expired.
+1. Membership Pro creates a new subscription for plan B.
+2. The subscription for plan A is marked **Expired** immediately, and its pending reminder emails are marked as sent. Group members of plan A are moved to plan B.
+3. If the plan A subscription is recurring, Membership Pro asks the payment gateway to cancel it.
 
-Since the subscriptin record for plan A is marked as expired, subscribers loose their current active subscription duration, thus they would hesitate to update and might wait until their current subscription expires before upgrade to new (usually higher level plan, for example, hgiher subscription length).**Prorated upgrade option** was introduced starting with version 2.7.0 to address this limitation. When you add upgrade options, you can select an option for **Prorated**:
+Because the old subscription ends right away, subscribers lose the time they have already paid for. Use the **Prorated** setting to give them credit for it.
 
-1. **No**: Nothing special. Upgrade will be processed normally.
-2. **By Time**: If this option is selected for the upgrade option, when subscribers upgrade their membership using this upgrade option, the remaining time from his original subscription will be added to the upgrade option. For example, if his orignal subscription has 20 days remaining and he upgrade to a 3 Months subscription plan, the upgrade subscription will have duration 3 Months 20 days.
-3. **By Price**: If this option is selected for the upgrade option, when subscribers upgrade their membership using this upgrade option, the remaining money from his original subscription (Calculated by this formula: **PRICE_OF_ORIGINAL_PLAN \* NUMBER_DAYS_LEFT/SUBSCRITPION_LENGTH_IN_DAYS**) will be deducted from the price of the upgrade option. For example, if his orignal subscription has subscription length 30 days, the price is 30$ and he has 10 days left, then he will have 10$ left from his original subscription. If the upgrade option costs 50$, he will only have to pay 40$ (50$ - 10$) when perform upgrade.
-4. **Keep Duration**: If this option is selected for the upgrade option, when subscribers upgrade their membership using this upgrade option, the subscription end date of his upgraded subscription will be the same with subscription end date of his original subscription.
-5. **Keep duration, price prorated from original plan**: If this option is selected for the upgrade option, when subscribers upgrade their membership using this upgrade option, the subscription end date of his upgraded subscription will be the same with subscription end date of his original subscription. The money which users have to pay will be calculated by this formula: **PRICE_OF_ORIGINAL_PLAN \* NUMBER_DAYS_LEFT/SUBSCRITPION_LENGTH_OF_ORIGINAL_PLAN_IN_DAYS**
-6. **Keep duration, price prorated from upgrade plan**: If this option is selected for the upgrade option, when subscribers upgrade their membership using this upgrade option, the subscription end date of his upgraded subscription will be the same with subscription end date of his original subscription. The money which users have to pay will be calculated by this formula: **PRICE_OF_UPGRADED_PLAN \* NUMBER_DAYS_LEFT/SUBSCRITPION_LENGTH_OF_UPGRADED_PLAN_IN_DAYS**
+The upgrade form is shown to subscribers who have an active subscription to the **from** plan. They can choose only options whose **To Plan** they are allowed to subscribe to (see **Subscribe Access** on the plan). If a subscriber has several active plans, plans they already hold are not offered.
 
+If **Setup Fee** is set on the target plan, it is charged on upgrade unless you set **Apply Setup Fee on Upgrade** to **No** in **Membership Pro -> Configuration**.
+
+>>>>>> Upgrading from one recurring plan to another recurring plan only works with payment gateways that let Membership Pro cancel the original recurring subscription through their API. PayPal, for example, does not support this. The Stripe payment plugin supports it. Test your gateway before offering such upgrades.

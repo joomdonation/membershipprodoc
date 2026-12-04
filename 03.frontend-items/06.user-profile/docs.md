@@ -6,20 +6,51 @@ taxonomy:
         - docs
 ---
 
-## User Profile
+The User Profile page is the subscriber's account area. From it, subscribers can:
 
-You can set up a menu item to link to **User Profile** view of **Membership Pro** to allow subscribers to access his profile so that:
-1. He can update his profile information (including account username / password). When he updates his profile data, these profile data will be syncronized to all of his subscription records.
-2. He can see his subscription history (all subscription records), his subscriptions (list of plans which he subscribed, and when it will be expired..)
-3. He can renew his membership (if there are renew options available)
-4. He can upgrade his membership (if there are upgrade options available)
-5. **He can cancel recurring subscription**: To cancel recurring subscription, he need to access to My Subscriptions tab, click on **Cancel subscription** button nex to the subscription he want to cancel to get it cancelled. Please note that, a recurring subscription can only be cancelled from user profile page if he signed up using one of the below payment plugins: **Paypal Pro, Authorize.net, Stripe, Mollie**. If he signs up for the plan using a different payment method, the  **Cancel subscription** won't be available (because the other payment gateways doesn't have API to allow us to call to cancel the subscription from within the site)
-
-To use this feature, you need to ceate a menu item to link to **User Profile** menu option of **Membership Pro**. Before common Joomla menu items parameters, this menu option supports the following parameters specific to Events Booking:
-
-1. **Show my subscriptions tab**: Default value is **Yes**. If you set it to No, the **My Subscriptions** tab will be hided.
-2. **Show subscriptions history**: Default value is **Yes**. If you set it to No, the **Subscriptions History** tab will be hided.
-3. **Show renew membership options**: Default value is **Yes**. If you set it to No, the **Renew Membership** section will be hided. You should only set it to No if you create a separate menu item to allow renewing membership.
-4. **Show upgrade membership options**: Default value is **Yes**. If you set it to No, the **Upgrade Membership** section will be hided. You should only set it to No if you create a separate menu item to allow upgrading membership.
+- Update their profile information, including username and password. Changes are synchronized to all of their subscription records.
+- See their active plans and expiry dates (**My Subscriptions** tab).
+- See all their subscription records (**Subscription History** tab).
+- Renew their membership, if renew options are available.
+- Upgrade their membership, if upgrade options are available.
+- Cancel a recurring subscription (see below).
 
 ![User Profile](user_profile.png)
+
+## Create the Menu Item
+
+1. Go to **Menus**, open your menu and click **New**.
+2. Click **Select** next to **Menu Item Type**, then choose **Membership Pro -> User Profile**.
+3. Set the options below, then save.
+
+Users must be logged in. A user with no subscription is redirected to the Joomla user profile, or sees a message, depending on **No subscription behavior**.
+
+## Menu Item Options
+
+Besides the common Joomla menu item options:
+
+- **Show My Subscriptions Tab**: default **Yes**.
+- **Show Subscriptions History**: default **Yes**.
+- **Show Edit Profile**: default **Yes**. Set it to **No** to hide the edit profile tab.
+- **Show Renew Membership Options**: default **Yes**. Set it to **No** only if you have a separate [Renew Membership](/frontend-items/renew-membership) menu item.
+- **Show Upgrade Membership Options**: default **Yes**. Set it to **No** only if you have a separate [Upgrade Membership](/frontend-items/upgrade-membership) menu item.
+- **No subscription behavior**: what happens when a user without any subscription opens the page. **Redirect to Joomla! core user profile** (default) or **Display no profile message**.
+- **Active Tab**: the tab shown first: **Default**, **Edit Profile**, **My Subscriptions** or **Subscriptions History**.
+- **Intro Text**: text shown at the top of the page.
+- **Additional Tabs**: add your own tabs. For each, enter a **Tab Title** and **Tab Content**.
+
+## Cancel a Recurring Subscription
+
+A subscriber can cancel a recurring subscription from the **My Subscriptions** tab with the **Cancel Subscription** button next to an active subscription.
+
+- Set **Enable User Cancel Recurring Subscription** to **Yes** in **Membership Pro -> Configuration**. The default is **Yes**.
+- The button only works with payment plugins that can cancel a subscription through the gateway's API. The documented list is PayPal Pro, Authorize.net, Stripe and Mollie. For other payment methods, the subscriber cannot cancel from the site.
+- If the payment plugin supports it, an **Update Card** button also appears for subscriptions that are not cancelled.
+
+## Show Protected Resources in the Profile
+
+Some plugins add tabs to the profile page, for example **My Articles**, **My Pages**, **My Downloads** and **My Schedule Content**. See [User's Resources](/frontend-items/user-resources).
+
+## Let Members Hide Themselves From the Members List
+
+If you set **Enable Select Show/Hide On Members List** to **Yes** in **Membership Pro -> Configuration**, subscribers can choose on their profile page whether they appear in the [members list](/frontend-items/display-members-list).

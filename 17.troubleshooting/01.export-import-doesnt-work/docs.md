@@ -3,7 +3,25 @@ title: 'Export/Import doesn''t work'
 visible: true
 ---
 
-Sometimes, you cannot export/import subscriptions on your site and see some PHP error. It usually happens because the Zip library is not enabled on your hosting account. There are two ways to fix:
+Export or import fails with a PHP error. Excel files (XLSX) need the PHP **Zip** extension, which some hosting accounts do not enable.
 
-1. If you just want to export subscriptions, go to Membership Pro -> Configuration, set Export Data Format config option to **CSV** or **Excel 2003 (XLS)**. Then try again, export should work.
-2. If you want to import subscription or want to export data to Excel format, please contact your hosting provider, ask them to enable Zip library for your hosting account, just send this link to your hosting provider support http://php.net/manual/en/zip.installation.php. After that, everything should work as expected
+## Symptom
+
+Exporting subscriptions to Excel, or importing an Excel file, shows a PHP error or a blank page.
+
+## Cause
+
+Membership Pro reads and writes Excel (XLSX) files with a library that requires the PHP Zip extension. The extension is missing or disabled on your hosting account.
+
+## Fix
+
+**To export only**, switch the export to CSV, which does not need the Zip extension:
+
+1. Go to **Membership Pro -> Configuration**.
+2. On the **General** tab, find **Export Data Format** under **Other Settings** and select **CSV**.
+3. Save, then export again.
+
+**To use Excel for export or import**, enable the Zip extension:
+
+1. Ask your hosting provider to enable the PHP Zip extension for your account. You can send them the [PHP Zip installation instructions](https://www.php.net/manual/en/zip.installation.php).
+2. When they confirm, try the export or import again.

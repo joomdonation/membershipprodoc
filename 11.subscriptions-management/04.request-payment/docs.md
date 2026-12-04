@@ -4,21 +4,37 @@ media_order: request-payment.png
 published: true
 ---
 
-Sometimes, you would want to send and email to your subscribers (who has not processed payment for the subscription yet) to ask them to make a payment for registration. This usually happens when:
+Use **Request Payment** to email subscribers a link where they can pay for a pending subscription. This is useful in two cases.
 
-- Registrants choose Offline payment method for the subscription, but now, they want to use online payment methods (such as PayPal, Stripe...) to make a payment instead of sending payment manually to you.
-- Or someone sign up for the plan, but the payment was failed for some reason. Instead of asking them to re-sign up for the plan, you can just send request payment email to them so that they can click on the link in the email to complete payment for the subscription
+- The subscriber chose **Offline Payment**, but now wants to pay online (PayPal, Stripe and so on).
+- The subscriber signed up but the payment failed. Instead of asking them to sign up again, send the link so they can complete the payment.
 
-If you need to use this feature:
+## Send a Payment Request
 
-- From Subscriptions Management screen, check on the checkbox next to the subscription record which you want to send request payment email
-- And click the **Request Payment** button in the toolbar.
+1. Go to **Membership Pro -> Subscriptions**.
+2. Select the checkbox of each subscription you want to send the request for.
+3. Click **Actions -> Request Payment** in the toolbar.
 
-When you do that, the subscriber will receive an email contains link to process payment for that subscription. They can click on the link, enter necessary information to process payment for subscription to have active subscription.
+![request-payment](request-payment.png "request-payment")
 
-You should go to **Membership Pro -> Emails & Messages**, find and change the subject and body of the email will be sent when you use this **Request Payment** feature:
+## What the Subscriber Receives
+
+The subscriber receives an email with a link to the site's payment page for that subscription. They choose a payment method, pay, and the subscription becomes active as it would for a normal online payment. The link is built from the subscription's transaction ID.
+
+Only the subscriber is emailed, and only if the record has a valid email address.
+
+## Rules
+
+- The record must have the **Pending** status. For any other status you see the message "Request payment can only be sent to Pending subscription record".
+- The record must have an amount to pay. A free subscription gives the message "No payment is necessary for this subscription."
+- If you select several records and one of them fails these checks, Membership Pro stops at that record. The records before it have already been sent.
+- You need permission to manage subscriptions.
+
+## Change the Email
+
+Go to **Membership Pro -> Emails & Messages**, open the **Subscription Payment Messages** tab, and edit:
 
 - **Request Payment Email Subject**
 - **Request Payment Email Body**
 
-![request-payment](request-payment.png "request-payment")
+Both must contain text, otherwise the request fails with an error. Use the `[PAYMENT_LINK]` tag in the body for the payment link. You can also use `[SUBSCRIPTION_DETAIL]` and the usual subscriber tags. See [Emails & Messages](/basic-setup/emails-messages).

@@ -3,39 +3,62 @@ title: 'Offline Recurring Invoice'
 media_order: task-offline-recurring-invoice.png
 ---
 
-## When you need to use this scheduled task
-This scheduled task can be used if you:
-- Have recurring subscription plans on your site.
-- You allow users to use offline payment method to sign up for these recurring subscription plans.
+Subscribers who pay for a recurring plan with offline payment (for example bank transfer) cannot be charged automatically. This task creates the next renewal for them before their subscription ends and emails them the invoice, so they can pay in time.
 
-## How does it work
-Each time the scheduled task runs, it will find recurring subscription records use offline which will be expired in the next 10 days (Number of days can be configured in plugin parameter) and:
-- Create a renewal subscription record with Pending subscription status.
-- Send an invoice (Pending status) to subscriber so that they know about this renewal and makes payment for the renewal manually (via bank transfer for example)
-- After receiving payment for that renewal, administrator will approve/publish the renewal record to extend the active subscription for the subscriber.
+- **Task type**: **Membership Pro - Offline Recurring Invoice** (`membershippro.sendOfflineRecurringInvoice`)
 
-## Create and configure the scheduled task
+## When You Need It
 
-1. Go to **System -> Plugins** and make sure the **Task - Membership Pro** plugin is enabled.
-2. Go to **System -> Scheduled Tasks** and click New in the toolbar. Select the **Membership Pro - Offline Recurring Invoice** task type.
-3. Configure the required parameters and save the task.
+Use this task if:
 
-![task-offline-recurring-invoice](task-offline-recurring-invoice.png "task-offline-recurring-invoice")
+- you have recurring subscription plans, and
+- you let subscribers sign up for them with an offline payment method.
 
-## Task Basic Fields
-This scheduled task should be run several times per day. Each time it runs, it will send reminder to 10 - 20 subscribers, so you can setup **Basic Fields** to following values
+If you updated from an older version that used the **System - Membership Pro Offline Recurring Invoice** plugin, the update converted it into this task automatically.
 
-- **Execution Rule**: Set to **Interval, Hours**
-- **Interval in Hours**: Set to the number you want, for example, if you set it to 1, the task will be run every 1 hour.
+## How It Works
 
-## Task Parameters
-- **Number Days**: Enter number of days into this parameter (for example, 7 days). Then if users choose to use offline payment and did not send payment to you within 7 days, the system will send reminder email to them.
-- **Number Subscribers**: Control the number of subscribers which the system will renew and send invoice to each time the task is run. You should not set to a too high number to avoid time out or reach server email sending limit per hours. Recommended value is 10.
-- **Renewal Subscription Status**: Control the status of the renewal subscription record created by the system. You should set it to Pending and change status of the renewal record to Active when you actually received payment for the renewal from subscriber.
+Each time the task runs, it finds subscriptions that:
 
-## Setup Email Subject and Email Body
+- are **Active**, on a **recurring** plan, and not cancelled,
+- use an offline payment method (payment method name starting with `os_offline`),
+- were not handled before by this task, and
+- end within the next **Number Days** days (today included).
 
-Go to **Membership Pro -> Emails & Messages**, find and change the following message items to customize the subject and body of the email if needed:
+Group members added by a group admin are ignored. Up to **Number Subscribers** subscriptions are handled per run. For each subscription:
 
-- **offline_recurring_email_subject**
-- **offline_recurring_email_body**
+1. If the subscriber (matched by user, or by email for guests) already has a newer active subscription to the same plan, nothing is created. Otherwise a renewal subscription is created, with the status set in **Renewal Subscription Status**. If the original subscription stored a regular recurring amount, that amount is used for the renewal.
+2. An email with the invoice is sent to the subscriber. The invoice PDF is attached when **Activate Invoice Feature** is enabled in the configuration. A notification email is also sent to the administrators (notification emails of the plan or of the configuration).
+3. The original subscription is marked as processed so the task does not renew it twice.
+
+After you receive the payment, open the renewal subscription and set its status to **Active** to extend the membership.
+
+## Create the Task
+
+1. Go to **System -> Plugins** and make sure **Task - Membership Pro** is enabled.
+2. Go to **System -> Scheduled Tasks** and click **New**. Select the **Membership Pro - Offline Recurring Invoice** task type.
+3. Set the execution rule and parameters below, then save.
+
+![Offline Recurring Invoice task](task-offline-recurring-invoice.png "task-offline-recurring-invoice")
+
+### Execution Rule
+
+Run the task a few times a day:
+
+- **Execution Rule**: **Interval, Hours**
+- **Interval in Hours**: **1** to **6**, for example 3.
+
+### Task Parameters
+
+- **Number Days**: create the renewal and send the invoice this many days before the subscription ends. Default **10**, minimum **3**.
+- **Number Subscribers**: the maximum number of subscriptions renewed per run. Default **10**, minimum **5**. Keep it low to avoid time-outs and email limits. If more subscriptions are waiting, the next runs handle them.
+- **Renewal Subscription Status**: the status of the renewal created by the task. Options **Pending** and **Active**. Default **Pending**.
+
+>>>>>> Keep **Renewal Subscription Status** on **Pending**. With **Active**, the renewal is active immediately, before the subscriber has paid.
+
+## Customize the Emails
+
+Go to **Membership Pro -> Emails & Messages**, open the **Recurring Subscription Messages** tab and edit:
+
+- `offline_recurring_email_subject` and `offline_recurring_email_body`: the email sent to the subscriber.
+- `admin_offline_recurring_email_subject` and `admin_offline_recurring_email_body`: the notification sent to administrators.
