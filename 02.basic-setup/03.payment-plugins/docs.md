@@ -59,6 +59,29 @@ The new plugin is added **unpublished**. Edit it, enter its settings and publish
 
 ![Install a payment plugin](install-payment-plugin.png "Install a payment plugin")
 
+## Duplicate a Payment Plugin
+
+From version 4.9.0, you can create a copy of any installed payment plugin and configure it separately from the original. Use it when you need the same gateway more than once, for example:
+
+- Two offline methods, such as **Bank Transfer** and **Cash**, each with its own payment instructions.
+- Two accounts on the same gateway, such as two Stripe accounts, each limited to a different **Access** level.
+- The same gateway with a different title, icon or processing fee.
+
+To duplicate a plugin:
+
+1. Go to **Components -> Membership Pro -> Payment Plugins**.
+2. Tick the checkbox of the plugin (you can tick several) and click **Duplicate** in the toolbar. You can also open a plugin and click **Duplicate** on its edit screen.
+3. Edit the copy: change its **Title**, adjust its **Plugin Parameters**, then publish it.
+
+How copies work:
+
+- The copy is named after the original plugin with a number: `os_offline_1`, `os_offline_2`, `os_paypal_1`, and so on. Duplicating a copy creates a new copy of the original plugin (for example `os_paypal_2`), not `os_paypal_1_1`.
+- The copy's title is the original title followed by the same number, for example **Offline Payment 1**. Change it to something subscribers will understand.
+- The copy starts with the same settings as the plugin you duplicated (title, icon, access, recurring support and plugin parameters) and is **unpublished**. After that, the original and the copy are configured independently.
+- The copy has no files of its own. It uses the code of the original plugin, so updating the original plugin also updates its copies.
+
+>>>>>> You cannot uninstall a plugin while copies of it exist. Uninstall the copies first (uninstalling a copy only removes it from the list; no files are deleted), then the original plugin.
+
 ## Common Tasks
 
 ### Unpublish Unused Plugins

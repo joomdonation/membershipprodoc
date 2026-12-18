@@ -32,7 +32,19 @@ Tell subscribers how to pay by editing the offline messages in **Membership Pro 
 
 ## Additional Offline Payment Plugins
 
-Sometimes you need more than one offline method, for example "Bank Transfer" and "Cash". Download the extra plugins below and install each one as described in [Install a New Payment Plugin](/basic-setup/payment-plugins#install-a-new-payment-plugin). Each plugin can have its own messages. If you don't set separate messages for a plugin, the general offline messages are used.
+Sometimes you need more than one offline method, for example "Bank Transfer" and "Cash". From version 4.9.0, you create them by duplicating the **Offline Payment** plugin. You no longer need to download and install separate offline plugins.
+
+1. Go to **Membership Pro -> Payment Plugins**.
+2. Tick the checkbox of **os_offline** and click **Duplicate** in the toolbar. A copy named `os_offline_1` with the title **Offline Payment 1** is added, unpublished. Repeat for each extra method you need (`os_offline_2`, `os_offline_3`...).
+3. Edit each copy: give it a clear **Title** (for example **Cash**), set its **Subscription Status**, icon and fees, then publish it.
+
+See [Duplicate a Payment Plugin](/basic-setup/payment-plugins#duplicate-a-payment-plugin) for how copies work.
+
+Each extra offline plugin can have its own payment instructions. In **Membership Pro -> Emails & Messages**, the **General Messages**, **Renewal Messages** and **Upgrade Messages** tabs show an extra email body and thank-you message for each one, with the plugin title in brackets, for example **User Email Body (Offline Payment)(Cash)**. If you leave them empty, the general offline messages are used.
+
+### Sites Using Versions Before 4.9.0
+
+Older versions cannot duplicate payment plugins. On those sites, download the extra offline plugins below and install each one as described in [Install a New Payment Plugin](/basic-setup/payment-plugins#install-a-new-payment-plugin). They get their own messages in the same way.
 
 - [os_osm_offline1.zip](os_osm_offline1.zip)
 - [os_osm_offline2.zip](os_osm_offline2.zip)
