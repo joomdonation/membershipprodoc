@@ -8,8 +8,6 @@ media_order: membershippro-php-script.png
 
 Use **Membership Pro - PHP Script** to run your own PHP code when something happens to a subscription: it is created, becomes active, expires or is updated. You can also run code when a subscriber updates their profile.
 
->>>>>> The code is run with PHP `eval()` and has full access to your site. Only enter code you trust, and test it on a staging site first.
-
 ## Enable the Plugin
 
 1. Go to **System -> Plugins**, find **Membership Pro - PHP Script** and enable it.
